@@ -3,6 +3,7 @@ import Base from '../layouts/Base.astro';
 import type { Lang } from '../lib/site';
 import Board from '../components/Board.astro';
 import Icon from '../components/Icon.astro';
+import Partner from '../components/Partner.astro';
 import { model } from '../lib/data';
 import { t, L, tr, nbsp, editionName, dateShort, weekday } from '../lib/site';
 interface Props { lang?: Lang }
@@ -28,6 +29,7 @@ const clubHref = (c: any) => (c.link?.competition ? L(`/vysledky/${c.link.compet
       <a class="btn btn-navy play" href={L('/hra-carrom/', lang) + (lang === 'en' ? '#play' : '#hra')}><Icon name="play" size={16} />{t(h.hero?.play_button, lang)}</a>
     </div>
   </section>
+  <Partner lang={lang} />
 
   <section class="how" id="pravidla">
     <div class="wrap section">

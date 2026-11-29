@@ -39,7 +39,7 @@ payment:
     cs: Startovné i ligové poplatky prosíme přednostně převodem na účet asociace. QR kód pro platbu najdete na stránce Asociace.
     en: Please pay entry and league fees by bank transfer to the association's account. The payment QR code is on the Association page.
 
-# Partner / sponzor: jeden proužek přes celou šířku nad patičkou na všech stránkách. Obyčejný odkaz, žádné měřicí skripty.
+# Partner / sponzor: proužek přes celou šířku na úvodní stránce pod úvodním textem. Obyčejný odkaz, žádné měřicí skripty.
 # Zapíná se v adminu (Nastavení webu → Partner webu).
 # Buď logo partnera v tmavém proužku s nadpisem, textem a tlačítkem, nebo hotový banner (image, případně image_mobile).
 partner:

@@ -462,11 +462,11 @@ collections:
               - { name: transparent_url, label: Odkaz na transparentní účet, widget: string, required: false, pattern: ['^https?://', 'Musí začínat http:// nebo https://'] }
               - { name: note, label: Text u plateb, widget: object, fields: [{ name: cs, label: Česky, widget: text }, { name: en, label: Anglicky, widget: text }] }
           - name: partner
-            label: Partner webu (proužek nad patičkou)
+            label: Partner webu (proužek na úvodní stránce)
             widget: object
             collapsed: true
             fields:
-              - { name: enabled, label: Zobrazit na webu, widget: boolean, default: false, required: false, hint: "Zapnuto = proužek se ukáže na všech stránkách po příštím sestavení webu." }
+              - { name: enabled, label: Zobrazit na webu, widget: boolean, default: false, required: false, hint: "Zapnuto = proužek se ukáže na úvodní stránce pod úvodním textem po příštím sestavení webu." }
               - { name: url, label: Odkaz, widget: string, pattern: ['^https?://', 'Musí začínat http:// nebo https://'] }
               - { name: logo, label: Logo partnera, widget: image, required: false, hint: "Ukáže se v tmavém proužku vedle nadpisu, textu a tlačítka. Nejlépe PNG s průhledným pozadím." }
               - { name: title, label: Nadpis, widget: object, fields: [{ name: cs, label: Česky, widget: string, required: false }, { name: en, label: Anglicky, widget: string, required: false }] }

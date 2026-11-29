@@ -1,5 +1,5 @@
 ---
-// One partner / sponsor strip above the footer on every page (data/settings.yaml → partner,
+// One partner / sponsor strip on the home page, right under the intro (Ondrej 2026-11-29) (data/settings.yaml → partner,
 // admin: Nastavení webu → Partner webu). Plain link, no tracking scripts. Off until `enabled: true`;
 // optional from/until dates (checked at build time and again in the browser, the site is rebuilt nightly).
 // Either a ready-made banner image (image + optional image_mobile) or the partner's logo in a navy strip
@@ -41,7 +41,7 @@ const alt = t(p.alt, lang) || t(p.title, lang);
   </aside>
 )}
 <style>
-  .partner { padding-block: 8px 40px; }
+  .partner { padding-block: 24px 40px; }
   .partner a { display: block; text-decoration: none; border-radius: 16px; overflow: hidden; box-shadow: 0 6px 24px rgba(14, 27, 61, 0.18); transition: transform 0.15s, box-shadow 0.15s; }
   .partner a:hover { transform: translateY(-2px); box-shadow: 0 10px 30px rgba(14, 27, 61, 0.26); }
   .banner img { display: block; width: 100%; height: auto; }
@@ -58,7 +58,7 @@ const alt = t(p.alt, lang) || t(p.title, lang);
     .strip .btn { flex: none; }
   }
   @media (min-width: 960px) {
-    .partner { padding-block: 16px 56px; }
+    .partner { padding-block: 0 56px; }
     .partner a { border-radius: 20px; }
     .logo { width: 200px; }
     .txt strong { font-size: 40px; }
