@@ -2,7 +2,7 @@
 import Base from '../layouts/Base.astro';
 import YearNav from '../components/YearNav.astro';
 import { articles } from '../lib/articles';
-import { L, tr, dateShort, type Lang } from '../lib/site';
+import { L, tr, dateShort, nbsp, type Lang } from '../lib/site';
 interface Props { year: number; lang?: Lang }
 const { year, lang = 'cs' } = Astro.props;
 const all = await articles(lang);
@@ -20,7 +20,7 @@ const years = [...new Set(all.map((a) => a.year))].map((y) => ({ id: String(y), 
       {items.map((a) => (
         <a href={L(`/novinky/${a.year}/${a.slug}/`, lang)}>
           <span class="when">{dateShort(a.date, false, lang)}</span>
-          <span class="what"><strong lang={a.czechOnly ? 'cs' : undefined}>{a.entry.data.title}</strong>{a.entry.data.perex && <span class="small" lang={a.czechOnly ? 'cs' : undefined}>{a.entry.data.perex}</span>}</span>
+          <span class="what"><strong lang={a.czechOnly ? 'cs' : undefined}>{a.entry.data.title}</strong>{a.entry.data.perex && <span class="small" lang={a.czechOnly ? 'cs' : undefined}>{nbsp(a.entry.data.perex, 'cs')}</span>}</span>
           <span class="tail">{a.czechOnly ? 'in Czech' : ''}</span>
         </a>
       ))}

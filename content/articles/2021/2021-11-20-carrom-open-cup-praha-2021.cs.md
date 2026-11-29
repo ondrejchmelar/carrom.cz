@@ -1,7 +1,7 @@
 ---
 title: Carrom Open Cup Praha 2021
 slug: carrom-open-cup-praha-2021
-perex: 16. ročník pražského turnaje se uskutečníl 20. listopadu. Finále odehráli Pawel Wrocznyski a Zdeněk Sviták. Gratulujeme. Fotky Zdeňka Tichého prohlížejte zde.
+perex: "16. Carrom Open Cup Praha se hrál 20. listopadu. Ve finále se utkali Pawel Wroczynski a Zdeněk Sviták."
 publish_at: '2021-11-20T12:00:00+01:00'
 status: published
 pinned: false

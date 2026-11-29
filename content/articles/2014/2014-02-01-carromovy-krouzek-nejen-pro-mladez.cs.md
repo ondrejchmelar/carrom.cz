@@ -1,7 +1,7 @@
 ---
 title: Carromový kroužek nejen pro mládež
 slug: carromovy-krouzek-nejen-pro-mladez
-perex: Hraní carromu pro mládež v Klubu v Zelené v Dejvicích. Zkus to! Více informací na krouzek@ carrom.cz
+perex: "Carrom pro mládež v Klubu v Zelené v Dejvicích. Zkus to! Více informací na krouzek@carrom.cz."
 publish_at: '2014-02-01T12:00:00+01:00'
 status: published
 pinned: false

@@ -1,7 +1,7 @@
 ---
 title: Carromové akce na rok 2015
 slug: carromove-akce-na-rok-2015
-perex: leden - březen - Czech Test serie - Praha/Pardubice
+perex: "Kalendář carromových akcí na rok 2015: turnaje MČR v Pelhřimově, Letohradě a Praze, juniorské turnaje, Eurocup ve Švýcarsku a další."
 publish_at: '2015-03-28T12:00:00+01:00'
 status: published
 pinned: false

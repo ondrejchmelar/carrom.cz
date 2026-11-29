@@ -1,7 +1,7 @@
 ---
 title: Valná hromada České carromové asociace
 slug: valna-hromada-ceske-carromove-asociace
-perex: Řádná VH proběhne 18.11.2026 v Čítárně Unijazz. Program najdete zde.
+perex: "Řádná valná hromada ČCA proběhne 18. 11. 2026 v Čítárně Unijazz."
 publish_at: '2026-11-18T12:00:00+01:00'
 status: published
 pinned: false

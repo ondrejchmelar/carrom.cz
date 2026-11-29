@@ -1,7 +1,7 @@
 ---
 title: Carromové turnaje v České republice na rok 2025
 slug: carromove-turnaje-v-ceske-republice-na-rok-2025
-perex: 11. 4. Mistrovství ČR 2025 juniorů U19 - Pelhřimov
+perex: "Kalendář carromových turnajů na rok 2025: MČR juniorů U19, Jarní turnaj a čtyřhra v Pelhřimově, podzimní turnaje v Letohradě a Open Cup v Praze."
 publish_at: '2025-04-13T12:00:00+01:00'
 status: published
 pinned: false

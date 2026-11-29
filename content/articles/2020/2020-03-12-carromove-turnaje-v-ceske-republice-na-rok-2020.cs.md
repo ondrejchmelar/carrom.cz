@@ -1,7 +1,7 @@
 ---
 title: Carromové turnaje v České republice na rok 2020
 slug: carromove-turnaje-v-ceske-republice-na-rok-2020
-perex: 3. 4. MČR juniorů - SPŠ a SOU Pelhřimov
+perex: "Kalendář carromových turnajů na rok 2020: MČR juniorů a Jarní turnaj v Pelhřimově, podzimní turnaje v Letohradě a Open Cup v Praze."
 publish_at: '2020-03-12T12:00:00+01:00'
 status: published
 pinned: false

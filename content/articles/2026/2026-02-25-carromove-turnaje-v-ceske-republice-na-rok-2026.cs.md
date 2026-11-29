@@ -1,7 +1,7 @@
 ---
 title: Carromové turnaje v České republice na rok 2026
 slug: carromove-turnaje-v-ceske-republice-na-rok-2026
-perex: 10. 4. Mistrovství ČR juniorů 2026 - Pelhřimov
+perex: "Kalendář carromových turnajů na rok 2026: turnaje v Pelhřimově, v červenci Mistrovství Evropy v Praze, podzim v Letohradě a Open Cup v Praze."
 publish_at: '2026-02-25T12:00:00+01:00'
 status: published
 pinned: false

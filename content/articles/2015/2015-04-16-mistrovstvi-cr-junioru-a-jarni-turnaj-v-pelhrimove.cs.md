@@ -1,7 +1,7 @@
 ---
 title: Mistrovství ČR juniorů a Jarní turnaj v Pelhřimově
 slug: mistrovstvi-cr-junioru-a-jarni-turnaj-v-pelhrimove
-perex: Mistrem České republiky juniorů pro rok 2015 se stal Štěpán Smoljak, který v konkureci
+perex: "Mistrem ČR juniorů 2015 se znovu stal Štěpán Smoljak. Jarní turnaj vyhrál Tadeáš Matys, ve finále porazil Filipa Smoljaka 25:16."
 publish_at: '2015-04-16T12:00:00+01:00'
 status: published
 pinned: false

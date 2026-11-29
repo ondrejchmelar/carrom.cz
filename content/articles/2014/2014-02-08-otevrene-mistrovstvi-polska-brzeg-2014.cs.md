@@ -1,7 +1,7 @@
 ---
 title: Otevřené mistrovství Polska - Brzeg 2014
 slug: otevrene-mistrovstvi-polska-brzeg-2014
-perex: Dne 8. 2. 2014 se konal pátý ročník polského "Mistrzostwa" v carromu. Turnaj se opět, tradičně, konal v městě Brzegu,
+perex: "Pátý ročník otevřeného mistrovství Polska v Brzegu vyhrál Švéd Mehedi Hassan. Hrálo i devět českých hráčů."
 publish_at: '2014-02-08T12:00:00+01:00'
 status: published
 pinned: false

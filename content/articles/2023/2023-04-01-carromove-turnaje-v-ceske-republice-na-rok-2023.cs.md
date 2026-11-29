@@ -1,7 +1,7 @@
 ---
 title: Carromové turnaje v České republice na rok 2023
 slug: carromove-turnaje-v-ceske-republice-na-rok-2023
-perex: 31. 3. Mistrovství ČR juniorů U19 - Pelhřimov
+perex: "Kalendář carromových turnajů na rok 2023: MČR juniorů U19 a Jarní turnaj v Pelhřimově, podzimní turnaje v Letohradě a Open Cup v Praze."
 publish_at: '2023-04-01T12:00:00+01:00'
 status: published
 pinned: false

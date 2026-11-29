@@ -1,7 +1,7 @@
 ---
 title: Carromové turnaje v České republice na rok 2018
 slug: carromove-turnaje-v-ceske-republice-na-rok-2018
-perex: 6. 4. MČR juniorů - SPŠ a SOU Pelhřimov
+perex: "Kalendář carromových turnajů na rok 2018: MČR juniorů a Jarní turnaj v Pelhřimově, podzimní turnaje v Letohradě a Open Cup v Praze."
 publish_at: '2018-01-18T12:00:00+01:00'
 status: published
 pinned: false

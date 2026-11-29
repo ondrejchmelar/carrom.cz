@@ -1,7 +1,7 @@
 ---
 title: Pražská carromová liga
 slug: prazska-carromova-liga
-perex: Následující dvě kola PCL, tedy 16. 8. a 30. 8. vždy od 19 hodin bude možnost odehrát v
+perex: "Kola PCL 16. a 30. 8. se hrají v Čítárně Unijazzu, v září v Café Lajka a pak v klubu Husita na Žižkově."
 publish_at: '2018-08-16T12:00:00+01:00'
 status: published
 pinned: false

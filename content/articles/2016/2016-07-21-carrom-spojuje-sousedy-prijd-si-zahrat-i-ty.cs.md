@@ -1,7 +1,7 @@
 ---
 title: Carrom spojuje sousedy - přijď si zahrát i TY!
 slug: carrom-spojuje-sousedy-prijd-si-zahrat-i-ty
-perex: Všechny srdečně zveme na veřejné hraní, které se uskuteční 21. července od 19:30 hodin v
+perex: "Veřejné hraní proběhne 21. července od 19:30 v kavárně Už jsme doma. Promítneme fotky z pražského Mistrovství Evropy."
 publish_at: '2016-07-21T12:00:00+01:00'
 status: published
 pinned: false

@@ -1,7 +1,7 @@
 ---
 title: 8. Carrom World Championship 2022
 slug: 8-carrom-world-championship-2022
-perex: je nám velkým potěšením oznámit, že 8. Carrom World Championship se bude konat
+perex: "8. Carrom World Championship se bude konat od 3. do 7. října 2022 v Langkawi v Malajsii."
 publish_at: '2022-10-08T12:00:00+01:00'
 status: published
 pinned: false

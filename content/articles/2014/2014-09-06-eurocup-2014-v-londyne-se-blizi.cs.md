@@ -1,7 +1,7 @@
 ---
 title: Eurocup 2014 v Londýně se blíží
 slug: eurocup-2014-v-londyne-se-blizi
-perex: Svést urputné boje s evropskou carromovou špičkou a nasbírat další zkušenosti odlétá
+perex: "Šestičlenná česká výprava odlétá do Londýna na Eurocup změřit síly s evropskou špičkou. Držte palce!"
 publish_at: '2014-09-06T12:00:00+01:00'
 status: published
 pinned: false

@@ -1,7 +1,7 @@
 ---
 title: Ještě jednou Carrom Open Cup Praha 2015
 slug: jeste-jednou-carrom-open-cup-praha-2015
-perex: Na záznam finálového zápasu se můžete podívat zde.
+perex: "Záznam finálového zápasu Carrom Open Cupu Praha 2015."
 publish_at: '2015-12-15T12:00:00+01:00'
 status: published
 pinned: false

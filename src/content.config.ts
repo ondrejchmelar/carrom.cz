@@ -14,6 +14,7 @@ const articles = defineCollection({
     cover: z.string().optional(),
     edition: z.string().optional(),
     tags: z.array(z.string()).default([]),
+    source: z.string().optional(),
   }),
 });
 

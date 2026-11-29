@@ -1,7 +1,7 @@
 ---
 title: Mistrem ČR juniorů pro rok 2014 se stal Štěpán Smoljak
 slug: mistrem-cr-junioru-pro-rok-2014-se-stal-stepan-smoljak
-perex: Turnaj proběhl v pátek 28. března a pořádala ho Česká carromová asociace ve spolupráci se
+perex: "Mistrovství ČR juniorů se hrálo 28. března v Pelhřimově se třemi desítkami studentů a žáků. Ve finále vyhrál pražský Štěpán Smoljak."
 publish_at: '2014-03-28T12:00:00+01:00'
 status: published
 pinned: false
