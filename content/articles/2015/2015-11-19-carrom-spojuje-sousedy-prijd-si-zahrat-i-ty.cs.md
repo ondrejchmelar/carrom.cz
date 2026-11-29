@@ -1,7 +1,7 @@
 ---
 title: Carrom spojuje sousedy - přijď si zahrát i TY!
 slug: carrom-spojuje-sousedy-prijd-si-zahrat-i-ty
-perex: "Poslední letošní veřejné hraní proběhne 3. prosince od 20:00 v dejvické kavárně Už jsme doma. Přijďte sami nebo s kamarády, naučíme vás to."
+perex: "Všechny srdečně zveme na letošní poslední veřejné hraní, které se uskuteční 3. prosince od 20:00 hodin v dejvické kavárně UŽ JSME DOMA."
 publish_at: '2015-11-19T12:00:00+01:00'
 status: published
 pinned: false

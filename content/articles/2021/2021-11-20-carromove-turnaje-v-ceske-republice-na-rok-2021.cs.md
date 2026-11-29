@@ -1,7 +1,7 @@
 ---
 title: Carromové turnaje v České republice na rok 2021
 slug: carromove-turnaje-v-ceske-republice-na-rok-2021
-perex: "Turnaje na podzim 2021: juniorský turnaj a Druhý turnaj MČR v Letohradě, 20. 11. Open Cup Praha. Snad nám to situace dovolí."
+perex: 1. 10. Juniorský carromový turnaj - Letohrad
 publish_at: '2021-11-20T12:00:00+01:00'
 status: published
 pinned: false

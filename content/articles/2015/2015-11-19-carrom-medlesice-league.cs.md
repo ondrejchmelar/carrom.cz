@@ -1,7 +1,7 @@
 ---
 title: Carrom Medlešice league
 slug: carrom-medlesice-league
-perex: "Medlešickou ligu poprvé v historii vyhrál Karlos Novák."
+perex: "Carrom Medlešice league poprvé v historii vyhrál Karlos Novák."
 publish_at: '2015-11-19T12:00:00+01:00'
 status: published
 pinned: false

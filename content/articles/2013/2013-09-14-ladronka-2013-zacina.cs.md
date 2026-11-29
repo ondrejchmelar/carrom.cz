@@ -1,7 +1,7 @@
 ---
 title: Ladronka 2013 začíná!
 slug: ladronka-2013-zacina
-perex: "Festival volnočasových aktivit proběhne 14. září na Ladronce v Praze 6. Mezi více než 80 aktivitami nebude chybět carrom."
+perex: "Festival volnočasových aktivit proběhne 14. září na Ladronce v Praze 6. Mezi více než 80ti aktivitami nebude samozřejmně chybět carrom. Tak neváhejte a doražte."
 publish_at: '2013-09-14T12:00:00+01:00'
 status: published
 pinned: false

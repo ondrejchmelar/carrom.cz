@@ -1,7 +1,7 @@
 ---
 title: Carromové turnaje v České republice na rok 2019
 slug: carromove-turnaje-v-ceske-republice-na-rok-2019
-perex: "Kalendář carromových turnajů na rok 2019: MČR juniorů a Jarní turnaj v Pelhřimově, podzimní turnaje v Letohradě a Open Cup v Praze."
+perex: 29. 3. MČR juniorů - SPŠ a SOU Pelhřimov
 publish_at: '2019-01-17T12:00:00+01:00'
 status: published
 pinned: false

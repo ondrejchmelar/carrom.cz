@@ -1,7 +1,7 @@
 ---
 title: Carrom spojuje sousedy
 slug: carrom-spojuje-sousedy
-perex: "Další úspěšné veřejné hraní proběhlo 11. června v dejvické kavárně Už jsme doma. Další setkání u boardu bude během léta."
+perex: "Další úspěšné veřejné hraní proběhlo ve čtvrtek 11. června v dejvické kavárně UŽ JSME DOMA."
 publish_at: '2015-06-11T12:00:00+01:00'
 status: published
 pinned: false

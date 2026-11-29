@@ -1,7 +1,7 @@
 ---
 title: Turnaj v Miláně
 slug: turnaj-v-milane
-perex: "První únorovou sobotu proběhl turnaj v italském Miláně. Horst ho navštívil již podruhé a tentokrát přibral do týmu Šéfika a Lucii."
+perex: "První únorovovou sobotu proběhl turnaj v italském Miláně. Horst ho navštívil již podruhé a tentokrát přibral do týmu Šefika a Lucii."
 publish_at: '2011-03-31T12:00:00+01:00'
 status: published
 pinned: false

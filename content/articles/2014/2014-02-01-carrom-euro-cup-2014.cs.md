@@ -1,7 +1,7 @@
 ---
 title: Carrom Euro Cup 2014
 slug: carrom-euro-cup-2014
-perex: "Carrom Euro Cup 2014 se bude konat od 7. do 11. srpna v Anglii."
+perex: "Carrom Euro Cup 2014 se bude konat od 7. do 11. srpna v Anglii."
 publish_at: '2014-02-01T12:00:00+01:00'
 status: published
 pinned: false

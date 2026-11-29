@@ -1,7 +1,7 @@
 ---
 title: Festival bollywoodského flimu opět v Praze
 slug: festival-bollywoodskeho-flimu-opet-v-praze
-perex: "Festival bollywoodského filmu začíná ve středu 22. 10. v kině Lucerna a pokračuje do neděle v kině Světozor. A nebude chybět ani carrom."
+perex: "Všechny zveme na pořádný biják! Festival začíná jíž tuto středu 22. 10. v kině Lucerna trhákem Sholay 3D a pokračuje až do neděle 26. října v kině Světozor."
 publish_at: '2014-10-26T12:00:00+01:00'
 status: published
 pinned: false

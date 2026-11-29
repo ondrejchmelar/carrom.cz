@@ -1,7 +1,7 @@
 ---
 title: Carromový kroužek nejen pro mládež!
 slug: carromovy-krouzek-nejen-pro-mladez
-perex: "Od března pravidelně hrajeme carrom s mládeží v Klubu v Zelené v Dejvicích. To dáš, zkus to!"
+perex: Hraní carromu pro mládež pravidelně od března v Klubu v Zelené v Dejvicích. To dáš, zkus to! Více informací na krouzek@carrom.cz
 publish_at: '2013-04-05T12:00:00+01:00'
 status: published
 pinned: false

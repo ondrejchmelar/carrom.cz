@@ -1,7 +1,7 @@
 ---
 title: Romana Králová o carromu
 slug: romana-kralova-o-carromu
-perex: "Na ODM turnaji v Bad Reichenhall vedl s naší nejlepší hráčkou rozhovor pro internetové noviny Business Monitor pákistánský novinář Nadir Hussain."
+perex: "Na ODM turnaji v Bad Reichenhall vedl rozhovor pro internetové noviny Business Monitor s naší nejlepší hráčkou pakistánský novinář Nadir Hussain."
 publish_at: '2011-08-15T12:00:00+01:00'
 status: published
 pinned: false
@@ -11,5 +11,4 @@ date_approx: true
 source: old-site
 ---
 
-Na ODM turnaji v Bad Reichenhall vedl rozhovor pro internetové noviny Business Monitor s naší nejlepší hráčkou pakistánský novinář Nadir Hussain.
- Celý článek najdete [zde](http://www.businessmonitorpk.com/epaper/2011/february/page16.html).
+Na ODM turnaji v Bad Reichenhall vedl rozhovor pro internetové noviny Business Monitor s naší nejlepší hráčkou pakistánský novinář Nadir Hussain. Celý článek najdete [zde](http://www.businessmonitorpk.com/epaper/2011/february/page16.html).

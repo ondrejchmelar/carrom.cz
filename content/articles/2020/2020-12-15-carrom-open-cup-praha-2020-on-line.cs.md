@@ -1,7 +1,7 @@
 ---
 title: Carrom Open Cup Praha 2020 ON-LINE
 slug: carrom-open-cup-praha-2020-on-line
-perex: "15. Carrom Open Cup Praha se kvůli covidu hrál on-line pro omezený počet hráčů. Ve finále se utkali Johannes Jörg a Frank Fehr."
+perex: "15. ročník pražského turnaje se uskutečníl on-line ve formátu Corona turnaje pro omezený počet hráčů. Finále odehráli Johannes Jörg a Frank Fehr. Gratulujeme."
 publish_at: '2020-12-15T12:00:00+01:00'
 status: published
 pinned: false

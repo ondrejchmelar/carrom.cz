@@ -1,7 +1,7 @@
 ---
 title: Festival bollywoodského flimu
 slug: festival-bollywoodskeho-flimu
-perex: "Všechny zveme na pořádný biják: festival bollywoodského filmu v pražském kině Světozor od 10. do 13. října."
+perex: "Všechny zveme na pořádný biják, který uvidíte v pražském kině Světozor od 10. do 13. října."
 publish_at: '2013-10-13T12:00:00+01:00'
 status: published
 pinned: false

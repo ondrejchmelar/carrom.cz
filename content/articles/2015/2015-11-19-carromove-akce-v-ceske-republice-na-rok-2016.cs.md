@@ -1,7 +1,7 @@
 ---
 title: Carromové akce v České republice na rok 2016
 slug: carromove-akce-v-ceske-republice-na-rok-2016
-perex: "Kalendář carromových akcí na rok 2016: turnaje MČR v Pelhřimově, Letohradě a Praze, juniorské turnaje a v červenci Mistrovství Evropy v Praze."
+perex: 1. 4. MČR juniorů - SPŠ a SOU Pelhřimov
 publish_at: '2015-11-19T12:00:00+01:00'
 status: published
 pinned: false
