@@ -84,6 +84,14 @@ for (const [from, to] of Object.entries(redirects)) {
   if (!to || !exists(withBase(String(to)))) errors.push(`přesměrování ${from} → ${to}: cíl neexistuje`);
 }
 
+// ---------- launch: live address but preview settings left on ----------
+if (process.env.SITE_URL && new URL(process.env.SITE_URL).hostname.replace(/^www\./, '') === 'carrom.cz') {
+  if (m.settings.preview_banner) console.log('::warning::Web se staví pro carrom.cz, ale v data/settings.yaml je zapnutý preview_banner: všechny stránky mají noindex a pruh Testovací verze.');
+  for (const f of ['public/admin/config.yml', 'public/admin/vysledky/config.yml']) {
+    if (/^site_url:.*github\.io/m.test(fs.readFileSync(f, 'utf8'))) console.log(`::warning::${f}: site_url stále míří na github.io, přepište na https://carrom.cz/.`);
+  }
+}
+
 for (const e of errors.slice(0, 200)) console.log(`::error::${e}`);
 if (errors.length > 200) console.log(`… a dalších ${errors.length - 200}`);
 console.log(errors.length ? `${errors.length} chyb v hotovém webu.` : `Hotový web v pořádku (${alt.size} stránek s hreflang, ${nRed} přesměrování).`);
