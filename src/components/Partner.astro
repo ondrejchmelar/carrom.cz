@@ -1,8 +1,9 @@
 ---
-// One partner / sponsor banner above the footer on every page (data/settings.yaml → partner,
-// admin: Nastavení webu → Partner webu). Plain image link, no tracking scripts. Off until `enabled: true`;
+// One partner / sponsor strip above the footer on every page (data/settings.yaml → partner,
+// admin: Nastavení webu → Partner webu). Plain link, no tracking scripts. Off until `enabled: true`;
 // optional from/until dates (checked at build time and again in the browser, the site is rebuilt nightly).
-// Wide image for computers, optional taller image for phones (<picture>); without any image a text box.
+// Either a ready-made banner image (image + optional image_mobile) or the partner's logo in a navy strip
+// with a title, text and a button.
 import { model } from '../lib/data';
 import { t, url, type Lang } from '../lib/site';
 interface Props { lang: Lang }
@@ -13,30 +14,54 @@ const from = day(p.from), until = day(p.until);
 const today = new Date().toISOString().slice(0, 10);
 const show = p.enabled === true && !!p.url && (!until || until >= today);
 const src = (v: any) => (v ? (String(v).startsWith('/') ? url(v) : String(v)) : '');
-const img = src(p.image), imgMobile = src(p.image_mobile);
+const img = src(p.image), imgMobile = src(p.image_mobile), logo = src(p.logo);
 const label = t(p.label, lang) || 'Partner';
+const alt = t(p.alt, lang) || t(p.title, lang);
 ---
 {show && (
   <aside class="partner wrap" aria-label={label} data-from={from || undefined} data-until={until || undefined}>
-    <a href={p.url} rel="sponsored noopener">
-      {img ? (
+    {img ? (
+      <a class="banner" href={p.url} rel="sponsored noopener">
         <picture>
           {imgMobile && <source media="(max-width: 699px)" srcset={imgMobile} />}
-          <img src={img} alt={t(p.alt, lang) || t(p.title, lang)} loading="lazy" decoding="async" />
+          <img src={img} alt={alt} loading="lazy" decoding="async" />
         </picture>
-      ) : (
-        <span class="txt"><span class="eyebrow">{label}</span><strong>{t(p.title, lang)}</strong>{t(p.text, lang) && <span class="small">{t(p.text, lang)}</span>}</span>
-      )}
-    </a>
+      </a>
+    ) : (
+      <a class="strip" href={p.url} rel="sponsored noopener">
+        {logo && <img class="logo" src={logo} alt={alt} loading="lazy" decoding="async" />}
+        <span class="txt">
+          <span class="eyebrow">{label}</span>
+          {t(p.title, lang) && <strong>{t(p.title, lang)}</strong>}
+          {t(p.text, lang) && <span class="sub">{t(p.text, lang)}</span>}
+        </span>
+        {t(p.button, lang) && <span class="btn btn-red" aria-hidden="true">{t(p.button, lang)} →</span>}
+      </a>
+    )}
   </aside>
 )}
 <style>
   .partner { padding-block: 8px 40px; }
-  .partner a { display: block; color: var(--fg); text-decoration: none; border-radius: 16px; overflow: hidden; box-shadow: 0 6px 24px rgba(14, 27, 61, 0.18); transition: transform 0.15s, box-shadow 0.15s; }
+  .partner a { display: block; text-decoration: none; border-radius: 16px; overflow: hidden; box-shadow: 0 6px 24px rgba(14, 27, 61, 0.18); transition: transform 0.15s, box-shadow 0.15s; }
   .partner a:hover { transform: translateY(-2px); box-shadow: 0 10px 30px rgba(14, 27, 61, 0.26); }
-  .partner img { display: block; width: 100%; height: auto; }
-  .txt { display: flex; flex-direction: column; gap: 4px; background: var(--surface); padding: 20px 24px; }
-  .txt strong { font-size: 22px; }
+  .banner img { display: block; width: 100%; height: auto; }
+  .strip { display: flex !important; flex-direction: column; align-items: flex-start; gap: 14px; padding: 24px; color: #fff; background: radial-gradient(circle at 15% 50%, #1d3166 0, var(--navy) 70%); }
+  .logo { display: block; width: 170px; height: auto; }
+  .txt { display: flex; flex-direction: column; gap: 4px; }
+  .txt .eyebrow { color: var(--amber); }
+  .txt strong { font-family: var(--f-head); font-size: 30px; line-height: 1.05; color: #fff; }
+  .sub { color: var(--on-navy-muted); font-size: 17px; }
   @media (prefers-reduced-motion: reduce) { .partner a, .partner a:hover { transition: none; transform: none; } }
-  @media (min-width: 960px) { .partner { padding-block: 16px 56px; } .partner a { border-radius: 20px; } }
+  @media (min-width: 700px) {
+    .strip { flex-direction: row; align-items: center; gap: 32px; padding: 24px 40px; }
+    .txt { flex: 1; }
+    .strip .btn { flex: none; }
+  }
+  @media (min-width: 960px) {
+    .partner { padding-block: 16px 56px; }
+    .partner a { border-radius: 20px; }
+    .logo { width: 200px; }
+    .txt strong { font-size: 40px; }
+    .sub { font-size: 19px; }
+  }
 </style>

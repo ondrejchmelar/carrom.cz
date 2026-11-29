@@ -39,18 +39,20 @@ payment:
     cs: Startovné i ligové poplatky prosíme přednostně převodem na účet asociace. QR kód pro platbu najdete na stránce Asociace.
     en: Please pay entry and league fees by bank transfer to the association's account. The payment QR code is on the Association page.
 
-# Partner / sponzor: jeden proužek nad patičkou na všech stránkách. Obyčejný obrázek s odkazem, žádné měřicí skripty.
-# Zapíná se v adminu (Nastavení webu → Partner webu). Obrázky jsou zatím zástupné (vyrobené pro ukázku), dají se vyměnit.
-# Bez obrázku se ukáže textový proužek (nadpis + text).
+# Partner / sponzor: jeden proužek přes celou šířku nad patičkou na všech stránkách. Obyčejný odkaz, žádné měřicí skripty.
+# Zapíná se v adminu (Nastavení webu → Partner webu).
+# Buď logo partnera v tmavém proužku s nadpisem, textem a tlačítkem, nebo hotový banner (image, případně image_mobile).
 partner:
   enabled: false
   url: "https://carromshop.eu/"
-  image: /uploads/partneri/carromshop.webp          # široký obrázek pro počítač, 1200 × 240 px (poměr 5 : 1)
-  image_mobile: /uploads/partneri/carromshop-mobil.webp   # vyšší obrázek pro mobil, 800 × 400 px (2 : 1); prázdné = použije se široký
-  alt: { cs: "Carromshop.eu – e-shop s potřebami pro carrom", en: "Carromshop.eu – carrom equipment e-shop" }
+  logo: /uploads/partneri/carromshop-logo.png   # logo ze starého webu (průhledné pozadí)
   title: { cs: Carromshop.eu, en: Carromshop.eu }
   text: { cs: "E-shop s potřebami pro carrom", en: "Carrom equipment e-shop" }
-  label: { cs: Partner, en: Partner }
+  button: { cs: Do e-shopu, en: Visit the shop }
+  label: { cs: Partner České carromové asociace, en: Partner of the Czech Carrom Association }
+  alt: { cs: "Carromshop.eu – it's all about carrom!", en: "Carromshop.eu – it's all about carrom!" }
+  image: ""          # hotový banner pro počítač, 1200 × 240 px (5 : 1); když je vyplněný, logo a texty se nepoužijí
+  image_mobile: ""   # hotový banner pro mobil, 800 × 400 px (2 : 1); prázdné = použije se ten pro počítač
   from: ""           # od kdy (RRRR-MM-DD), prázdné = hned
   until: ""          # do kdy včetně, prázdné = bez konce
 
