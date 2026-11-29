@@ -12,7 +12,7 @@ old_url: "/mcr/mcr_2018.php#juniori"
 results:
   juniors:
     - { place: 1, player: rostislav-borsky, club_at_time: Praha }
-    - { place: 2, player: tomas-chmelar, club_at_time: SPŠ a SOU Pelhřimov }
+    - { place: 2, player: tomas-chmelar-junior, club_at_time: SPŠ a SOU Pelhřimov }
     - { place: 3, player: krystof-melmuka, club_at_time: SPŠ a SOU Pelhřimov }
     - { place: 4, player: michaela-pavelova, club_at_time: Gymnázium Letohad }
     - { place: 5, player: jakub-muller, club_at_time: Gymnázium Letohad }

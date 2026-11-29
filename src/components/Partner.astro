@@ -1,0 +1,36 @@
+---
+// One partner / sponsor slot above the footer (data/settings.yaml → partner, admin: Nastavení webu → Partner).
+// Plain image link, no tracking scripts. Off until `enabled: true`; optional from/until dates
+// (checked at build time and again in the browser, because the site is only rebuilt nightly).
+import { model } from '../lib/data';
+import { t, url, type Lang } from '../lib/site';
+interface Props { lang: Lang }
+const { lang } = Astro.props;
+const p = (model().settings.partner ?? {}) as any;
+const day = (d: any) => (d instanceof Date ? d.toISOString().slice(0, 10) : d ? String(d) : '');
+const from = day(p.from), until = day(p.until);
+const today = new Date().toISOString().slice(0, 10);
+const show = p.enabled === true && !!p.url && (!until || until >= today);
+const img = p.image ? (String(p.image).startsWith('/') ? url(p.image) : p.image) : '';
+const label = t(p.label, lang) || 'Partner';
+---
+{show && (
+  <aside class="partner wrap" aria-label={label} data-from={from || undefined} data-until={until || undefined}>
+    <span class="eyebrow">{label}</span>
+    <a href={p.url} rel="sponsored noopener">
+      {img
+        ? <img src={img} alt={t(p.alt, lang) || t(p.title, lang)} loading="lazy" decoding="async" />
+        : <span class="txt"><strong>{t(p.title, lang)}</strong>{t(p.text, lang) && <span class="small">{t(p.text, lang)}</span>}</span>}
+    </a>
+  </aside>
+)}
+<style>
+  .partner { display: flex; flex-direction: column; align-items: center; gap: 8px; padding-block: 24px 32px; text-align: center; }
+  .partner .eyebrow { color: var(--muted); }
+  .partner a { display: block; color: var(--fg); text-decoration: none; }
+  .partner img { display: block; max-width: 100%; height: auto; max-height: 120px; border-radius: 8px; }
+  .txt { display: flex; flex-direction: column; gap: 2px; background: var(--surface); border: 1px solid var(--line); border-radius: 12px; padding: 14px 22px; min-height: 44px; }
+  .txt strong { font-size: 18px; }
+  .partner a:hover .txt { border-color: var(--chip-line); }
+  .partner a:hover strong { color: var(--red); }
+</style>

@@ -2,7 +2,7 @@
 main:
   - { page: hra-carrom, label: { cs: Hra carrom,     en: The game } }
   - { page: vysledky,   label: { cs: Výsledky,       en: Results } }
-  - { page: ligy,       label: { cs: Ligy,           en: Leagues } }
+  - { page: ligy,       label: { cs: Soutěže,        en: Leagues } }
   - { page: novinky,    label: { cs: Novinky,        en: News } }
   - { page: galerie,    label: { cs: Galerie,        en: Gallery } }
   - { page: asociace,   label: { cs: Asociace,       en: Association } }
@@ -15,7 +15,7 @@ tabbar:
   - { page: domu,     label: { cs: Domů,     en: Home },     icon: home }
   - { page: novinky,  label: { cs: Novinky,  en: News },     icon: news }
   - { page: vysledky, label: { cs: Výsledky, en: Results },  icon: trophy }
-  - { page: ligy,     label: { cs: Ligy,     en: Leagues },  icon: users }
+  - { page: ligy,     label: { cs: Soutěže,  en: Leagues },  icon: users }
   - { page: vice,     label: { cs: Více,     en: More },     icon: menu }
 
 # Menu „Více“ na mobilu

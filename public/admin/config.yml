@@ -145,6 +145,7 @@ collections:
       - { name: contact_email, label: Kontaktní e-mail (jen adresy asociace), widget: string, required: false }
       - { name: archive_url, label: Archiv všech ročníků (odkaz), widget: string, required: false, hint: "Např. šampionát v SoL lit" }
       - { name: since, label: Hraje se od roku, widget: string, pattern: ['^\d{4}$', 'Rok čtyřmi číslicemi'], required: false }
+      - { name: order, label: Pořadí v archivu výsledků, widget: number, value_type: int, required: false, hint: "Menší číslo = dřív. Bez čísla jsou soutěže až za nimi, podle kódu." }
 
   - divider: true
 
@@ -460,6 +461,20 @@ collections:
               - { name: bic, label: BIC, widget: string, required: false }
               - { name: transparent_url, label: Odkaz na transparentní účet, widget: string, required: false, pattern: ['^https?://', 'Musí začínat http:// nebo https://'] }
               - { name: note, label: Text u plateb, widget: object, fields: [{ name: cs, label: Česky, widget: text }, { name: en, label: Anglicky, widget: text }] }
+          - name: partner
+            label: Partner webu (proužek nad patičkou)
+            widget: object
+            collapsed: true
+            fields:
+              - { name: enabled, label: Zobrazit na webu, widget: boolean, default: false, required: false, hint: "Zapnuto = proužek se ukáže na všech stránkách po příštím sestavení webu." }
+              - { name: url, label: Odkaz, widget: string, pattern: ['^https?://', 'Musí začínat http:// nebo https://'] }
+              - { name: image, label: Obrázek (banner), widget: image, required: false, hint: "Nejlépe široký proužek, např. 1200 × 200 px. Bez obrázku se ukáže textový proužek z nadpisu a textu." }
+              - { name: alt, label: Popis obrázku (pro nevidomé), widget: object, fields: [{ name: cs, label: Česky, widget: string, required: false }, { name: en, label: Anglicky, widget: string, required: false }] }
+              - { name: title, label: Nadpis textového proužku, widget: object, fields: [{ name: cs, label: Česky, widget: string, required: false }, { name: en, label: Anglicky, widget: string, required: false }] }
+              - { name: text, label: Text textového proužku, widget: object, fields: [{ name: cs, label: Česky, widget: string, required: false }, { name: en, label: Anglicky, widget: string, required: false }] }
+              - { name: label, label: Štítek nad proužkem, widget: object, fields: [{ name: cs, label: Česky, widget: string, required: false }, { name: en, label: Anglicky, widget: string, required: false }] }
+              - { name: from, label: Zobrazit od, widget: datetime, time_format: false, format: YYYY-MM-DD, required: false }
+              - { name: until, label: Zobrazit do (včetně), widget: datetime, time_format: false, format: YYYY-MM-DD, required: false }
           - name: calendars
             label: Sdílené Google kalendáře
             widget: list

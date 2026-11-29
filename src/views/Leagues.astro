@@ -12,11 +12,11 @@ const rest = clubs.slice(1);
 const seasonOf = (code: string) => m.editionList.filter((e: any) => e.code === code).at(-1);
 const mainSeason = main?.league ? seasonOf(main.league) : null;
 ---
-<Base title={tr(lang, 'Ligy a kde si zahrát', 'Leagues and where to play')} description={LIST_DESCRIPTIONS.leagues[lang]} lang={lang} current="ligy">
+<Base title={tr(lang, 'Soutěže a kde si zahrát', 'Leagues and where to play')} description={LIST_DESCRIPTIONS.leagues[lang]} lang={lang} current="ligy">
   <div class="wrap page">
     <div class="page-head">
-      <h1>{tr(lang, 'Ligy a kde si zahrát', 'Leagues and where to play')}</h1>
-      <p class="lede">{tr(lang, 'Carrom se nejlíp naučíš u desky s ostatními. Do lig se může přihlásit každý, nováčky rádi uvidíme.', 'The best way to learn carrom is at the board with others. Anyone can join a league, and newcomers are very welcome. Most players speak English too.')}</p>
+      <h1>{tr(lang, 'Soutěže a kde si zahrát', 'Leagues and where to play')}</h1>
+      <p class="lede">{tr(lang, 'Carrom se nejlíp naučíš u desky s ostatními. Do soutěží se může přihlásit každý, nováčky rádi uvidíme.', 'The best way to learn carrom is at the board with others. Anyone can join a league, and newcomers are very welcome. Most players speak English too.')}</p>
     </div>
     {main && (
       <section class="card-navy feature" id={main.id}>
@@ -28,8 +28,7 @@ const mainSeason = main?.league ? seasonOf(main.league) : null;
           {main.email && <div><dt><a href={`mailto:${main.email}`}>{main.email}</a></dt><dd>{tr(lang, 'Dotazy a přihlášky', 'Questions and sign-up')}</dd></div>}
         </dl>
         <div class="btn-row">
-          {mainSeason && <a class="btn btn-red" href={L(`/ligy/${mainSeason.code}/${mainSeason.year}/`, lang)}>{tr(lang, 'Tabulka a playoff', 'Table and playoff')} {mainSeason.year}</a>}
-          {mainSeason?.links?.evening_signup_url && <a class="btn btn-ghost-light" href={mainSeason.links.evening_signup_url}>{tr(lang, 'Rezervační tabulka', 'Evening sign-up sheet')}</a>}
+          {mainSeason && <a class="btn btn-red" href={L(`/ligy/${mainSeason.code}/${mainSeason.year}/`, lang)}>{tr(lang, 'Tabulka a rezervace', 'Table and booking')} {mainSeason.year}</a>}
         </div>
       </section>
     )}

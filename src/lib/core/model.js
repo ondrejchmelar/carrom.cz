@@ -156,7 +156,8 @@ export function buildModel(raw, { today = new Date() } = {}) {
     roles: raw.roles ?? {},
     redirects: raw.redirects ?? {},
     gallery,
-    competitions,
+    // Order of the results archive: by `order` (PCL first), the rest keep file-name order.
+    competitions: Object.fromEntries(Object.entries(competitions).sort(([, a], [, b]) => (a.order ?? 99) - (b.order ?? 99))),
     editions,
     editionList,
     upcoming,

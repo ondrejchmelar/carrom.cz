@@ -39,6 +39,19 @@ payment:
     cs: Startovné i ligové poplatky prosíme přednostně převodem na účet asociace. QR kód pro platbu najdete na stránce Asociace.
     en: Please pay entry and league fees by bank transfer to the association's account. The payment QR code is on the Association page.
 
+# Partner / sponzor: jeden proužek nad patičkou na všech stránkách. Obyčejný obrázek s odkazem, žádné měřicí skripty.
+# Zapíná se v adminu (Nastavení webu → Partner webu). Bez obrázku se ukáže textový proužek (nadpis + text).
+partner:
+  enabled: false
+  url: "https://carromshop.eu/"
+  image: ""          # např. /uploads/partneri/carromshop.png (šířka do 1200 px, výška zobrazení max. 120 px)
+  alt: { cs: "Carromshop.eu – e-shop s potřebami pro carrom", en: "Carromshop.eu – carrom equipment e-shop" }
+  title: { cs: Carromshop.eu, en: Carromshop.eu }
+  text: { cs: "E-shop s potřebami pro carrom", en: "Carrom equipment e-shop" }
+  label: { cs: Partner, en: Partner }
+  from: ""           # od kdy (RRRR-MM-DD), prázdné = hned
+  until: ""          # do kdy včetně, prázdné = bez konce
+
 # Sdílené Google kalendáře ČCA (Novinky, „Mějte akce v telefonu“). id = adresa kalendáře.
 calendars:
   - { id: 2tqu2p9knbel9ll7agphkltb44@group.calendar.google.com, cs: České turnaje, en: Czech tournaments }

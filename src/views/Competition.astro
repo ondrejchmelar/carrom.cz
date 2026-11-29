@@ -26,7 +26,7 @@ const tail = (e: any) => {
 <Base title={t(c.name, lang)} description={competitionDescription(m, c, code, lang)} lang={lang} current={league ? 'ligy' : 'vysledky'}>
   <div class="wrap page">
     <div class="page-head">
-      <a class="small" href={L(league ? '/ligy/' : '/vysledky/', lang)}>{league ? tr(lang, 'Ligy', 'Leagues') : tr(lang, 'Výsledky', 'Results')}</a>
+      <a class="small" href={L(league ? '/ligy/' : '/vysledky/', lang)}>{league ? tr(lang, 'Soutěže', 'Leagues') : tr(lang, 'Výsledky', 'Results')}</a>
       <h1>{t(c.name, lang)}</h1>
       {c.description && <p class="lede">{nbsp(t(c.description, lang), lang)}</p>}
       {c.contact_email && <p class="small">{tr(lang, 'Kontakt', 'Contact')}: <a href={`mailto:${c.contact_email}`} style="color: var(--red)">{c.contact_email}</a></p>}
