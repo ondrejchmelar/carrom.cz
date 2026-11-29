@@ -47,21 +47,33 @@ GitHub organizace s pravidly (rulesets) pro `.github/`, `tools/` a `data/roles.y
    Záložně jde *Sign in with Token* (Fine-grained token, jen repo `carrom.cz`, Contents: Read and write).
 3. **Doména carrom.cz** (až bude web hotový). Doména poběží přes Cloudflare (zdarma), protože GitHub Pages
    neumí přesměrování a staré adresy (`/cml/cml_2011.php` …) musí vracet skutečné 301, jinak je Google zahodí.
+   Pořadí je důležité: všechno, co jde připravit, se připraví, dokud na carrom.cz běží starý web.
+
+   **Příprava (starý web pořád běží)**
    1. Cloudflare → *Add a domain* `carrom.cz` (plán Free). Cloudflare načte současné DNS záznamy:
-      zkontroluj, že jsou mezi nimi **MX, SPF/TXT a DKIM** (e-mail běží dál u současného hostingu).
+      zkontroluj, že jsou mezi nimi **MX, SPF/TXT a DKIM** (e-mail běží dál u současného hostingu) a `eurocup`.
    2. Záznamy webu: `carrom.cz` A → `185.199.108.153`, `185.199.109.153`, `185.199.110.153`, `185.199.111.153`,
-      `www` CNAME → `ondrejchmelar.github.io`. Zatím **DNS only** (šedý mráček).
-   3. U registrátora domény změnit nameservery na ty od Cloudflare.
-   4. GitHub → Settings → Pages → Custom domain `carrom.cz`, počkat na certifikát, zapnout *Enforce HTTPS*.
-   5. Teprve pak v Cloudflare přepnout oba záznamy webu na **Proxied** (oranžový mráček)
-      a SSL/TLS nastavit na **Full (strict)**.
-   6. Přesměrování: `npm run redirects:cloudflare > redirects.csv`, v Cloudflare → *Bulk Redirects* →
+      `www` CNAME → `ondrejchmelar.github.io` (bez `/carrom.cz`, web GitHub pozná podle vlastní domény v Pages).
+      Zatím **DNS only** (šedý mráček).
+   3. Přesměrování: `npm run redirects:cloudflare > redirects.csv`, v Cloudflare → *Bulk Redirects* →
       *Create Bulk Redirect List* → importovat CSV → *Continue to Redirect Rules* → *Save and Deploy*.
-      Po změně `data/redirects.yaml` seznam znovu nahrát. Skript na stránce 404 zůstává jako záloha.
-   7. Settings → Secrets and variables → Actions → Variables: `SITE_URL=https://carrom.cz`, `BASE_PATH=/`.
-   8. `data/settings.yaml`: vypnout `preview_banner` (jinak mají všechny stránky `noindex`).
-   9. `public/admin/config.yml` a `public/admin/vysledky/config.yml`: `site_url: https://carrom.cz/`;
-      v `auth/wrangler.toml` a `wrangler.toml` odebrat `ondrejchmelar.github.io` z `ALLOWED_DOMAINS`.
+      Začnou platit, až budou záznamy webu Proxied (krok 7). Po změně `data/redirects.yaml` seznam znovu nahrát.
+      Skript na stránce 404 zůstává jako záloha.
+
+   **Přepnutí (v jeden den, v tomto pořadí)**
+   4. Settings → Secrets and variables → Actions → Variables: `SITE_URL=https://carrom.cz`, `BASE_PATH=/`.
+      Ve stejném commitu v `public/admin/config.yml` a `public/admin/vysledky/config.yml` nastavit
+      `site_url: https://carrom.cz/`.
+      Od tohoto nasazení náhled na github.io nefunguje správně, proto hned pokračuj.
+   5. U registrátora domény změnit nameservery na ty od Cloudflare. Počkat, až Cloudflare hlásí doménu jako aktivní.
+   6. GitHub → Settings → Pages → Custom domain `carrom.cz`, počkat na certifikát, zapnout *Enforce HTTPS*.
+      Do té doby staré adresy přesměrovává jen skript na stránce 404.
+   7. Teprve pak v Cloudflare přepnout oba záznamy webu na **Proxied** (oranžový mráček)
+      a SSL/TLS nastavit na **Full (strict)**. Od teď platí přesměrování z kroku 3.
+
+   **Po spuštění**
+   8. V `auth/wrangler.toml` a `wrangler.toml` odebrat `ondrejchmelar.github.io` z `ALLOWED_DOMAINS`.
+   9. Kontrola: `https://carrom.cz` i `www` přes HTTPS, stará adresa vrací 301, přihlášení do `/admin/`.
    10. Google Search Console: přidat doménu `carrom.cz` a odeslat `https://carrom.cz/sitemap.xml`.
    11. Počítadlo návštěv: v Cloudflare → Web Analytics přidat `carrom.cz` (u proxované domény stačí zapnout)
        a token doplnit do `data/settings.yaml` → `analytics` jako `{ host: carrom.cz, token: … }`.

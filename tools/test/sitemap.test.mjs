@@ -21,12 +21,9 @@ test('sitemap lists only pages whose canonical is themselves, with their alterna
   page(dir, 'admin/prehled/index.html', `<link rel="canonical" href="${S}admin/prehled/">`);
   const opts = { site: 'https://example.org', base: '/carrom.cz/' };
 
-  const preview = collectPages(dir, { ...opts, preview: true });
-  assert.deepEqual(preview.map((p) => p.loc), [S, `${S}en/`]);
-  assert.deepEqual(preview[0].alternates, [{ hreflang: 'cs', href: S }, { hreflang: 'en', href: `${S}en/` }]);
-
-  const live = collectPages(dir, { ...opts, preview: false });
-  assert.deepEqual(live.map((p) => p.loc), [S], 'noindex pages are left out once the preview banner is off');
+  const live = collectPages(dir, opts);
+  assert.deepEqual(live.map((p) => p.loc), [S], 'noindex pages are left out');
+  assert.deepEqual(live[0].alternates, [{ hreflang: 'cs', href: S }, { hreflang: 'en', href: `${S}en/` }]);
 
   const xml = sitemapXml(live);
   assert.match(xml, /<loc>https:\/\/example\.org\/carrom\.cz\/<\/loc>/);

@@ -147,7 +147,6 @@ table.data tr.cut td { border-bottom: 2px solid var(--red); }
 .event .cta { grid-column: 1 / -1; }
 
 .notice { background: #FFF6E0; border: 1px solid #EED9A6; border-radius: 12px; padding: 12px 14px; font-size: 15px; }
-.preview-banner { background: var(--amber); color: var(--navy); font-size: 14px; font-weight: 600; text-align: center; padding: 6px var(--gutter); }
 
 @media (min-width: 960px) {
   h1 { font-size: 64px; }

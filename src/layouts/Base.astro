@@ -37,7 +37,7 @@ const desc = description ?? (lang === 'en' ? 'Carrom in the Czech Republic: tour
     <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
     <title>{fullTitle}</title>
     <meta name="description" content={desc} />
-    {(noindex || m.settings.preview_banner) && <meta name="robots" content="noindex" />}
+    {noindex && <meta name="robots" content="noindex" />}
     <link rel="icon" href={url('/favicon.ico')} sizes="any" />
     <link rel="icon" href={url('/brand/emblem.svg')} type="image/svg+xml" />
     <link rel="apple-touch-icon" href={url('/apple-touch-icon.png')} />
@@ -56,9 +56,6 @@ const desc = description ?? (lang === 'en' ? 'Carrom in the Czech Republic: tour
     <link rel="sitemap" type="application/xml" href={url('/sitemap.xml')} />
   </head>
   <body>
-    {m.settings.preview_banner && (
-      <aside class="preview-banner" aria-label={lang === "en" ? "Test version" : "Testovací verze"}>{lang === 'en' ? 'Test version of the new site. Some data are samples.' : 'Testovací verze nového webu. Část dat je ukázková.'}</aside>
-    )}
     <a class="skip" href={lang === 'en' ? '#content' : '#obsah'}>{lang === 'en' ? 'Skip to content' : 'Přeskočit na obsah'}</a>
     <Header lang={lang} current={current} alt={altHref} />
     <main id={lang === 'en' ? 'content' : 'obsah'} tabindex="-1">

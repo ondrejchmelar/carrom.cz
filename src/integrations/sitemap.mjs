@@ -1,12 +1,10 @@
 // Writes sitemap.xml after the build from the finished pages themselves:
 // a page is listed when its <link rel="canonical"> points to itself (so English copies of
 // Czech-only stories, the 404 page and the admin are left out), with the cs/en alternates
-// the page declares. Pages marked noindex are left out too, except while the preview banner
-// makes every page noindex (data/settings.yaml preview_banner).
+// the page declares. Pages marked noindex are left out too.
 import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
-import yaml from 'js-yaml';
 
 const esc = (s) => s.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
 const attr = (tag, name) => (new RegExp(`\\b${name}="([^"]*)"`).exec(tag) ?? [])[1];
@@ -23,7 +21,7 @@ function htmlFiles(dir) {
 }
 
 /** Pages to list: [{ loc, alternates: [{ hreflang, href }] }], sorted by URL. */
-export function collectPages(dist, { site, base, preview }) {
+export function collectPages(dist, { site, base }) {
   const root = new URL(base.replace(/\/?$/, '/'), site);
   const pages = [];
   for (const file of htmlFiles(dist)) {
@@ -34,7 +32,7 @@ export function collectPages(dist, { site, base, preview }) {
     const links = head.match(/<link\b[^>]*>/g) ?? [];
     const canonical = links.map((l) => (attr(l, 'rel') === 'canonical' ? attr(l, 'href') : null)).find(Boolean);
     if (!canonical || unesc(canonical) !== self) continue;
-    if (!preview && /<meta name="robots" content="[^"]*noindex/.test(head)) continue;
+    if (/<meta name="robots" content="[^"]*noindex/.test(head)) continue;
     const alternates = links
       .filter((l) => attr(l, 'rel') === 'alternate' && attr(l, 'hreflang'))
       .map((l) => ({ hreflang: attr(l, 'hreflang'), href: unesc(attr(l, 'href')) }));
@@ -61,8 +59,7 @@ export default function sitemap() {
       'astro:config:done': ({ config }) => { cfg = config; },
       'astro:build:done': ({ dir, logger }) => {
         const dist = fileURLToPath(dir);
-        const settings = yaml.load(fs.readFileSync(new URL('../../data/settings.yaml', import.meta.url), 'utf8')) ?? {};
-        const pages = collectPages(dist, { site: cfg.site, base: cfg.base, preview: !!settings.preview_banner });
+        const pages = collectPages(dist, { site: cfg.site, base: cfg.base, });
         fs.writeFileSync(path.join(dist, 'sitemap.xml'), sitemapXml(pages));
         logger.info(`sitemap.xml: ${pages.length} stránek`);
       },

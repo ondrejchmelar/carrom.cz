@@ -442,7 +442,6 @@ collections:
         label: Nastavení
         file: data/settings.yaml
         fields:
-          - { name: preview_banner, label: Pruh „Testovací verze“, widget: boolean }
           - name: player_page
             label: Stránky hráčů
             widget: object

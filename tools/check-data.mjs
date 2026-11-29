@@ -25,15 +25,14 @@ for (const [id, s] of Object.entries(model.seasons)) {
   console.log(`${id}: ${s.table.length} hráčů v tabulce, ${s.matches.length} zápasů, fáze ${s.phase}${s.complete ? ', playoff dohráno' : ''}`);
 }
 
-// Sample data is marked "UKÁZKA" in a comment. Fine on the preview, never on the live site.
+// Sample data is marked "UKÁZKA" in a comment. It must never be published.
 const walk = (dir) => readdirSync(dir, { withFileTypes: true }).flatMap((e) => (e.isDirectory() ? walk(join(dir, e.name)) : [join(dir, e.name)]));
 const samples = ['data', 'content']
   .flatMap(walk)
   .filter((f) => /\.(ya?ml|md)$/.test(f))
   .filter((f) => readFileSync(f, 'utf8').includes('UKÁZKA'));
-if (samples.length && model.settings.preview_banner === false) {
-  for (const f of samples) console.error(`::error file=${f}::ukázková data (UKÁZKA) na ostrém webu: nahraďte skutečnými údaji nebo soubor smažte`);
+if (samples.length) {
+  for (const f of samples) console.error(`::error file=${f}::ukázková data (UKÁZKA) na webu: nahraďte skutečnými údaji nebo soubor smažte`);
   process.exit(1);
 }
-if (samples.length) console.log(`Ukázková data (UKÁZKA), před spuštěním opravit: ${samples.join(', ')}`);
 console.log(`Hotovo: ${model.warnings.length} upozornění.`);

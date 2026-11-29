@@ -86,7 +86,6 @@ for (const [from, to] of Object.entries(redirects)) {
 
 // ---------- launch: live address but preview settings left on ----------
 if (process.env.SITE_URL && new URL(process.env.SITE_URL).hostname.replace(/^www\./, '') === 'carrom.cz') {
-  if (m.settings.preview_banner) console.log('::warning::Web se staví pro carrom.cz, ale v data/settings.yaml je zapnutý preview_banner: všechny stránky mají noindex a pruh Testovací verze.');
   for (const f of ['public/admin/config.yml', 'public/admin/vysledky/config.yml']) {
     if (/^site_url:.*github\.io/m.test(fs.readFileSync(f, 'utf8'))) console.log(`::warning::${f}: site_url stále míří na github.io, přepište na https://carrom.cz/.`);
   }
