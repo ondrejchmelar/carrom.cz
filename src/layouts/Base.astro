@@ -1,4 +1,5 @@
 ---
+import '../styles/fonts.css';
 import '../styles/global.css';
 import Header from '../components/Header.astro';
 import Footer from '../components/Footer.astro';
@@ -52,9 +53,6 @@ const desc = description ?? (lang === 'en' ? 'Carrom in the Czech Republic: tour
     <meta property="og:title" content={fullTitle} />
     <meta property="og:description" content={desc} />
     <meta property="og:image" content={new URL(url('/brand/icon-512.png'), Astro.site).href} />
-    <link rel="preconnect" href="https://fonts.googleapis.com" />
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,800&family=Figtree:wght@400;500;600;700&display=swap" />
     <link rel="alternate" type="text/calendar" title="Kalendář ČCA" href={url('/kalendar.ics')} />
     <link rel="sitemap" type="application/xml" href={url('/sitemap.xml')} />
   </head>

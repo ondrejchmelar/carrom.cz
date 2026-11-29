@@ -4,6 +4,9 @@
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
   <meta name="robots" content="noindex" />
+  <!-- Bezpečnost: skripty jen z carrom.cz (Sveltia je uložená v repu, vendor/) a z unpkg.com, odkud si Sveltia
+       sama dotahuje pomocné knihovny v pevných verzích. Data jen na GitHub a do přihlašovací služby. -->
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://unpkg.com; connect-src 'self' blob: data: https://api.github.com https://carrom-cz.chmelar-o.workers.dev https://unpkg.com https://www.githubstatus.com; img-src 'self' blob: data: https://*.githubusercontent.com; media-src 'self' blob: data:; frame-src 'self' blob:; style-src 'self' 'unsafe-inline' blob:; font-src 'self' data: https://cdn.jsdelivr.net; worker-src 'self' blob:; object-src 'none'; base-uri 'self'" />
   <title>Zápis výsledků lig · carrom.cz</title>
   <link rel="icon" href="../../favicon.ico" />
   <meta name="theme-color" content="#0E1B3D" />
@@ -14,7 +17,8 @@
 </head>
 <body>
   <!-- Sveltia CMS: Git-based admin. Data are YAML/Markdown files in this repository. -->
-  <script src="https://unpkg.com/@sveltia/cms@0.262.4/dist/sveltia-cms.js"></script>
+  <!-- Sveltia CMS 0.262.4 uložená v repu (ne z CDN). Aktualizace: viz public/admin/vendor/README.md -->
+  <script src="../vendor/sveltia-cms-0.262.4/sveltia-cms.js"></script>
   <script src="../playoff.js"></script>
 </body>
 </html>
