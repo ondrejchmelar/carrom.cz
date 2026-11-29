@@ -5,6 +5,7 @@ import PaymentNote from '../components/PaymentNote.astro';
 import YearNav from '../components/YearNav.astro';
 import fs from 'node:fs';
 import { model } from '../lib/data';
+import { editionDescription } from '../lib/describe';
 import { url, L, t, tr, nbsp, editionName, dateLong, weekday, dateShort, type Lang } from '../lib/site';
 interface Props { id: string; lang?: Lang }
 const { lang = 'cs' } = Astro.props;
@@ -25,7 +26,7 @@ const videoId = (() => {
   return m ? m[1] : null;
 })();
 ---
-<Base title={editionName(ed, lang)} lang={lang} current="vysledky">
+<Base title={editionName(ed, lang)} description={editionDescription(m, ed, lang)} lang={lang} current="vysledky">
   <div class="wrap page">
     <div class="page-head">
       <a class="small" href={L(`/vysledky/${ed.code}/`, lang)}>{t(ed.competition.name, lang)}</a>

@@ -7,6 +7,7 @@ import PaymentNote from '../components/PaymentNote.astro';
 import YearNav from '../components/YearNav.astro';
 import fs from 'node:fs';
 import { model } from '../lib/data';
+import { editionDescription } from '../lib/describe';
 import { L, url, t, tr, dateShort, shortNames, plainName, playerLink, type Lang } from '../lib/site';
 interface Props { id: string; lang?: Lang }
 const { lang = 'cs' } = Astro.props;
@@ -33,7 +34,7 @@ const archive = !!s && s.matches.length === 0;
 const docs = m.documents.filter((d: any) => d.edition === ed.id && fs.existsSync(`public${t(d.file)}`));
 const signupOpen = !!ed.links?.signup_url && ['planned', 'registration_open'].includes(ed.status);
 ---
-<Base title={`${t(ed.competition.name, lang)} ${ed.year}`} lang={lang} current="ligy">
+<Base title={`${t(ed.competition.name, lang)} ${ed.year}`} description={editionDescription(m, ed, lang)} lang={lang} current="ligy">
   <div class="wrap page">
     <div class="page-head">
       <a class="small" href={L(`/ligy/${ed.code}/`, lang)}>{t(ed.competition.name, lang)}</a>

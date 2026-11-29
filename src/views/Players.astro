@@ -1,6 +1,7 @@
 ---
 import Base from '../layouts/Base.astro';
 import { model } from '../lib/data';
+import { LIST_DESCRIPTIONS } from '../lib/describe';
 import { L, tr, fullName, type Lang } from '../lib/site';
 interface Props { lang?: Lang }
 const { lang = 'cs' } = Astro.props;
@@ -8,7 +9,7 @@ const m = model();
 const list = Object.values(m.players).filter((p: any) => p.hasPage).sort((a: any, b: any) => a.last_name.localeCompare(b.last_name, 'cs')) as any[];
 const pp = m.settings.player_page ?? {};
 ---
-<Base title={tr(lang, 'Hráči', 'Players')} lang={lang} current="vysledky">
+<Base title={tr(lang, 'Hráči', 'Players')} description={LIST_DESCRIPTIONS.players[lang]} lang={lang} current="vysledky">
   <div class="wrap page">
     <div class="page-head">
       <a class="small" href={L('/vysledky/', lang)}>{tr(lang, 'Výsledky', 'Results')}</a>

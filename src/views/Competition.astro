@@ -2,6 +2,7 @@
 // Seasons of one competition: tournaments under /vysledky/<code>/, leagues under /ligy/<code>/.
 import Base from '../layouts/Base.astro';
 import { model } from '../lib/data';
+import { competitionDescription } from '../lib/describe';
 import { L, t, tr, nbsp, editionName, editionUrl, dateShort, fullName, plainName, type Lang } from '../lib/site';
 interface Props { code: string; lang?: Lang }
 const { code, lang = 'cs' } = Astro.props;
@@ -22,7 +23,7 @@ const tail = (e: any) => {
   return tr(lang, 'Výsledky nejsou k dispozici', 'No results available');
 };
 ---
-<Base title={t(c.name, lang)} lang={lang} current={league ? 'ligy' : 'vysledky'}>
+<Base title={t(c.name, lang)} description={competitionDescription(m, c, code, lang)} lang={lang} current={league ? 'ligy' : 'vysledky'}>
   <div class="wrap page">
     <div class="page-head">
       <a class="small" href={L(league ? '/ligy/' : '/vysledky/', lang)}>{league ? tr(lang, 'Ligy', 'Leagues') : tr(lang, 'Výsledky', 'Results')}</a>

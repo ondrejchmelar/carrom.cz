@@ -2,6 +2,7 @@
 import Base from '../layouts/Base.astro';
 import YearNav from '../components/YearNav.astro';
 import { articles } from '../lib/articles';
+import { newsYearDescription } from '../lib/describe';
 import { L, tr, dateShort, nbsp, type Lang } from '../lib/site';
 interface Props { year: number; lang?: Lang }
 const { year, lang = 'cs' } = Astro.props;
@@ -9,7 +10,7 @@ const all = await articles(lang);
 const items = all.filter((a) => a.year === year);
 const years = [...new Set(all.map((a) => a.year))].map((y) => ({ id: String(y), year: y, href: L(`/novinky/${y}/`, lang) }));
 ---
-<Base title={tr(lang, `Zprávy ${year}`, `Stories ${year}`)} lang={lang} current="novinky">
+<Base title={tr(lang, `Zprávy ${year}`, `Stories ${year}`)} description={newsYearDescription(year, items.length, lang)} lang={lang} current="novinky">
   <div class="wrap page">
     <div class="page-head">
       <a class="small" href={L('/novinky/', lang)}>{tr(lang, 'Novinky', 'News')}</a>

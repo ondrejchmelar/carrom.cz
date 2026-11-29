@@ -1,6 +1,7 @@
 ---
 import Base from '../layouts/Base.astro';
 import { model } from '../lib/data';
+import { LIST_DESCRIPTIONS } from '../lib/describe';
 import { L, t, tr, nbsp, dateShort, type Lang } from '../lib/site';
 interface Props { lang?: Lang }
 const { lang = 'cs' } = Astro.props;
@@ -11,7 +12,7 @@ const rest = clubs.slice(1);
 const seasonOf = (code: string) => m.editionList.filter((e: any) => e.code === code).at(-1);
 const mainSeason = main?.league ? seasonOf(main.league) : null;
 ---
-<Base title={tr(lang, 'Ligy a kde si zahrát', 'Leagues and where to play')} lang={lang} current="ligy">
+<Base title={tr(lang, 'Ligy a kde si zahrát', 'Leagues and where to play')} description={LIST_DESCRIPTIONS.leagues[lang]} lang={lang} current="ligy">
   <div class="wrap page">
     <div class="page-head">
       <h1>{tr(lang, 'Ligy a kde si zahrát', 'Leagues and where to play')}</h1>

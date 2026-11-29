@@ -4,6 +4,7 @@ import Base from '../layouts/Base.astro';
 import McrTable from '../components/McrTable.astro';
 import YearNav from '../components/YearNav.astro';
 import { model } from '../lib/data';
+import { yearDescription } from '../lib/describe';
 import { L, t, tr, editionName, editionUrl, dateShort, fullName, type Lang } from '../lib/site';
 interface Props { year: number; years: number[]; lang?: Lang }
 const { year, years, lang = 'cs' } = Astro.props;
@@ -21,7 +22,7 @@ const winner = (e: any) => {
 };
 const league = (e: any) => e.competition.kind === 'league';
 ---
-<Base title={year === years[0] ? tr(lang, 'Výsledky', 'Results') : tr(lang, `Výsledky ${year}`, `Results ${year}`)} lang={lang} current="vysledky">
+<Base title={year === years[0] ? tr(lang, 'Výsledky', 'Results') : tr(lang, `Výsledky ${year}`, `Results ${year}`)} description={yearDescription(m, year, lang)} lang={lang} current="vysledky">
 <div class="wrap page">
   <div class="page-head">
     <h1>{tr(lang, 'Výsledky', 'Results')}</h1>

@@ -3,6 +3,7 @@
 import Base from '../layouts/Base.astro';
 import Icon from '../components/Icon.astro';
 import { model } from '../lib/data';
+import { LIST_DESCRIPTIONS } from '../lib/describe';
 import { url, L, t, tr, editionUrl, type Lang } from '../lib/site';
 interface Props { lang?: Lang }
 const { lang = 'cs' } = Astro.props;
@@ -11,7 +12,7 @@ const albums = m.gallery as any[];
 const years = [...new Set(albums.map((a) => a.year))].sort((a, b) => b - a);
 const host = (u: string) => (u.startsWith('http') ? new URL(u).hostname.replace(/^www\./, '') : 'carrom.cz');
 ---
-<Base title={tr(lang, 'Galerie', 'Gallery')} lang={lang} current="galerie">
+<Base title={tr(lang, 'Galerie', 'Gallery')} description={LIST_DESCRIPTIONS.gallery[lang]} lang={lang} current="galerie">
   <div class="wrap page">
     <div class="page-head">
       <h1>{tr(lang, 'Galerie', 'Gallery')}</h1>

@@ -1,6 +1,7 @@
 ---
 import Base from '../layouts/Base.astro';
 import { model } from '../lib/data';
+import { playerDescription } from '../lib/describe';
 import { L, t, tr, fullName, editionName, editionUrl, type Lang } from '../lib/site';
 interface Props { slug: string; lang?: Lang }
 const { lang = 'cs' } = Astro.props;
@@ -10,7 +11,7 @@ const p = m.players[Astro.props.slug];
 const ranks = Object.values(m.rankings).map((r: any) => ({ r, row: r.table.rows.find((x: any) => x.player === p.slug) })).filter((x: any) => x.row).sort((a: any, b: any) => b.r.year - a.r.year);
 const medals = p.results.filter((r: any) => r.place <= 3).length;
 ---
-<Base title={fullName(p)} lang={lang} current="vysledky">
+<Base title={fullName(p)} description={playerDescription(m, p, lang)} lang={lang} current="vysledky">
   <div class="wrap page">
     <div class="page-head">
       <a class="small" href={L('/hraci/', lang)}>{tr(lang, 'Hráči', 'Players')}</a>

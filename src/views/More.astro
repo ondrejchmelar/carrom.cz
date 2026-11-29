@@ -3,13 +3,14 @@ import Base from '../layouts/Base.astro';
 import Icon from '../components/Icon.astro';
 import SocialIcon from '../components/SocialIcon.astro';
 import { model } from '../lib/data';
+import { LIST_DESCRIPTIONS } from '../lib/describe';
 import { t, tr, pageUrl, type Lang } from '../lib/site';
 interface Props { lang?: Lang }
 const { lang = 'cs' } = Astro.props;
 const items = model().navigation.more ?? [];
 const social = model().navigation.social ?? [];
 ---
-<Base title={tr(lang, 'Více', 'More')} lang={lang} current="vice">
+<Base title={tr(lang, 'Více', 'More')} description={LIST_DESCRIPTIONS.more[lang]} lang={lang} current="vice">
   <div class="wrap page">
     <h1>{tr(lang, 'Více', 'More')}</h1>
     <nav class="list" aria-label={tr(lang, 'Další stránky', 'More pages')}>

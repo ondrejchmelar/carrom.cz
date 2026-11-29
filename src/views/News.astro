@@ -5,6 +5,7 @@ import EventRow from '../components/EventRow.astro';
 import Countdown from '../components/Countdown.astro';
 import Icon from '../components/Icon.astro';
 import { model } from '../lib/data';
+import { LIST_DESCRIPTIONS } from '../lib/describe';
 import { articles } from '../lib/articles';
 import { L, tr, nbsp, dateShort, monthTitle, type Lang } from '../lib/site';
 interface Props { lang?: Lang }
@@ -36,7 +37,7 @@ const news = await articles(lang);
 const latest = news.slice(0, 6);
 const years = [...new Set(news.map((a) => a.year))].sort((a, b) => b - a);
 ---
-<Base title={tr(lang, 'Novinky', 'News')} lang={lang} current="novinky">
+<Base title={tr(lang, 'Novinky', 'News')} description={LIST_DESCRIPTIONS.news[lang]} lang={lang} current="novinky">
   <div class="wrap page">
     <div class="page-head">
       <h1>{tr(lang, 'Novinky', 'News')}</h1>

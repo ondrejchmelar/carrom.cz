@@ -24,7 +24,7 @@ const groups = [
 ] as [string, any[]][];
 const SHOW = 4;
 ---
-<Base title={tr(lang, 'Asociace', 'Association')} lang={lang} current="asociace">
+<Base title={tr(lang, 'Asociace', 'Association')} description={page?.data.description} lang={lang} current="asociace">
   <div class="wrap page">
     <div class="page-head">
       <h1>{page?.data.title ?? tr(lang, 'Asociace', 'Association')}</h1>

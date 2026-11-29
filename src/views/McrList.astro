@@ -1,13 +1,14 @@
 ---
 import Base from '../layouts/Base.astro';
 import { model } from '../lib/data';
+import { LIST_DESCRIPTIONS } from '../lib/describe';
 import { L, t, tr, plainName, type Lang } from '../lib/site';
 interface Props { lang?: Lang }
 const { lang = 'cs' } = Astro.props;
 const m = model();
 const list = Object.values(m.rankings).sort((a: any, b: any) => b.year - a.year) as any[];
 ---
-<Base title={tr(lang, 'Mistrovství ČR', 'Czech Championship')} lang={lang} current="vysledky">
+<Base title={tr(lang, 'Mistrovství ČR', 'Czech Championship')} description={LIST_DESCRIPTIONS.mcr[lang]} lang={lang} current="vysledky">
   <div class="wrap page">
     <div class="page-head"><a class="small" href={L('/vysledky/', lang)}>{tr(lang, 'Výsledky', 'Results')}</a><h1>{tr(lang, 'Mistrovství ČR', 'Czech Championship')}</h1>
       <p class="lede">{tr(lang, 'Seriál tří turnajů: Jarní turnaj, Druhý turnaj a Carrom Open Cup. Počítají se dva nejlepší.', 'A series of three tournaments: the Spring tournament, the Second tournament and the Carrom Open Cup. The best two count.')}</p></div>

@@ -3,6 +3,7 @@ import Base from '../layouts/Base.astro';
 import McrTable from '../components/McrTable.astro';
 import YearNav from '../components/YearNav.astro';
 import { model } from '../lib/data';
+import { rankingDescription } from '../lib/describe';
 import { L, t, tr, editionName, editionUrl, type Lang } from '../lib/site';
 interface Props { id: string; lang?: Lang }
 const { lang = 'cs' } = Astro.props;
@@ -10,7 +11,7 @@ const m = model();
 const r = m.rankings[Astro.props.id];
 const years = Object.values(m.rankings).map((x: any) => ({ id: x.id, year: Number(x.year), href: L(`/vysledky/mcr/${x.year}/`, lang) }));
 ---
-<Base title={t(r.name, lang)} lang={lang} current="vysledky">
+<Base title={t(r.name, lang)} description={rankingDescription(m, r, lang)} lang={lang} current="vysledky">
   <div class="wrap page">
     <div class="page-head">
       <a class="small" href={L('/vysledky/mcr/', lang)}>{tr(lang, 'Mistrovství ČR', 'Czech Championship')}</a>

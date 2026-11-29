@@ -20,7 +20,7 @@ const perex = entry.data.perex ? plain(entry.data.perex).replace(/…$/, '') : '
 // Stories from the old site: the perex is a summary for cards and search results; the text itself already says it.
 const showPerex = !!perex && entry.data.source !== 'old-site' && !plain(entry.body ?? '').startsWith(perex);
 ---
-<Base title={entry.data.title} description={entry.data.perex} lang={lang} current="novinky" hreflang={!!a.en} canonical={a.czechOnly ? L(`/novinky/${a.year}/${a.slug}/`, 'cs') : undefined}>
+<Base title={entry.data.title} description={entry.data.perex ?? entry.data.title} lang={lang} current="novinky" hreflang={!!a.en} canonical={a.czechOnly ? L(`/novinky/${a.year}/${a.slug}/`, 'cs') : undefined}>
   <article class="wrap page">
     <div class="page-head">
       <a class="small" href={L(`/novinky/${a.year}/`, lang)}>{tr(lang, `Zprávy ${a.year}`, `Stories ${a.year}`)}</a>
