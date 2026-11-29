@@ -40,3 +40,29 @@ const colName = (eid: string) => {
     </table>
   </div>
 )}
+<script>
+  // Phones: rank and name are sticky. Scrolling snaps so a points column always starts right
+  // after the name (never half hidden under it), and the end of the table stops at a column edge too.
+  const fit = (box: HTMLElement) => {
+    const table = box.querySelector('table')!;
+    box.style.paddingRight = '';
+    const ths = [...table.querySelectorAll<HTMLElement>('thead th')];
+    if (box.scrollWidth <= box.clientWidth || ths.length < 3) { box.style.scrollSnapType = ''; return; }
+    // Measure at scroll 0: sticky cells report shifted positions once scrolled.
+    const prev = box.scrollLeft; box.style.scrollSnapType = ''; box.scrollLeft = 0;
+    const tl = table.getBoundingClientRect().left, at = (th: HTMLElement) => th.getBoundingClientRect().left - tl;
+    const sticky = ths[0].offsetWidth + ths[1].offsetWidth;
+    box.style.scrollPaddingLeft = `${sticky}px`;
+    box.style.scrollSnapType = 'x mandatory';
+    const width = table.offsetWidth, room = box.clientWidth - sticky;
+    const last = ths.slice(2).find((th) => width - at(th) <= room) ?? ths.at(-1)!;
+    const extra = at(last) - sticky - (width - box.clientWidth);
+    if (extra > 0) box.style.paddingRight = `${extra}px`;
+    box.scrollLeft = prev;
+  };
+  const boxes = [...document.querySelectorAll<HTMLElement>('.table-box:has(table.sticky-name)')];
+  const run = () => boxes.forEach(fit);
+  run();
+  document.fonts?.ready.then(run);  // widths change once the web fonts arrive
+  addEventListener('resize', run);
+</script>
