@@ -28,15 +28,21 @@ jobs:
         run: |
           label_args=""
           for l in $LABELS; do label_args="$label_args --label $l"; done
-          git diff --name-only "$BASE"..."$HEAD" > changed.txt
-          cat changed.txt
-          xargs -a changed.txt -d '\n' node tools/check-scope.mjs --user "$AUTHOR" $label_args
+          git diff --name-only --no-renames "$BASE"..."$HEAD" > "$RUNNER_TEMP/changed.txt"
+          cat "$RUNNER_TEMP/changed.txt"
+          # Checker and roles from the target branch, so a pull request can't loosen its own check.
+          git show "$BASE:tools/check-scope.mjs" > tools/check-scope.mjs
+          git show "$BASE:data/roles.yaml" > data/roles.yaml
+          xargs -a "$RUNNER_TEMP/changed.txt" -d '\n' -r node tools/check-scope.mjs --user "$AUTHOR" $label_args
+          git checkout -- tools/check-scope.mjs data/roles.yaml
       - name: Check data
         run: npm run check:data
       - name: Tests
         run: npm test
       - name: Astro build
         run: npm run build
+      - name: Check the built site (links, redirects, sitemap, hreflang)
+        run: npm run check:dist
       - uses: actions/upload-artifact@v4
         with:
           name: nahled

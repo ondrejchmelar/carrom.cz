@@ -5,13 +5,26 @@ import Footer from '../components/Footer.astro';
 import TabBar from '../components/TabBar.astro';
 import { model } from '../lib/data';
 import { url, lp, csPath, type Lang } from '../lib/site';
-interface Props { title?: string; description?: string; lang?: Lang; current?: string; alt?: string; noindex?: boolean }
-const { title, description, lang = 'cs', current, alt, noindex } = Astro.props;
+interface Props {
+  title?: string; description?: string; lang?: Lang; current?: string; alt?: string; noindex?: boolean;
+  /** Canonical page when it is not this one (e.g. an English copy of a Czech-only story). */
+  canonical?: string;
+  /** false = no hreflang alternates (the page has no real twin in the other language). */
+  hreflang?: boolean;
+}
+const { title, description, lang = 'cs', current, alt, noindex, canonical, hreflang = true } = Astro.props;
 const m = model();
 // Link to the same page in the other language (every Czech page has an English twin under /en/).
 const BASE = import.meta.env.BASE_URL.replace(/\/$/, '');
 const here = Astro.url.pathname.startsWith(BASE) ? Astro.url.pathname.slice(BASE.length) || '/' : Astro.url.pathname;
 const altHref = alt ?? url(lang === 'en' ? csPath(here) : lp(here, 'en'));
+// Search engines: absolute canonical URL and cs/en alternates (each page lists itself, its twin and x-default = Czech).
+const abs = (href: string) => new URL(href, Astro.site).href;
+const csHref = abs(url(lang === 'en' ? csPath(here) : here));
+const enHref = abs(url(lang === 'en' ? here : lp(here, 'en')));
+const selfHref = abs(url(here));
+const canonicalHref = canonical ? abs(canonical) : selfHref;
+const alternates = !noindex && hreflang && canonicalHref === selfHref;
 const siteName = lang === 'en' ? 'carrom.cz · Czech Carrom Association' : 'carrom.cz · Česká carromová asociace';
 const fullTitle = title ? `${title} · carrom.cz` : siteName;
 const desc = description ?? (lang === 'en' ? 'Carrom in the Czech Republic: tournaments, leagues, results and where to play.' : 'Carrom v Česku: turnaje, ligy, výsledky a kde si zahrát.');
@@ -28,14 +41,22 @@ const desc = description ?? (lang === 'en' ? 'Carrom in the Czech Republic: tour
     <link rel="icon" href={url('/brand/emblem.svg')} type="image/svg+xml" />
     <link rel="apple-touch-icon" href={url('/apple-touch-icon.png')} />
     <meta name="theme-color" content="#0E1B3D" />
+    {!noindex && <link rel="canonical" href={canonicalHref} />}
+    {alternates && <link rel="alternate" hreflang="cs" href={csHref} />}
+    {alternates && <link rel="alternate" hreflang="en" href={enHref} />}
+    {alternates && <link rel="alternate" hreflang="x-default" href={csHref} />}
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="carrom.cz" />
+    <meta property="og:locale" content={lang === 'en' ? 'en_GB' : 'cs_CZ'} />
+    {!noindex && <meta property="og:url" content={canonicalHref} />}
     <meta property="og:title" content={fullTitle} />
     <meta property="og:description" content={desc} />
     <meta property="og:image" content={new URL(url('/brand/icon-512.png'), Astro.site).href} />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,800&family=Figtree:wght@400;500;600;700&display=swap" />
-    <link rel="alternate" hreflang={lang === 'en' ? 'cs' : 'en'} href={altHref} />
     <link rel="alternate" type="text/calendar" title="Kalendář ČCA" href={url('/kalendar.ics')} />
+    <link rel="sitemap" type="application/xml" href={url('/sitemap.xml')} />
   </head>
   <body>
     {m.settings.preview_banner && (

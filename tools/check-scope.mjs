@@ -1,9 +1,10 @@
 // Checks that every changed file is something its author may change (data/roles.yaml).
 //
-// Usage:
-//   node tools/check-scope.mjs --push <event.json>          (push to main: checks each commit)
-//   node tools/check-scope.mjs --user <login> [--label kód] <file>...   (pull request)
+// Usage: node tools/check-scope.mjs --user <login> [--label kód] <file>...
 //
+// The workflows run this file and data/roles.yaml as they were in the last commit that passed
+// (push) or in the target branch (pull request), never the versions being checked, and pass
+// the GitHub login of whoever pushed or opened the pull request.
 // Exit code 1 = something out of scope; the deploy does not run until Ondrej looks at it.
 import fs from 'node:fs';
 import yaml from 'js-yaml';
@@ -42,21 +43,13 @@ function report(rows) {
 }
 
 const args = process.argv.slice(2);
-if (args[0] === '--push') {
-  const ev = JSON.parse(fs.readFileSync(args[1], 'utf8'));
-  const rows = [];
-  for (const c of ev.commits ?? []) {
-    const user = c.author?.username ?? c.committer?.username ?? '';
-    for (const file of [...(c.added ?? []), ...(c.modified ?? []), ...(c.removed ?? [])]) rows.push({ user, file, res: allowed(user, file) });
-  }
-  process.exit(report(rows));
-} else if (args[0] === '--user') {
+if (args[0] === '--user') {
   const user = args[1];
   let rest = args.slice(2);
   const labels = [];
   while (rest[0] === '--label') { labels.push(rest[1]); rest = rest.slice(2); }
   process.exit(report(rest.map((file) => ({ user, file, res: allowed(user, file, { labels }) }))));
 } else if (args.length) {
-  console.error('Použití: --push <event.json> | --user <login> [--label kód] <soubory…>');
+  console.error('Použití: --user <login> [--label kód] <soubory…>');
   process.exit(2);
 }

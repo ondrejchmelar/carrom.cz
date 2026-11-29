@@ -27,9 +27,17 @@ importy (SoL, starý web)─┘
 | asistent (Claude) | issue se štítkem `asistent` | jako editor, kód jen se štítkem `kód` |
 
 Všichni potřebují GitHub účet a přístup do repozitáře (Settings → Collaborators). U osobního repozitáře mají
-všichni spolupracovníci stejné právo zápisu, proto hranice rolí hlídá workflow **Web**: když někdo změní něco mimo
-svou roli, web se nezveřejní a admin dostane e-mail o neúspěšném běhu. Tvrdé omezení už při ukládání by šlo
-po převodu repozitáře do (bezplatné) GitHub organizace s pravidly větví.
+všichni spolupracovníci stejné právo zápisu, proto hranice rolí hlídá workflow **Web**:
+
+- kontroluje všechny soubory změněné od posledního commitu, který kontrolou prošel (ne jen poslední push),
+- kontrolu i `data/roles.yaml` bere z toho commitu, takže push nemůže sám sobě povolit víc,
+- osobou je ten, kdo pushnul (přihlášení na GitHubu), ne autor zapsaný v commitu,
+- noční přestavba staví jen poslední commit, který prošel.
+
+Když někdo změní něco mimo svou roli, web se nezveřejní a admin dostane e-mail o neúspěšném běhu. Další push
+admina tyto změny schválí (souhrn běhu vypíše, které commity to jsou), proto se nejdřív podívej, co neprošlo.
+Úplně zabránit tomu, aby spolupracovník upravil samotný workflow, jde jen po převodu repozitáře do (bezplatné)
+GitHub organizace s pravidly (rulesets) pro `.github/`, `tools/` a `data/roles.yaml`.
 
 ## Spuštění (jednou)
 
@@ -37,13 +45,24 @@ po převodu repozitáře do (bezplatné) GitHub organizace s pravidly větví.
    Web pak běží na `https://ondrejchmelar.github.io/carrom.cz/`.
 2. **Admin** – otevřít `/admin/` a kliknout na *Sign in with GitHub* (účet musí být spolupracovníkem repa).
    Záložně jde *Sign in with Token* (Fine-grained token, jen repo `carrom.cz`, Contents: Read and write).
-3. **Doména carrom.cz** (až bude web hotový) – Settings → Pages → Custom domain `carrom.cz`.
-   U současného poskytovatele DNS změnit jen záznamy webu, pošta zůstává:
-   - `carrom.cz` A → `185.199.108.153`, `185.199.109.153`, `185.199.110.153`, `185.199.111.153`
-   - `www` CNAME → `ondrejchmelar.github.io`
-   - záznamy **MX, SPF/TXT a DKIM nechat beze změny** (e-mail běží dál u současného hostingu)
-   - v Settings → Secrets and variables → Actions → Variables nastavit `SITE_URL=https://carrom.cz`, `BASE_PATH=/`
-   - v `data/settings.yaml` vypnout `preview_banner`
+3. **Doména carrom.cz** (až bude web hotový). Doména poběží přes Cloudflare (zdarma), protože GitHub Pages
+   neumí přesměrování a staré adresy (`/cml/cml_2011.php` …) musí vracet skutečné 301, jinak je Google zahodí.
+   1. Cloudflare → *Add a domain* `carrom.cz` (plán Free). Cloudflare načte současné DNS záznamy:
+      zkontroluj, že jsou mezi nimi **MX, SPF/TXT a DKIM** (e-mail běží dál u současného hostingu).
+   2. Záznamy webu: `carrom.cz` A → `185.199.108.153`, `185.199.109.153`, `185.199.110.153`, `185.199.111.153`,
+      `www` CNAME → `ondrejchmelar.github.io`. Zatím **DNS only** (šedý mráček).
+   3. U registrátora domény změnit nameservery na ty od Cloudflare.
+   4. GitHub → Settings → Pages → Custom domain `carrom.cz`, počkat na certifikát, zapnout *Enforce HTTPS*.
+   5. Teprve pak v Cloudflare přepnout oba záznamy webu na **Proxied** (oranžový mráček)
+      a SSL/TLS nastavit na **Full (strict)**.
+   6. Přesměrování: `npm run redirects:cloudflare > redirects.csv`, v Cloudflare → *Bulk Redirects* →
+      *Create Bulk Redirect List* → importovat CSV → *Continue to Redirect Rules* → *Save and Deploy*.
+      Po změně `data/redirects.yaml` seznam znovu nahrát. Skript na stránce 404 zůstává jako záloha.
+   7. Settings → Secrets and variables → Actions → Variables: `SITE_URL=https://carrom.cz`, `BASE_PATH=/`.
+   8. `data/settings.yaml`: vypnout `preview_banner` (jinak mají všechny stránky `noindex`).
+   9. `public/admin/config.yml` a `public/admin/vysledky/config.yml`: `site_url: https://carrom.cz/`;
+      v `auth/wrangler.toml` a `wrangler.toml` odebrat `ondrejchmelar.github.io` z `ALLOWED_DOMAINS`.
+   10. Google Search Console: přidat doménu `carrom.cz` a odeslat `https://carrom.cz/sitemap.xml`.
 4. **Přihlášení do adminu přes GitHub** – GitHub Pages neumí OAuth, proto běží malá přihlašovací služba
    [Sveltia CMS Authenticator](https://github.com/sveltia/sveltia-cms-auth) na Cloudflare Workers (zdarma):
    `https://carrom-cz.chmelar-o.workers.dev`. Je nastavená jako `base_url` v `public/admin/config.yml`
@@ -61,4 +80,5 @@ npm run dev          # http://localhost:4321
 npm run check:data
 npm test
 npm run build
+npm run check:dist   # hotový web: odkazy, přesměrování, sitemap, hreflang
 ```

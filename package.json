@@ -10,7 +10,9 @@
     "preview": "astro preview",
     "check:data": "node tools/check-data.mjs",
     "check:scope": "node tools/check-scope.mjs",
-    "test": "node --test \"tools/test/*.test.mjs\""
+    "test": "node --test \"tools/test/*.test.mjs\"",
+    "check:dist": "node tools/check-dist.mjs",
+    "redirects:cloudflare": "node tools/redirects-cloudflare.mjs"
   },
   "dependencies": {
     "astro": "5.18.2",

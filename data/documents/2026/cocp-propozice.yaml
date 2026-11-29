@@ -4,7 +4,7 @@ title:
 kind: propozice             # propozice | poster | itinerary | results | minutes | statutes | rules | other
 date: 2026-11-21
 edition: cocp/2026
-file:                       # soubory doplní import ze starého webu
+file:                       # staženo ze starého webu 2026-11-29
   cs: /uploads/documents/2026/COCP_2026_CZ.pdf
   en: /uploads/documents/2026/COCP_2026_EN.pdf
 old_urls:                   # → přesměrování ze starých adres

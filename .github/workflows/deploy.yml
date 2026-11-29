@@ -19,25 +19,65 @@ concurrency:
   cancel-in-progress: false
 
 jobs:
+  # Who may change what (data/roles.yaml). Checks every file changed since the last commit that
+  # passed (not just this push), with the checker and roles.yaml taken from that commit, so a push
+  # can't loosen its own check. The person is the one who pushed (GitHub login), not the commit author.
+  # The nightly run only rebuilds the last commit that passed: a blocked change never goes live by itself.
   scope:
     name: Permissions
     runs-on: ubuntu-latest
-    if: github.event_name == 'push'
+    permissions:
+      contents: read
+      actions: read
+    outputs:
+      ref: ${{ steps.pick.outputs.ref }}
     steps:
       - uses: actions/checkout@v5
+        with: { fetch-depth: 0 }
       - uses: actions/setup-node@v5
         with: { node-version: 22, cache: npm }
       - run: npm ci
+      - name: Last commit that passed
+        id: approved
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          sha=$(gh run list --repo "$GITHUB_REPOSITORY" --workflow deploy.yml --branch main --status success --limit 50 \
+            --json headSha,event -q '[.[] | select(.event != "schedule")][0].headSha // empty')
+          if [ -z "$sha" ] && [ "${{ github.event_name }}" = "push" ]; then sha="${{ github.event.before }}"; fi
+          if [ -z "$sha" ] || ! git cat-file -e "$sha^{commit}" 2>/dev/null; then echo "::error::No earlier commit that passed was found."; exit 1; fi
+          echo "Last commit that passed: $sha"
+          echo "sha=$sha" >> "$GITHUB_OUTPUT"
       - name: Check who may change what (data/roles.yaml)
-        run: node tools/check-scope.mjs --push "$GITHUB_EVENT_PATH"
+        if: github.event_name != 'schedule'
+        env:
+          BASE: ${{ steps.approved.outputs.sha }}
+          ACTOR: ${{ github.actor }}
+        run: |
+          {
+            echo "### Changes since the last commit that passed, checked for **$ACTOR**"
+            echo '```'
+            git log --format='%h %an: %s' "$BASE..$GITHUB_SHA"
+            echo '```'
+          } >> "$GITHUB_STEP_SUMMARY"
+          git diff --name-only --no-renames "$BASE" "$GITHUB_SHA" > "$RUNNER_TEMP/changed.txt"
+          git show "$BASE:tools/check-scope.mjs" > tools/check-scope.mjs
+          git show "$BASE:data/roles.yaml" > data/roles.yaml
+          xargs -a "$RUNNER_TEMP/changed.txt" -d '\n' -r node tools/check-scope.mjs --user "$ACTOR"
+      - name: Commit to build
+        id: pick
+        run: |
+          if [ "${{ github.event_name }}" = "schedule" ]; then ref="${{ steps.approved.outputs.sha }}"; else ref="$GITHUB_SHA"; fi
+          echo "Building $ref"
+          echo "ref=$ref" >> "$GITHUB_OUTPUT"
 
   build:
     name: Build
     needs: scope
-    if: always() && (needs.scope.result == 'success' || needs.scope.result == 'skipped')
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v5
+        with: { ref: "${{ needs.scope.outputs.ref }}" }
       - uses: actions/setup-node@v5
         with: { node-version: 22, cache: npm }
       - run: npm ci
@@ -54,13 +94,17 @@ jobs:
           # After the DNS move set repo variables SITE_URL=https://carrom.cz and BASE_PATH=/
           SITE_URL: ${{ vars.SITE_URL || steps.pages.outputs.origin }}
           BASE_PATH: ${{ vars.BASE_PATH || steps.pages.outputs.base_path || '/' }}
+      - name: Check the built site (links, redirects, sitemap, hreflang)
+        run: npm run check:dist
+        env:
+          SITE_URL: ${{ vars.SITE_URL || steps.pages.outputs.origin }}
+          BASE_PATH: ${{ vars.BASE_PATH || steps.pages.outputs.base_path || '/' }}
       - uses: actions/upload-pages-artifact@v3
         with: { path: dist }
 
   deploy:
     name: Deploy to GitHub Pages
     needs: build
-    if: always() && needs.build.result == 'success'
     runs-on: ubuntu-latest
     environment:
       name: github-pages
