@@ -20,7 +20,7 @@ Competition results and their history are part of what the association does, and
 
 ## Your rights
 
-You can ask us what data we hold about you, ask us to correct a mistake, or object to publication. On request we **hide your name** in all results (it shows as "(jméno skryto)") and remove your player page. We reply within one month.
+You can ask us what data we hold about you, ask us to correct a mistake, or object to publication. On request we **hide your name** in all results (it shows as "(jméno skryto)") and remove your player page. We reply within one month. You can also complain to the Czech data protection authority, [ÚOOÚ](https://uoou.gov.cz/en/).
 
 ## Tournament registration
 

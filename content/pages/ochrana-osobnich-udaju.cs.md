@@ -20,7 +20,7 @@ Výsledky soutěží a jejich historie patří k činnosti asociace a sportov
 
 ## Vaše práva
 
-Můžete nás požádat o informaci, jaké údaje o vás máme, o opravu chybného údaje nebo vznést námitku proti zveřejnění. Na žádost **skryjeme vaše jméno** ve všech výsledcích (místo něj bude „(jméno skryto)“) a zrušíme vaši stránku hráče. Odpovíme do jednoho měsíce.
+Můžete nás požádat o informaci, jaké údaje o vás máme, o opravu chybného údaje nebo vznést námitku proti zveřejnění. Na žádost **skryjeme vaše jméno** ve všech výsledcích (místo něj bude „(jméno skryto)“) a zrušíme vaši stránku hráče. Odpovíme do jednoho měsíce. Stížnost můžete podat u [Úřadu pro ochranu osobních údajů](https://uoou.gov.cz/).
 
 ## Přihlášky na turnaje
 
