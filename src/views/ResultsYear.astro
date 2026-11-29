@@ -11,7 +11,8 @@ const m = model();
 const ranking = Object.values(m.rankings).find((r: any) => r.year === year && r.table.rows.length) as any;
 const eds = m.editionList.filter((e: any) => e.year === year).reverse();
 const comps = Object.entries(m.competitions).map(([code, c]: any) => {
-  const ys = m.editionList.filter((e: any) => e.code === code).map((e: any) => e.year);
+  // Range of years already played: planned editions (e.g. next spring) don't stretch it.
+  const ys = m.editionList.filter((e: any) => e.code === code && ['running', 'finished'].includes(e.status)).map((e: any) => e.year);
   return { code, ...c, from: c.since ?? (ys.length ? Math.min(...ys) : ''), to: c.until ?? (ys.length ? Math.max(...ys) : null) };
 });
 const winner = (e: any) => {

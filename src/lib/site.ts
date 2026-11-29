@@ -45,21 +45,21 @@ export function t(v: L10n, lang: Lang = 'cs'): string {
   return v[lang] ?? v.cs ?? '';
 }
 
-/** Page ids used in data/navigation.yaml -> paths. */
-const PAGE_PATHS: Record<string, { cs: string; en: string }> = {
-  domu: { cs: '/', en: '/en/' },
-  en: { cs: '/en/', en: '/' },
-  novinky: { cs: '/novinky/', en: '/en/' },
-  'hra-carrom': { cs: '/hra-carrom/', en: '/en/the-game/' },
-  vysledky: { cs: '/vysledky/', en: '/en/' },
-  ligy: { cs: '/ligy/', en: '/en/' },
-  galerie: { cs: '/galerie/', en: '/en/' },
-  asociace: { cs: '/asociace/', en: '/en/' },
-  vice: { cs: '/vice/', en: '/en/' },
+/** Page ids used in data/navigation.yaml -> Czech paths (lp() makes the English ones). */
+const PAGE_PATHS: Record<string, string> = {
+  domu: '/',
+  en: '/en/',
+  novinky: '/novinky/',
+  'hra-carrom': '/hra-carrom/',
+  vysledky: '/vysledky/',
+  ligy: '/ligy/',
+  galerie: '/galerie/',
+  asociace: '/asociace/',
+  vice: '/vice/',
 };
 export function pageUrl(item: { page?: string; url?: string; anchor?: string }, lang: Lang = 'cs') {
   if (item.url) return item.url;
-  const p = PAGE_PATHS[item.page ?? 'domu']?.cs ?? `/${item.page}/`;
+  const p = PAGE_PATHS[item.page ?? 'domu'] ?? `/${item.page}/`;
   if (item.page === 'en') return url(lang === 'en' ? '/' : '/en/');
   return L(p, lang) + (item.anchor ? `#${item.anchor}` : '');
 }
