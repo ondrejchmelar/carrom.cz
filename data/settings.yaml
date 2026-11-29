@@ -9,6 +9,13 @@ site:
   ico: "228 74 551"
   data_box: ap838kd   # datová schránka
 
+# Počítadlo návštěv: Cloudflare Web Analytics (bez cookies, nic se neukládá do prohlížeče).
+# Web se počítá jen na uvedených adresách; token patří ke stránce v Cloudflare podle adresy.
+# Teď stejný token jako parainsights a psmf-pitches (vše na ondrejchmelar.github.io, liší se cestou).
+# Po přesunu na carrom.cz: v Cloudflare Web Analytics přidat carrom.cz a sem doplnit jeho token.
+analytics:
+  - { host: ondrejchmelar.github.io, token: fb27179888c0414ca33f514014e088d2 }
+
 # Pruh nahoře „Testovací verze“. Vypnout před spuštěním na carrom.cz.
 preview_banner: true
 

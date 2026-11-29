@@ -63,6 +63,8 @@ GitHub organizace s pravidly (rulesets) pro `.github/`, `tools/` a `data/roles.y
    9. `public/admin/config.yml` a `public/admin/vysledky/config.yml`: `site_url: https://carrom.cz/`;
       v `auth/wrangler.toml` a `wrangler.toml` odebrat `ondrejchmelar.github.io` z `ALLOWED_DOMAINS`.
    10. Google Search Console: přidat doménu `carrom.cz` a odeslat `https://carrom.cz/sitemap.xml`.
+   11. Počítadlo návštěv: v Cloudflare → Web Analytics přidat `carrom.cz` (u proxované domény stačí zapnout)
+       a token doplnit do `data/settings.yaml` → `analytics` jako `{ host: carrom.cz, token: … }`.
 4. **Přihlášení do adminu přes GitHub** – GitHub Pages neumí OAuth, proto běží malá přihlašovací služba
    [Sveltia CMS Authenticator](https://github.com/sveltia/sveltia-cms-auth) na Cloudflare Workers (zdarma):
    `https://carrom-cz.chmelar-o.workers.dev`. Je nastavená jako `base_url` v `public/admin/config.yml`

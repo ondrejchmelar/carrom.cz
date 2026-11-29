@@ -65,6 +65,18 @@ const desc = description ?? (lang === 'en' ? 'Carrom in the Czech Republic: tour
       <slot />
     </main>
     <Footer lang={lang} />
+    {m.settings.analytics?.length > 0 && (
+      <script is:inline define:vars={{ sites: m.settings.analytics }}>
+        // Cloudflare Web Analytics, only on the listed hosts (a local or other copy neither counts nor calls out).
+        var site = sites.find(function (x) { return x.host === location.hostname; });
+        if (site && site.token) {
+          var s = document.createElement('script'); s.defer = true;
+          s.src = 'https://static.cloudflareinsights.com/beacon.min.js';
+          s.dataset.cfBeacon = JSON.stringify({ token: site.token });
+          document.head.appendChild(s);
+        }
+      </script>
+    )}
     <script is:inline>
       // The site is rebuilt nightly; sign-up links disappear as soon as the tournament day is over, even between builds.
       (function () {
