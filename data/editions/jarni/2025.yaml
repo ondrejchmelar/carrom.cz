@@ -1,7 +1,7 @@
 competition: jarni
 year: 2025
 status: finished
-start_date: 2025-04-12      # UKÁZKA: datum odhadnuto, opraví import ze starého webu
+start_date: 2025-04-12      # potvrzeno: kalendář 2025 na starém webu (12. 4. Jarní turnaj - Pelhřimov)
 venue: { name: Pelhřimov, city: Pelhřimov }
 source: old-site
 sol_lit_url: https://sol5.metapensiero.it/lit/tourney/e026cadf168d11f0a95c5ff44abdd24c
