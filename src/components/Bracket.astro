@@ -21,7 +21,6 @@ const wires = [['qf1', 'sf1'], ['qf2', 'sf1'], ['qf3', 'sf2'], ['qf4', 'sf2'], [
   }).join(' ');
 ---
 {['qf1', 'qf2', 'qf3', 'qf4', 'sf1', 'sf2', 'l-sf1', 'l-sf2', 'f1', 'f3', 'f5', 'f7'].every((id) => by[id]) && (<>
-<p class="small hint">{en ? 'Scroll sideways for the later rounds.' : 'Posuň do strany pro další kola.'}</p>
 <div class="brk-scroll" tabindex="0" role="region" aria-label={en ? 'Playoff bracket' : 'Pavouk playoff'}>
   <div class="brk" data-wires={wires}>
     <h4>{en ? 'Quarter-finals' : 'Čtvrtfinále'}{d('qf')}</h4>
@@ -118,7 +117,6 @@ const wires = [['qf1', 'sf1'], ['qf2', 'sf1'], ['qf3', 'sf2'], ['qf4', 'sf2'], [
     .bm-top { padding: 6px 12px; }
     .lg { display: inline; }
     .sh { display: none; }
-    .hint { display: none; }
   }
 </style>
 <script>
