@@ -107,6 +107,10 @@ table.data .name a { text-decoration: underline; text-decoration-color: var(--ch
 table.data .rk { color: var(--muted); font-weight: 700; width: 32px; }
 table.data tr.top .rk { color: var(--red); }
 table.data td.dim { color: var(--muted); }
+/* Wide tables on phones: rank and name stay in view while the rest scrolls sideways (MČR). */
+table.sticky-name th:nth-child(-n+2), table.sticky-name td:nth-child(-n+2) { position: sticky; background: var(--surface); z-index: 1; }
+table.sticky-name th:first-child, table.sticky-name td:first-child { left: 0; box-sizing: border-box; width: 56px; min-width: 56px; max-width: 56px; }
+table.sticky-name th:nth-child(2), table.sticky-name td:nth-child(2) { left: 56px; white-space: nowrap; box-shadow: 6px 0 6px -6px rgba(14, 27, 61, 0.25); }
 table.data td.strong { font-weight: 800; }
 table.data tr:last-child td { border-bottom: 0; }
 table.data tr.cut td { border-bottom: 2px solid var(--red); }

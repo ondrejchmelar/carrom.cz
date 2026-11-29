@@ -20,7 +20,8 @@ const wires = [['qf1', 'sf1'], ['qf2', 'sf1'], ['qf3', 'sf2'], ['qf4', 'sf2'], [
     return `${a}>${b}>${w && by[b].players.some((p: any) => p.player === w) ? 'won' : 'open'}`;
   }).join(' ');
 ---
-{['qf1', 'qf2', 'qf3', 'qf4', 'sf1', 'sf2', 'l-sf1', 'l-sf2', 'f1', 'f3', 'f5', 'f7'].every((id) => by[id]) && (
+{['qf1', 'qf2', 'qf3', 'qf4', 'sf1', 'sf2', 'l-sf1', 'l-sf2', 'f1', 'f3', 'f5', 'f7'].every((id) => by[id]) && (<>
+<p class="small hint">{en ? 'Scroll sideways for the later rounds.' : 'Posuň do strany pro další kola.'}</p>
 <div class="brk-scroll" tabindex="0" role="region" aria-label={en ? 'Playoff bracket' : 'Pavouk playoff'}>
   <div class="brk" data-wires={wires}>
     <h4>{en ? 'Quarter-finals' : 'Čtvrtfinále'}{d('qf')}</h4>
@@ -60,7 +61,7 @@ const wires = [['qf1', 'sf1'], ['qf2', 'sf1'], ['qf3', 'sf2'], ['qf4', 'sf2'], [
     ))}
   </div>
 </div>
-<p class="small hint">{en ? 'Scroll sideways for the later rounds.' : 'Posuň do strany pro další kola.'}</p>
+</>
 )}
 {group.mini && (() => {
   const s = by.f1;
