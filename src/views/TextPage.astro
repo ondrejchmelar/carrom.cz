@@ -1,0 +1,22 @@
+---
+// Plain text page from content/pages/<slug>.<lang>.md (e.g. the privacy page).
+import Base from '../layouts/Base.astro';
+import { getEntry, render } from 'astro:content';
+import { type Lang } from '../lib/site';
+interface Props { slug: string; lang?: Lang; current?: string }
+const { slug, lang = 'cs', current } = Astro.props;
+const page = await getEntry('pages', `${slug}.${lang}`);
+if (!page) throw new Error(`content/pages/${slug}.${lang}.md chybí`);
+const { Content } = await render(page);
+---
+<Base title={page.data.title} description={page.data.description} lang={lang} current={current}>
+  <div class="wrap page">
+    <div class="page-head text-page">
+      <h1>{page.data.title}</h1>
+      <div class="prose"><Content /></div>
+    </div>
+  </div>
+</Base>
+<style>
+  .text-page { max-width: 720px; }
+</style>

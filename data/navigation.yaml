@@ -26,12 +26,14 @@ more:
   - { page: asociace, anchor: kontakty, label: { cs: Kontakty, en: Contacts } }
   - { page: asociace, anchor: dokumenty, label: { cs: Stanovy a zápisy, en: Statutes and minutes } }
   - { url: "https://eurocup.carrom.cz", label: { cs: Euro Cup, en: Euro Cup } }
+  - { page: ochrana-osobnich-udaju, label: { cs: Ochrana osobních údajů, en: Privacy } }
 
 # Patička jen na počítači (na mobilu a tabletu není, odkazy jsou na stránce Více)
 footer:
   - { page: asociace, anchor: kontakty, label: { cs: Kontakty, en: Contacts } }
   - { page: asociace, anchor: dokumenty, label: { cs: Stanovy a zápisy, en: Statutes and minutes } }
   - { url: "https://eurocup.carrom.cz", label: { cs: Euro Cup, en: Euro Cup } }
+  - { page: ochrana-osobnich-udaju, label: { cs: Ochrana osobních údajů, en: Privacy } }
 
 # Ikony vpravo v horní liště (na mobilu na stránce Více) (podporované ikony: facebook, youtube)
 social:

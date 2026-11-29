@@ -19,6 +19,7 @@ const EN_PREFIX: [string, string][] = [
   ['/vysledky/rok/', '/en/results/year/'], ['/vysledky/mcr/', '/en/results/mcr/'], ['/vysledky/', '/en/results/'],
   ['/ligy/', '/en/leagues/'], ['/novinky/', '/en/news/'], ['/hraci/', '/en/players/'],
   ['/galerie/', '/en/gallery/'], ['/asociace/', '/en/association/'], ['/hra-carrom/', '/en/the-game/'], ['/vice/', '/en/more/'],
+  ['/ochrana-osobnich-udaju/', '/en/privacy/'],
 ];
 /** Path in the given language for a Czech path: lp('/ligy/pcl/2025/', 'en') -> '/en/leagues/pcl/2025/'. */
 export function lp(path: string, lang: Lang = 'cs') {
@@ -56,6 +57,7 @@ const PAGE_PATHS: Record<string, string> = {
   galerie: '/galerie/',
   asociace: '/asociace/',
   vice: '/vice/',
+  'ochrana-osobnich-udaju': '/ochrana-osobnich-udaju/',
 };
 export function pageUrl(item: { page?: string; url?: string; anchor?: string }, lang: Lang = 'cs') {
   if (item.url) return item.url;

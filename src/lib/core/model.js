@@ -14,6 +14,9 @@ export const divisionLabel = (d) => DIVISION_LABEL[d] ?? { cs: d, en: d };
 
 const iso = (d) => (d instanceof Date ? d.toISOString().slice(0, 10) : d ? String(d) : null);
 
+/** Shown instead of a hidden player's name (data/players/*.yaml: hidden: true). */
+export const HIDDEN_NAME = '(jméno skryto)';
+
 export function buildModel(raw, { today = new Date() } = {}) {
   const warnings = [];
   const { competitions = {}, players = {}, clubs = {}, documents = {} } = raw;
@@ -132,6 +135,11 @@ export function buildModel(raw, { today = new Date() } = {}) {
     const res = (resultsByPlayer[slug] ?? []).sort((a, b) => (b.edition.start_date ?? '').localeCompare(a.edition.start_date ?? ''));
     const wins = res.filter((r) => r.place === 1).length;
     const auto = wins >= (pp.min_wins ?? 1) || res.length >= (pp.min_results ?? 5);
+    // hidden: the player asked not to be shown. No page, and the name is replaced everywhere on the site.
+    if (p.hidden) {
+      playerInfo[slug] = { slug, country: p.country, mcr: p.mcr, hidden: true, first_name: HIDDEN_NAME, last_name: '', short_name: HIDDEN_NAME, results: res, wins, hasPage: false };
+      continue;
+    }
     const hasPage = p.page === 'always' ? true : p.page === 'never' ? false : auto;
     playerInfo[slug] = { slug, ...p, results: res, wins, hasPage };
   }

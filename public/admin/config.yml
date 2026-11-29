@@ -331,6 +331,7 @@ collections:
       - { name: short_name, label: Krátké jméno do ligových tabulek, widget: string, required: false }
       - { name: country, label: Země (kód), widget: string, default: CZ }
       - { name: mcr, label: Hraje o titul MČR, widget: boolean, default: false, required: false, hint: "Zaškrtnutí se počítají do tabulky Mistrovství ČR." }
+      - { name: hidden, label: Skrýt hráče na webu, widget: boolean, default: false, required: false, hint: "Na žádost hráče (nebo rodiče u juniora). Web nezobrazí jméno ani stránku hráče, ve výsledcích bude „(jméno skryto)“." }
       - { name: page, label: Vlastní stránka, widget: select, options: [{ label: Automaticky, value: auto }, { label: Vždy, value: always }, { label: Nikdy, value: never }], default: auto, required: false }
       - { name: spellings, label: Jiné zápisy jména (pro import), widget: list, required: false }
       - { name: sol, label: ID hráče v SoL, widget: string, required: false, hint: "Doplní import ze SoL. Podle něj se hráč pozná při dalším importu." }
