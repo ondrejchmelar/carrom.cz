@@ -73,8 +73,14 @@ const desc = description ?? (lang === 'en' ? 'Carrom in the Czech Republic: tour
         document.querySelectorAll('[data-after]').forEach(function (el) { if (el.dataset.after && el.dataset.after < today) el.hidden = false; });
       })();
       // External links (Facebook, YouTube, galleries, SoL, federations…) open in a new tab.
+      // Screen readers hear that it opens a new window (hidden text, nothing changes visually).
+      var newTab = document.documentElement.lang === 'en' ? ' (opens in a new window)' : ' (otevře se v novém okně)';
       document.querySelectorAll('a[href^="http"]').forEach(function (a) {
-        if (a.host !== location.host && !a.target) { a.target = '_blank'; a.rel = ((a.rel || '') + ' noopener').trim(); }
+        if (a.host === location.host) return;
+        if (!a.target) { a.target = '_blank'; a.rel = ((a.rel || '') + ' noopener').trim(); }
+        if (a.target === '_blank' && !a.querySelector('.sr-only')) {
+          var s = document.createElement('span'); s.className = 'sr-only'; s.textContent = newTab; a.appendChild(s);
+        }
       });
     </script>
     <TabBar lang={lang} current={current} />
