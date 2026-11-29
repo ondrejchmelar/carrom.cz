@@ -83,9 +83,11 @@ const clubHref = (c: any) => (c.link?.competition ? L(`/vysledky/${c.link.compet
   .hero h1 { font-size: 52px; line-height: 0.95; letter-spacing: -0.03em; }
   .hero-p { font-size: 17px; line-height: 1.5; max-width: 560px; }
   .stack { flex-direction: column; }
-  .hero-board { position: relative; width: 100%; max-width: 480px; margin-inline: auto; display: flex; flex-direction: column; align-items: center; }
+  /* Phones: the board takes at most about a third of the screen height, the play button sits under it,
+     so the headline and its first line are visible without scrolling. */
+  .hero-board { position: relative; width: 100%; max-width: min(480px, 34svh); margin-inline: auto; display: flex; flex-direction: column; align-items: center; gap: 12px; }
   .board { width: 100%; height: auto; display: block; }
-  .play { position: absolute; bottom: 20px; left: 50%; transform: translateX(-50%); box-shadow: 0 6px 18px rgba(14, 27, 61, 0.35); }
+  .play { white-space: nowrap; }
   .how { background: #fff; margin-top: 40px; }
   .how .section { padding-block: 32px; }
   .steps { list-style: none; margin: 0; padding: 0; display: grid; gap: 16px; }
@@ -110,8 +112,7 @@ const clubHref = (c: any) => (c.link?.competition ? L(`/vysledky/${c.link.compet
     .hero h1 { font-size: 104px; line-height: 0.9; letter-spacing: -0.04em; }
     .hero-p { font-size: 20px; }
     .stack { flex-direction: row; }
-    .hero-board { gap: 16px; }
-    .play { position: static; transform: none; box-shadow: none; }
+    .hero-board { gap: 16px; max-width: 480px; }
     .how { margin-top: 0; }
     .how .section { padding-block: 48px; gap: 28px; }
     .how h2, .where h2 { font-size: 40px; }
