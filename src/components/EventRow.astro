@@ -32,7 +32,7 @@ const open = main.status === 'registration_open' && main.signup_url;
     <strong>{editionName(main, lang)}</strong>
     <span class="small">{whenCap}{place ? ` · ${place}` : ''}</span>
   </span>
-  {open && <span class="btn btn-red cta">{lang === 'en' ? 'Sign up' : 'Přihlásit se'}</span>}
+  {open && <span class="btn btn-red cta" data-until={main.end_date ?? main.start_date}>{lang === 'en' ? 'Sign up' : 'Přihlásit se'}</span>}
 </a>
 <style>
   .date-badge.range b { font-size: 22px; letter-spacing: -0.02em; }

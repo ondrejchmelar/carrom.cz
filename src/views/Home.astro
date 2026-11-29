@@ -61,9 +61,10 @@ const clubHref = (c: any) => (c.link?.competition ? L(`/vysledky/${c.link.compet
           <span class="eyebrow">{`${weekday(next.start_date, lang)} ${dateShort(next.start_date, true, lang)} · ${next.venue?.city ?? ''}`}</span>
           <strong class="nb-name">{editionName(next, lang)}</strong>
         </div>
-        <a class="btn btn-red" href={next.status === 'registration_open' && next.signup_url ? next.signup_url : L(`/vysledky/${next.code}/${next.year}/`, lang)}>
-          {next.status === 'registration_open' ? tr(lang, 'Přihláška', 'Sign up') : tr(lang, 'Více o turnaji', 'About the tournament')}
-        </a>
+        {next.status === 'registration_open' && next.signup_url ? <>
+          <a class="btn btn-red" href={next.signup_url} data-until={next.end_date ?? next.start_date}>{tr(lang, 'Přihláška', 'Sign up')}</a>
+          <a class="btn btn-red" href={L(`/vysledky/${next.code}/${next.year}/`, lang)} data-after={next.end_date ?? next.start_date} hidden>{tr(lang, 'Více o turnaji', 'About the tournament')}</a>
+        </> : <a class="btn btn-red" href={L(`/vysledky/${next.code}/${next.year}/`, lang)}>{tr(lang, 'Více o turnaji', 'About the tournament')}</a>}
       </div>
     )}
     <a class="card returning" href={L('/novinky/', lang)}>

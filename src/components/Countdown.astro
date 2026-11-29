@@ -19,7 +19,7 @@ const label = t(m.home.next_tournament?.label, lang) || (lang === 'en' ? 'Next t
       <div><b data-u="m">–</b><span>{lang === 'en' ? 'minutes' : 'minut'}</span></div>
     </div>
     <div class="btn-row">
-      {ed.status === 'registration_open' && ed.signup_url && <a class="btn btn-red" href={ed.signup_url} rel="noopener">{lang === 'en' ? 'Sign up' : 'Přihlásit se'}</a>}
+      {ed.status === 'registration_open' && ed.signup_url && <a class="btn btn-red" href={ed.signup_url} rel="noopener" data-until={ed.end_date ?? ed.start_date}>{lang === 'en' ? 'Sign up' : 'Přihlásit se'}</a>}
       <a class="btn btn-ghost-light" href={L(`/vysledky/${ed.code}/${ed.year}/`, lang)}>{lang === 'en' ? 'Details' : 'Propozice a info'}</a>
     </div>
   </div>

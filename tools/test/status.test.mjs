@@ -6,9 +6,10 @@ const T = { competition: { kind: 'tournament' } };
 const L = { competition: { kind: 'league' } };
 const today = '2027-03-10';
 
-test('tournament: sign-up link opens registration until the deadline', () => {
+test('tournament: sign-up link stays open until the tournament is played (deadline is only info)', () => {
   assert.equal(autoStatus({ ...T, status: 'planned', signup_url: 'https://forms.gle/x' }, null, today), 'registration_open');
-  assert.equal(autoStatus({ ...T, status: 'planned', signup_url: 'https://forms.gle/x', signup_deadline: '2027-03-01' }, null, today), 'planned');
+  assert.equal(autoStatus({ ...T, status: 'planned', signup_url: 'https://forms.gle/x', signup_deadline: '2027-03-01', start_date: '2027-03-12' }, null, today), 'registration_open');
+  assert.equal(autoStatus({ ...T, status: 'planned', signup_url: 'https://forms.gle/x', start_date: '2027-03-09' }, null, today), 'planned');
   assert.equal(autoStatus({ ...T, status: 'planned' }, null, today), 'planned');
 });
 

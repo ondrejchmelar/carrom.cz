@@ -168,7 +168,7 @@ const hasAnyResults = (ed) => Object.values(ed.results ?? {}).some((rows) => (ro
 
 /**
  * Status implied by the data, never earlier than the typed one:
- * sign-up link (deadline not passed) -> registration_open; league after its start -> running;
+ * sign-up link until the tournament is played (the deadline is only info, Ondrej 2026-11-29) -> registration_open; league after its start -> running;
  * league with the playoff complete, or results after the end date -> finished.
  */
 export function autoStatus(ed, season, todayIso) {
@@ -177,7 +177,7 @@ export function autoStatus(ed, season, todayIso) {
   const signup = ed.signup_url ?? ed.links?.signup_url;
   const end = ed.end_date ?? ed.start_date;
   let s = 'planned';
-  if (signup && (!ed.signup_deadline || ed.signup_deadline >= todayIso)) s = 'registration_open';
+  if (signup && (!end || end >= todayIso)) s = 'registration_open';
   if (league && ed.start_date && ed.start_date <= todayIso) s = 'running';
   if (season?.complete || (hasAnyResults(ed) && end && end < todayIso)) s = 'finished';
   return (STATUS_ORDER[s] ?? 0) > (STATUS_ORDER[set] ?? 0) ? s : set;

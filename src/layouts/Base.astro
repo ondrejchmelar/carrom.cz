@@ -66,6 +66,12 @@ const desc = description ?? (lang === 'en' ? 'Carrom in the Czech Republic: tour
     </main>
     <Footer lang={lang} />
     <script is:inline>
+      // The site is rebuilt nightly; sign-up links disappear as soon as the tournament day is over, even between builds.
+      (function () {
+        var d = new Date(), today = d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0') + '-' + String(d.getDate()).padStart(2, '0');
+        document.querySelectorAll('[data-until]').forEach(function (el) { if (el.dataset.until && el.dataset.until < today) el.hidden = true; });
+        document.querySelectorAll('[data-after]').forEach(function (el) { if (el.dataset.after && el.dataset.after < today) el.hidden = false; });
+      })();
       // External links (Facebook, YouTube, galleries, SoL, federations…) open in a new tab.
       document.querySelectorAll('a[href^="http"]').forEach(function (a) {
         if (a.host !== location.host && !a.target) { a.target = '_blank'; a.rel = ((a.rel || '') + ' noopener').trim(); }
