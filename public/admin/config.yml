@@ -468,7 +468,8 @@ collections:
             fields:
               - { name: enabled, label: Zobrazit na webu, widget: boolean, default: false, required: false, hint: "Zapnuto = proužek se ukáže na všech stránkách po příštím sestavení webu." }
               - { name: url, label: Odkaz, widget: string, pattern: ['^https?://', 'Musí začínat http:// nebo https://'] }
-              - { name: image, label: Obrázek (banner), widget: image, required: false, hint: "Nejlépe široký proužek, např. 1200 × 200 px. Bez obrázku se ukáže textový proužek z nadpisu a textu." }
+              - { name: image, label: Obrázek pro počítač, widget: image, required: false, hint: "Široký proužek 1200 × 240 px (poměr 5 : 1), WebP/PNG/JPG. Bez obrázku se ukáže textový proužek z nadpisu a textu." }
+              - { name: image_mobile, label: Obrázek pro mobil, widget: image, required: false, hint: "800 × 400 px (poměr 2 : 1). Prázdné = i na mobilu se ukáže obrázek pro počítač." }
               - { name: alt, label: Popis obrázku (pro nevidomé), widget: object, fields: [{ name: cs, label: Česky, widget: string, required: false }, { name: en, label: Anglicky, widget: string, required: false }] }
               - { name: title, label: Nadpis textového proužku, widget: object, fields: [{ name: cs, label: Česky, widget: string, required: false }, { name: en, label: Anglicky, widget: string, required: false }] }
               - { name: text, label: Text textového proužku, widget: object, fields: [{ name: cs, label: Česky, widget: string, required: false }, { name: en, label: Anglicky, widget: string, required: false }] }

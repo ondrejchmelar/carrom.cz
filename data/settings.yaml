@@ -40,11 +40,13 @@ payment:
     en: Please pay entry and league fees by bank transfer to the association's account. The payment QR code is on the Association page.
 
 # Partner / sponzor: jeden proužek nad patičkou na všech stránkách. Obyčejný obrázek s odkazem, žádné měřicí skripty.
-# Zapíná se v adminu (Nastavení webu → Partner webu). Bez obrázku se ukáže textový proužek (nadpis + text).
+# Zapíná se v adminu (Nastavení webu → Partner webu). Obrázky jsou zatím zástupné (vyrobené pro ukázku), dají se vyměnit.
+# Bez obrázku se ukáže textový proužek (nadpis + text).
 partner:
   enabled: false
   url: "https://carromshop.eu/"
-  image: ""          # např. /uploads/partneri/carromshop.png (šířka do 1200 px, výška zobrazení max. 120 px)
+  image: /uploads/partneri/carromshop.webp          # široký obrázek pro počítač, 1200 × 240 px (poměr 5 : 1)
+  image_mobile: /uploads/partneri/carromshop-mobil.webp   # vyšší obrázek pro mobil, 800 × 400 px (2 : 1); prázdné = použije se široký
   alt: { cs: "Carromshop.eu – e-shop s potřebami pro carrom", en: "Carromshop.eu – carrom equipment e-shop" }
   title: { cs: Carromshop.eu, en: Carromshop.eu }
   text: { cs: "E-shop s potřebami pro carrom", en: "Carrom equipment e-shop" }

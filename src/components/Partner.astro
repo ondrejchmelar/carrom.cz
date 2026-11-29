@@ -1,7 +1,8 @@
 ---
-// One partner / sponsor slot above the footer (data/settings.yaml → partner, admin: Nastavení webu → Partner).
-// Plain image link, no tracking scripts. Off until `enabled: true`; optional from/until dates
-// (checked at build time and again in the browser, because the site is only rebuilt nightly).
+// One partner / sponsor banner above the footer on every page (data/settings.yaml → partner,
+// admin: Nastavení webu → Partner webu). Plain image link, no tracking scripts. Off until `enabled: true`;
+// optional from/until dates (checked at build time and again in the browser, the site is rebuilt nightly).
+// Wide image for computers, optional taller image for phones (<picture>); without any image a text box.
 import { model } from '../lib/data';
 import { t, url, type Lang } from '../lib/site';
 interface Props { lang: Lang }
@@ -11,26 +12,31 @@ const day = (d: any) => (d instanceof Date ? d.toISOString().slice(0, 10) : d ? 
 const from = day(p.from), until = day(p.until);
 const today = new Date().toISOString().slice(0, 10);
 const show = p.enabled === true && !!p.url && (!until || until >= today);
-const img = p.image ? (String(p.image).startsWith('/') ? url(p.image) : p.image) : '';
+const src = (v: any) => (v ? (String(v).startsWith('/') ? url(v) : String(v)) : '');
+const img = src(p.image), imgMobile = src(p.image_mobile);
 const label = t(p.label, lang) || 'Partner';
 ---
 {show && (
   <aside class="partner wrap" aria-label={label} data-from={from || undefined} data-until={until || undefined}>
-    <span class="eyebrow">{label}</span>
     <a href={p.url} rel="sponsored noopener">
-      {img
-        ? <img src={img} alt={t(p.alt, lang) || t(p.title, lang)} loading="lazy" decoding="async" />
-        : <span class="txt"><strong>{t(p.title, lang)}</strong>{t(p.text, lang) && <span class="small">{t(p.text, lang)}</span>}</span>}
+      {img ? (
+        <picture>
+          {imgMobile && <source media="(max-width: 699px)" srcset={imgMobile} />}
+          <img src={img} alt={t(p.alt, lang) || t(p.title, lang)} loading="lazy" decoding="async" />
+        </picture>
+      ) : (
+        <span class="txt"><span class="eyebrow">{label}</span><strong>{t(p.title, lang)}</strong>{t(p.text, lang) && <span class="small">{t(p.text, lang)}</span>}</span>
+      )}
     </a>
   </aside>
 )}
 <style>
-  .partner { display: flex; flex-direction: column; align-items: center; gap: 8px; padding-block: 24px 32px; text-align: center; }
-  .partner .eyebrow { color: var(--muted); }
-  .partner a { display: block; color: var(--fg); text-decoration: none; }
-  .partner img { display: block; max-width: 100%; height: auto; max-height: 120px; border-radius: 8px; }
-  .txt { display: flex; flex-direction: column; gap: 2px; background: var(--surface); border: 1px solid var(--line); border-radius: 12px; padding: 14px 22px; min-height: 44px; }
-  .txt strong { font-size: 18px; }
-  .partner a:hover .txt { border-color: var(--chip-line); }
-  .partner a:hover strong { color: var(--red); }
+  .partner { padding-block: 8px 40px; }
+  .partner a { display: block; color: var(--fg); text-decoration: none; border-radius: 16px; overflow: hidden; box-shadow: 0 6px 24px rgba(14, 27, 61, 0.18); transition: transform 0.15s, box-shadow 0.15s; }
+  .partner a:hover { transform: translateY(-2px); box-shadow: 0 10px 30px rgba(14, 27, 61, 0.26); }
+  .partner img { display: block; width: 100%; height: auto; }
+  .txt { display: flex; flex-direction: column; gap: 4px; background: var(--surface); padding: 20px 24px; }
+  .txt strong { font-size: 22px; }
+  @media (prefers-reduced-motion: reduce) { .partner a, .partner a:hover { transition: none; transform: none; } }
+  @media (min-width: 960px) { .partner { padding-block: 16px 56px; } .partner a { border-radius: 20px; } }
 </style>
