@@ -463,6 +463,11 @@ function endShotEasy(state) {
   if (theirs.length) msg.push('theirs');
   if (!fell.length) msg.push('miss');
   const n = coinsOf(state);
+  if (foul && state.pocketed[me] >= n) {
+    // You cannot win with the striker in a pocket: the last coin comes back and the turn passes.
+    while (state.pocketed[me] >= n && returnOne(state, me));
+    msg.unshift('last-striker'); again = false;
+  }
   if (state.queen.state !== 'covered') {
     for (const c of [me, opp]) {
       if (state.pocketed[c] >= n) { returnOne(state, c); msg.unshift('queen-first'); again = false; }

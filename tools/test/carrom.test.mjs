@@ -298,3 +298,24 @@ test('aim guide: a coin sent into the frame shows its bounce', () => {
   assert.ok(Math.abs(b.from[1] - c.r) < 1, 'bounces off the top frame');
   assert.ok(b.to[1] > b.from[1] && b.to[0] < b.from[0], 'and comes back down, still heading left');
 });
+
+test('last coin with the striker never wins the board (Easy and full rules)', () => {
+  // Easy: queen covered, two coins in, the last one goes in with the striker.
+  const e = fresh({ easy: true });
+  e.queen = { state: 'covered', by: 'white' }; e.pieces[0].inPlay = false;
+  pocket(e, (q) => q.color === 'white', 2); e.fell = []; e.pocketed.white = 2;
+  e.fell = [{ kind: 'striker' }]; pocket(e, (q) => q.color === 'white');
+  const r = C.endShot(e);
+  assert.equal(e.winner, null);
+  assert.equal(e.pocketed.white, 2);
+  assert.equal(e.turn, 'black');
+  assert.equal(r.msg[0], 'last-striker');
+  // Full rules: the coin and a due go back, the board goes on.
+  const f = fresh();
+  f.queen = { state: 'covered', by: 'white' }; f.pieces[0].inPlay = false;
+  pocket(f, (q) => q.color === 'white', 8); f.fell = []; f.pocketed.white = 8;
+  f.fell = [{ kind: 'striker' }]; pocket(f, (q) => q.color === 'white');
+  C.endShot(f);
+  assert.equal(f.winner, null);
+  assert.equal(f.pocketed.white, 7);
+});

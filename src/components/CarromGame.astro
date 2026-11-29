@@ -95,9 +95,10 @@ const T = {
       } as Record<string, string>,
       'queen-easy': 'Královna v díře (+3 body), hraješ znovu.', 'foul-easy': 'Striker v díře, na tahu je soupeř.', 'foul-easy-on': 'Striker v díře, ale tvůj kámen se počítá a hraješ dál.',
       'queen-first': 'Královna musí být potvrzená dřív než poslední kámen. Kámen se vrací doprostřed.',
+      'last-striker': 'Poslední kámen se strikerem neplatí. Kámen se vrací doprostřed a hraje soupeř.',
       queen: { board: 'Královna na desce', pending: 'Královna čeká na potvrzení', covered: 'Královna potvrzená', easy: 'Královna v díře' },
       rules: {
-        easy: 'Kdo začíná, má bílé kameny; začíná se střídavě. Lehká hra: 3 kameny na hráče a královna. Každý kámen v díře se počítá, nic se nevrací. Když dáš svůj kámen nebo královnu, hraješ dál. Královnu musíš potvrdit svým kamenem (hned nebo dalším šťouchem), pak dává +3 body. Potvrdit ji musí někdo dřív, než padne poslední kámen. Vyhrává, kdo má první venku své 3 kameny.',
+        easy: 'Kdo začíná, má bílé kameny; začíná se střídavě. Lehká hra: 3 kameny na hráče a královna. Každý kámen v díře se počítá, i se strikerem. Když dáš svůj kámen nebo královnu, hraješ dál. Jen poslední kámen se strikerem v\u00a0díře neplatí a vrací se. Královnu musíš potvrdit svým kamenem (hned nebo dalším šťouchem), pak dává +3 body. Potvrdit ji musí někdo dřív, než padne poslední kámen. Vyhrává, kdo má první venku své 3 kameny.',
         full: 'Pravidla ECC: kdo začíná (rozstřeluje), má bílé kameny; začíná se střídavě. 9 kamenů na hráče. Striker se musí dotýkat obou čar (u kamene na čáře ho lze posunout dopředu či dozadu) a červené kolečko na konci čáry zakryje celé, nebo se ho nedotkne. Rozstřel musí trefit kámen (tři pokusy). Královnu smíš dát až po svém prvním kameni a musíš ji potvrdit. Soupeřův kámen v díře není faul, zůstává venku a počítá se soupeři. Za striker v díře vracíš kámen (dluh). Poslední kámen před královnou znamená prohraný board.',
       },
       won: (n: string) => `Board vyhrává ${n}.`, lost: 'Board vyhrál počítač.',
@@ -135,9 +136,10 @@ const T = {
       } as Record<string, string>,
       'queen-easy': 'Queen pocketed (+3 points), shoot again.', 'foul-easy': 'Striker pocketed, your turn ends.', 'foul-easy-on': 'Striker pocketed, but your coin counts and you play on.',
       'queen-first': 'The queen must be covered before the last coin. The coin goes back to the centre.',
+      'last-striker': 'Your last coin does not count with the striker. It goes back to the centre and your opponent plays.',
       queen: { board: 'Queen on the board', pending: 'Queen waiting to be covered', covered: 'Queen covered', easy: 'Queen pocketed' },
       rules: {
-        easy: 'Whoever begins has the white coins; players take turns to begin. Easy game: 3 coins each and the queen. Every pocketed coin counts, nothing goes back. Pocket your coin or the queen and you play on. Cover the queen with your coin (same or next stroke) for +3. It must be covered before anyone\'s last coin. First to pocket all 3 coins wins.',
+        easy: 'Whoever begins has the white coins; players take turns to begin. Easy game: 3 coins each and the queen. Every pocketed coin counts, even with the striker. Pocket your coin or the queen and you play on. Only a last coin pocketed with the striker does not count and comes back. Cover the queen with your coin (same or next stroke) for +3. It must be covered before anyone\'s last coin. First to pocket all 3 coins wins.',
         full: 'ECC laws: whoever begins (breaks) has the white coins; players take turns to begin. 9 coins each. The striker must touch both base lines (next to a coin on the line it may sit a little forward or back) and must cover a red end circle entirely or not touch it. The break must touch a coin (three attempts). The queen may go in only after your first coin and must be covered. An opponent coin in a pocket is no foul, it stays out and counts for them. A pocketed striker costs a coin (a due). Your last coin before the queen loses the board.',
       },
       won: (n: string) => `${n} wins the board.`, lost: 'The computer wins the board.',
