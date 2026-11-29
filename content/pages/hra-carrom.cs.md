@@ -26,7 +26,7 @@ Pochází nejspíš z Indie. Posledních sto let se hraje na celém indickém su
 
 ## Úplná pravidla
 
-[Pravidla carromu v češtině](/uploads/archiv/carrom/carrom_pravidla_edice_2004.doc) (DOC)
+[Pravidla carromu v češtině](/uploads/archiv/carrom/carrom_pravidla_edice_2004.pdf) (PDF)
 
 ## Videa
 
