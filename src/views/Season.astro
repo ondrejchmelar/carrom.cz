@@ -54,8 +54,8 @@ const signupOpen = !!ed.links?.signup_url && ['planned', 'registration_open'].in
       <section class="section tabs" data-tabs>
         <h2>Playoff</h2>
         {s.groups.length > 1 && (
-          <div class="phase groups" role="tablist">
-            {s.groups.map((g: any, i: number) => <a class:list={['pill', { on: i === 0 }]} href={`#po-${g.key}`} data-group={g.key}>{tr(lang, `${g.first}.–${g.last}. místo`, `Places ${g.first}–${g.last}`)}</a>)}
+          <div class="phase groups">
+            {s.groups.map((g: any, i: number) => <a class:list={['pill', { on: i === 0 }]} href={`#po-${g.key}`} data-group={g.key} aria-current={i === 0 ? 'true' : undefined}>{tr(lang, `${g.first}.–${g.last}. místo`, `Places ${g.first}–${g.last}`)}</a>)}
           </div>
         )}
         {s.groups.map((g: any, i: number) => (
@@ -82,12 +82,12 @@ const signupOpen = !!ed.links?.signup_url && ['planned', 'registration_open'].in
     {s && !archive && (
       <div class="tabs" data-tabs data-default={defaultTab}>
         <div class="seg" role="tablist" aria-label={tr(lang, 'Části sezóny', 'Parts of the season')}>
-          <a role="tab" href="#tabulka" data-tab="tabulka">{tr(lang, 'Tabulka', 'Table')}</a>
-          <a role="tab" href="#zapasy" data-tab="zapasy">{tr(lang, 'Zápasy', 'Matches')}</a>
-          <a role="tab" href="#playoff" data-tab="playoff">Playoff</a>
+          <a role="tab" id="tab-tabulka" aria-controls="tabulka" href="#tabulka" data-tab="tabulka">{tr(lang, 'Tabulka', 'Table')}</a>
+          <a role="tab" id="tab-zapasy" aria-controls="zapasy" href="#zapasy" data-tab="zapasy">{tr(lang, 'Zápasy', 'Matches')}</a>
+          <a role="tab" id="tab-playoff" aria-controls="playoff" href="#playoff" data-tab="playoff">Playoff</a>
         </div>
 
-        <section id="tabulka" class="section panel" role="tabpanel">
+        <section id="tabulka" class="section panel" role="tabpanel" aria-labelledby="tab-tabulka" tabindex="0">
           <h2 class="sr-only">{tr(lang, 'Tabulka', 'Table')}</h2>
           <div class="table-box">
             <table class="data league">
@@ -115,7 +115,7 @@ const signupOpen = !!ed.links?.signup_url && ['planned', 'registration_open'].in
           {s.idle.length > 0 && <p class="small">{tr(lang, 'Na soupisce bez odehraného zápasu', 'Signed up, no match played yet')}: {s.idle.map((p: string) => plainName(m.players[p], p)).join(', ')}.</p>}
         </section>
 
-        <section id="zapasy" class="section panel" role="tabpanel">
+        <section id="zapasy" class="section panel" role="tabpanel" aria-labelledby="tab-zapasy" tabindex="0">
           <h2 class="sr-only">{tr(lang, 'Zápasy', 'Matches')}</h2>
           <div class="cross-wrap">
             <table class="cross">
@@ -161,12 +161,12 @@ const signupOpen = !!ed.links?.signup_url && ['planned', 'registration_open'].in
           </div>
         </section>
 
-        <section id="playoff" class="section panel" role="tabpanel">
+        <section id="playoff" class="section panel" role="tabpanel" aria-labelledby="tab-playoff" tabindex="0">
           <h2 class="sr-only">Playoff</h2>
           {s.groups.length === 0 && <p class="notice">{tr(lang, 'Playoff začne po základním kole', 'The playoff starts after the group stage')}{fmt.group_stage?.until ? ` (${tr(lang, 'do', 'until')} ${dateShort(fmt.group_stage.until, true, lang)})` : ''}.</p>}
           {s.groups.length > 0 && (
-            <div class="phase groups" role="tablist">
-              {s.groups.map((g: any, i: number) => <a class:list={['pill', { on: i === 0 }]} href={`#po-${g.key}`} data-group={g.key}>{tr(lang, `${g.first}.–${g.last}. místo`, `Places ${g.first}–${g.last}`)}</a>)}
+            <div class="phase groups">
+              {s.groups.map((g: any, i: number) => <a class:list={['pill', { on: i === 0 }]} href={`#po-${g.key}`} data-group={g.key} aria-current={i === 0 ? 'true' : undefined}>{tr(lang, `${g.first}.–${g.last}. místo`, `Places ${g.first}–${g.last}`)}</a>)}
             </div>
           )}
           {s.groups.map((g: any, i: number) => (
@@ -201,9 +201,9 @@ const signupOpen = !!ed.links?.signup_url && ['planned', 'registration_open'].in
   .signup { max-width: 720px; gap: 14px; }
   .su-title { font-family: var(--f-head); font-size: 24px; }
   .signup .btn { align-self: flex-start; }
-  .pill { font-size: 12px; font-weight: 700; letter-spacing: 0.06em; text-transform: uppercase; padding: 6px 10px; border-radius: 999px; background: #fff; color: var(--muted); border: 1px solid var(--line); }
+  .pill { display: inline-flex; align-items: center; min-height: 44px; font-size: 12px; font-weight: 700; letter-spacing: 0.06em; text-transform: uppercase; padding: 0 14px; border-radius: 999px; background: #fff; color: var(--muted); border: 1px solid var(--line); }
   .pill.on { background: var(--navy); color: #fff; border-color: var(--navy); }
-  .groups { display: flex; flex-wrap: wrap; margin-bottom: 4px; }
+  .groups { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 4px; }
   .groups .pill:hover { color: var(--navy); }
   .groups .pill.on:hover { color: #fff; }
   .group { display: flex; flex-direction: column; gap: 10px; }
@@ -221,11 +221,11 @@ const signupOpen = !!ed.links?.signup_url && ['planned', 'registration_open'].in
   .cross .st b { color: var(--muted); font-size: 12px; margin-right: 2px; }
   .cross td { height: 36px; min-width: 52px; text-align: center; border-radius: 6px; white-space: nowrap; background: #F5F6F9; }
   .cross .x-w { font-weight: 800; color: var(--navy); }
-  .cross .x-l { color: #8A93A8; }
+  .cross .x-l { color: var(--muted); }
   .cross .x-new { background: #FCE9EA; color: var(--red); box-shadow: inset 0 0 0 1.5px var(--red); }
   .op.new .osc { color: var(--red); }
   .cross .x-self { background: repeating-linear-gradient(135deg, #E3E6EE 0 4px, #F3F4F7 4px 8px); }
-  .cross .x-none { color: #8A93A8; background: #F3F4F7; }
+  .cross .x-none { color: var(--muted); background: #F3F4F7; }
   .cross .x-pts { background: transparent; font-weight: 800; font-size: 15px; }
   .pick { display: flex; flex-direction: column; gap: 6px; font-weight: 600; color: var(--muted); max-width: 360px; }
   .sel { height: 48px; padding: 0 14px; border: 1px solid var(--chip-line); border-radius: 12px; background: #fff; font: 600 16px var(--f-body); color: var(--navy); }
@@ -249,12 +249,23 @@ const signupOpen = !!ed.links?.signup_url && ['planned', 'registration_open'].in
     root.classList.add('js');
     const tabs = [...root.querySelectorAll<HTMLAnchorElement>('[data-tab]')];
     const show = (id: string) => {
-      tabs.forEach((a) => a.setAttribute('aria-selected', String(a.dataset.tab === id)));
+      tabs.forEach((a) => { const on = a.dataset.tab === id; a.setAttribute('aria-selected', String(on)); a.tabIndex = on ? 0 : -1; });
       root.querySelectorAll<HTMLElement>('.panel').forEach((p) => p.classList.toggle('active', p.id === id));
     };
     const fromHash = () => tabs.find((a) => `#${a.dataset.tab}` === location.hash)?.dataset.tab;
     show(fromHash() ?? root.dataset.default ?? 'tabulka');
-    tabs.forEach((a) => a.addEventListener('click', (e) => { e.preventDefault(); history.replaceState(null, '', `#${a.dataset.tab}`); show(a.dataset.tab!); }));
+    const pickTab = (a: HTMLAnchorElement) => { history.replaceState(null, '', `#${a.dataset.tab}`); show(a.dataset.tab!); };
+    tabs.forEach((a, i) => {
+      a.addEventListener('click', (e) => { e.preventDefault(); pickTab(a); });
+      // Arrow keys move between tabs (WAI-ARIA tabs pattern).
+      a.addEventListener('keydown', (e) => {
+        const k = { ArrowRight: 1, ArrowLeft: -1, Home: -i, End: tabs.length - 1 - i }[e.key];
+        if (k === undefined) return;
+        e.preventDefault();
+        const next = tabs[(i + k + tabs.length) % tabs.length];
+        pickTab(next); next.focus();
+      });
+    });
     const sel = root.querySelector<HTMLSelectElement>('#who');
     const pick = () => root.querySelectorAll<HTMLElement>('[data-player]').forEach((d) => { d.hidden = d.dataset.player !== sel!.value; });
     sel?.addEventListener('change', pick);
@@ -262,7 +273,7 @@ const signupOpen = !!ed.links?.signup_url && ['planned', 'registration_open'].in
     const chips = [...root.querySelectorAll<HTMLAnchorElement>('[data-group]')];
     chips.forEach((c) => c.addEventListener('click', (e) => {
       e.preventDefault();
-      chips.forEach((x) => x.classList.toggle('on', x === c));
+      chips.forEach((x) => { x.classList.toggle('on', x === c); if (x === c) x.setAttribute('aria-current', 'true'); else x.removeAttribute('aria-current'); });
       root.querySelectorAll<HTMLElement>('[data-group-panel]').forEach((p) => { p.hidden = p.dataset.groupPanel !== c.dataset.group; });
       dispatchEvent(new Event('resize'));
     }));

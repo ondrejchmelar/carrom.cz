@@ -21,7 +21,7 @@ const wires = [['qf1', 'sf1'], ['qf2', 'sf1'], ['qf3', 'sf2'], ['qf4', 'sf2'], [
   }).join(' ');
 ---
 {['qf1', 'qf2', 'qf3', 'qf4', 'sf1', 'sf2', 'l-sf1', 'l-sf2', 'f1', 'f3', 'f5', 'f7'].every((id) => by[id]) && (
-<div class="brk-scroll">
+<div class="brk-scroll" tabindex="0" role="region" aria-label={en ? 'Playoff bracket' : 'Pavouk playoff'}>
   <div class="brk" data-wires={wires}>
     <h4>{en ? 'Quarter-finals' : 'Čtvrtfinále'}{d('qf')}</h4>
     <h4>{en ? 'Semi-finals' : 'Semifinále'}{d('sf')}</h4>
@@ -101,7 +101,7 @@ const wires = [['qf1', 'sf1'], ['qf2', 'sf1'], ['qf3', 'sf2'], ['qf4', 'sf2'], [
   .nm { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
   .bp.win .nm { font-weight: 700; }
   .bp.lose .nm { color: var(--muted); }
-  .bp.tbd .nm { color: #8A93A8; font-style: italic; }
+  .bp.tbd .nm { color: var(--muted); font-style: italic; }
   .gs { display: flex; gap: 4px; font-variant-numeric: tabular-nums; font-size: 13px; }
   .gs i { font-style: normal; min-width: 24px; text-align: center; color: var(--muted); }
   .gs i.g { color: var(--navy); font-weight: 800; }

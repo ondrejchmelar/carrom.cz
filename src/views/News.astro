@@ -116,8 +116,9 @@ const years = [...new Set(news.map((a) => a.year))].sort((a, b) => b - a);
   .cals { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; }
   .cals li { display: flex; flex-direction: column; gap: 4px; padding: 10px 0; border-top: 1px solid #EEF0F5; }
   .cal-name { display: flex; align-items: center; gap: 8px; font-weight: 700; color: var(--navy); }
-  .cal-links { display: flex; flex-wrap: wrap; gap: 4px 14px; padding-left: 26px; font-size: 14px; }
-  .cal-links a { color: var(--red); font-weight: 600; }
+  .cal-links { display: flex; flex-wrap: wrap; gap: 6px; font-size: 14px; }
+  .cal-links a { display: inline-flex; align-items: center; min-height: 44px; padding: 0 12px; border: 1px solid var(--line); border-radius: 999px; background: #fff; color: var(--red); font-weight: 600; }
+  .cal-links a:hover { border-color: var(--red); }
   [hidden] { display: none !important; }
   @media (min-width: 960px) {
     .cal-head { flex-direction: row; align-items: center; justify-content: space-between; flex-wrap: wrap; }

@@ -58,10 +58,11 @@ const desc = description ?? (lang === 'en' ? 'Carrom in the Czech Republic: tour
   </head>
   <body>
     {m.settings.preview_banner && (
-      <div class="preview-banner">{lang === 'en' ? 'Test version of the new site. Some data are samples.' : 'Testovací verze nového webu. Část dat je ukázková.'}</div>
+      <aside class="preview-banner" aria-label={lang === "en" ? "Test version" : "Testovací verze"}>{lang === 'en' ? 'Test version of the new site. Some data are samples.' : 'Testovací verze nového webu. Část dat je ukázková.'}</aside>
     )}
+    <a class="skip" href={lang === 'en' ? '#content' : '#obsah'}>{lang === 'en' ? 'Skip to content' : 'Přeskočit na obsah'}</a>
     <Header lang={lang} current={current} alt={altHref} />
-    <main id={lang === 'en' ? 'content' : 'obsah'}>
+    <main id={lang === 'en' ? 'content' : 'obsah'} tabindex="-1">
       <slot />
     </main>
     <Footer lang={lang} />
