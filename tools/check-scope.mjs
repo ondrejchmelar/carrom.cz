@@ -14,6 +14,8 @@ const BOTS = new Set(['claude[bot]', 'github-actions[bot]', 'claude']);
 
 const CONTENT = [/^content\//, /^data\/(?!roles\.yaml$)/, /^public\/uploads\//];
 const CODE = [/^src\//, /^public\/(?!uploads\/)/, /^tools\//, /^package(-lock)?\.json$/, /^astro\.config\.mjs$/, /^tsconfig\.json$/, /^README\.md$/];
+// The monthly Sveltia update (workflow "Sveltia update") may replace only its own copy and the two admin pages.
+const SVELTIA_UPDATE = [/^public\/admin\/vendor\//, /^public\/admin\/(vysledky\/)?index\.html$/];
 const BLOCKED_FOR_NON_ADMIN = [/^\.github\//, /^CLAUDE\.md$/, /^data\/roles\.yaml$/];
 
 export function allowed(user, file, { labels = [] } = {}) {
@@ -21,6 +23,7 @@ export function allowed(user, file, { labels = [] } = {}) {
   const lc = (xs) => (xs ?? []).map((x) => String(x).toLowerCase());
   if (lc(roles.admin).includes(u)) return { ok: true };
   if (BLOCKED_FOR_NON_ADMIN.some((r) => r.test(file))) return { ok: false, why: 'jen admin' };
+  if (u === 'github-actions[bot]' && SVELTIA_UPDATE.some((r) => r.test(file))) return { ok: true };
   if (lc(roles.editors).includes(u) || BOTS.has(u)) {
     if (CONTENT.some((r) => r.test(file))) return { ok: true };
     if (BOTS.has(u) && labels.includes('kód') && CODE.some((r) => r.test(file))) return { ok: true, review: true };

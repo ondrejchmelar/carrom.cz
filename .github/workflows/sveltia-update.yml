@@ -1,0 +1,53 @@
+# Monthly: update the admin's Sveltia CMS copy (public/admin/vendor/) to the newest release that is
+# at least 14 days old, test that the admin still starts, then commit straight to main and deploy.
+# If the test fails nothing is committed and the admin keeps the old version (Ondrej gets the usual
+# failed-run e-mail).
+name: Sveltia update
+
+on:
+  schedule:
+    - cron: "41 4 3 * *"   # 3rd of every month, 05:41 Prague time
+  workflow_dispatch:
+
+permissions:
+  contents: write
+  actions: write
+
+concurrency:
+  group: sveltia-update
+  cancel-in-progress: false
+
+jobs:
+  update:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-node@v5
+        with: { node-version: 22, cache: npm }
+      - run: npm ci
+      - name: Download the new version
+        id: up
+        run: echo "version=$(node tools/update-sveltia.mjs)" >> "$GITHUB_OUTPUT"
+      - name: Build
+        if: steps.up.outputs.version != ''
+        run: npm run build
+      - name: Test the admin in a browser
+        if: steps.up.outputs.version != ''
+        run: |
+          npm i --no-save playwright@1.63.0
+          npx playwright install --with-deps chromium
+          node tools/smoke-admin.mjs
+      - name: Commit to main and deploy
+        if: steps.up.outputs.version != ''
+        env:
+          VERSION: ${{ steps.up.outputs.version }}
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A public/admin
+          git commit -m "Admin: Sveltia CMS $VERSION (automatická aktualizace)"
+          git push origin HEAD:main
+          # Pushes made by this workflow don't start other workflows, so start the deploy here.
+          gh workflow run deploy.yml --ref main
