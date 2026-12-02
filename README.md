@@ -97,8 +97,8 @@ Všechno dělají skripty v `tools/launch/`. Každý jde spustit znovu: udělá
 4. Opravit, co skript označí `✘`:
    - **chybí záznam** → doplnit ho v Cloudflare → DNS ručně, jako *DNS only*. Kamaráda požádej i o snímek seznamu
      DNS záznamů ze Savany: skript zná jen běžná jména.
-   - **DNSSEC zapnutý** → kamarád ho v Savaně nejdřív vypne (smaže KEYSET/DS u domény) a nameservery přepne
-     **nejdřív o den později**. Jinak by carrom.cz i e-mail na hodiny přestaly fungovat.
+   - **DNSSEC zapnutý** → v Savaně ho nejdřív vypnout (smazat KEYSET/DS u domény). Nameservery přepnout až hodinu poté,
+     co `launch:status` přestane DS hlásit (DS má TTL 1 h). Jinak by carrom.cz i e-mail na hodiny přestaly fungovat.
 5. Poslat kamarádovi zprávu (nameservery vypíše `launch:status`):
 
    > Ahoj, v administraci Savany prosím u domény carrom.cz změň nameservery (NSSET) na
