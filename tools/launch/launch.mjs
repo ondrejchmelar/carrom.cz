@@ -6,7 +6,7 @@
 //
 // Needs CLOUDFLARE_API_TOKEN. The three GitHub settings in go-live are clicked by hand; the script says when.
 // Every command can be run again: it does only what is still missing.
-import { DOMAIN, REPO, SITE_URL, OLD_SERVER, PAGES, EN, PROBE_NAMES, REDIRECT_LIST, redirectRows, listItem } from './config.mjs';
+import { DOMAIN, REPO, SITE_URL, OLD_SERVER, PAGES, EN, EUROCUP, HOST_REDIRECTS, PLACEHOLDER, PROBE_NAMES, REDIRECT_LIST, redirectRows, listItem } from './config.mjs';
 import readline from 'node:readline/promises';
 import { cf, cfPages, cfCursor, entrypoint, upsertRule, dns, sleep, say, title } from './api.mjs';
 import { checkLive, originCert } from './check-live.mjs';
@@ -137,13 +137,15 @@ async function prepareRedirects(z) {
   if (apply) await upsertRule(acc, 'http_request_redirect', rule);
 }
 
-async function prepareEn(z) {
-  title(`${EN.host} → ${EN.target}`);
-  const rule = { description: EN.rule, expression: `(http.host eq "${EN.host}")`, action: 'redirect', enabled: true,
-    action_parameters: { from_value: { status_code: 301, target_url: { value: EN.target }, preserve_query_string: false } } };
-  if (!apply) { say('info', 'pravidlo Single Redirect (vytvoří prepare, pokud chybí; platí, až go-live přepne en na Proxied)'); return; }
-  const r = await upsertRule(`/zones/${z.id}`, 'http_request_dynamic_redirect', rule);
-  say(r === 'ok' ? 'ok' : 'do', r === 'ok' ? 'pravidlo existuje' : `pravidlo ${r === 'created' ? 'vytvořeno' : 'upraveno'}`);
+async function prepareHostRedirects(z) {
+  for (const h of HOST_REDIRECTS) {
+    title(`${h.host} → ${h.target}`);
+    const rule = { description: h.rule, expression: `(http.host eq "${h.host}")`, action: 'redirect', enabled: true,
+      action_parameters: { from_value: { status_code: 301, target_url: { value: h.target }, preserve_query_string: false } } };
+    if (!apply) { say('info', 'pravidlo Single Redirect (vytvoří prepare, pokud chybí; platí, až go-live přepne záznam na Proxied)'); continue; }
+    const r = await upsertRule(`/zones/${z.id}`, 'http_request_dynamic_redirect', rule);
+    say(r === 'ok' ? 'ok' : 'do', r === 'ok' ? 'pravidlo existuje' : `pravidlo ${r === 'created' ? 'vytvořeno' : 'upraveno'}`);
+  }
 }
 
 // ---------- phase 2: go-live ----------
@@ -236,7 +238,19 @@ async function proxy(z) {
     say('do', `${r.type} ${r.name} → Proxied`);
     await cf('PATCH', `/zones/${z.id}/dns_records/${r.id}`, { proxied: true });
   }
-  say('ok', `carrom.cz, www a ${EN.host} jsou Proxied; eurocup zůstává DNS only na starém serveru`);
+  // eurocup: the page now lives at carrom.cz/eurocup/; the old server is no longer needed for the web (MX stays).
+  for (const r of recs.filter((r) => r.name === EUROCUP.host && ['A', 'AAAA'].includes(r.type) && r.content !== PLACEHOLDER[r.type])) {
+    say('do', `smazat ${r.type} ${r.name} → ${r.content} (starý server)`);
+    await cf('DELETE', `/zones/${z.id}/dns_records/${r.id}`);
+  }
+  for (const type of ['A', 'AAAA']) {
+    const cur = recs.find((r) => r.name === EUROCUP.host && r.type === type && r.content === PLACEHOLDER[type]);
+    if (cur?.proxied) continue;
+    say('do', `${type} ${EUROCUP.host} → ${PLACEHOLDER[type]} Proxied (jen pro přesměrování na ${EUROCUP.target})`);
+    if (cur) await cf('PATCH', `/zones/${z.id}/dns_records/${cur.id}`, { proxied: true });
+    else await cf('POST', `/zones/${z.id}/dns_records`, { type, name: EUROCUP.host, content: PLACEHOLDER[type], ttl: 1, proxied: true });
+  }
+  say('ok', `carrom.cz, www, ${EN.host} a ${EUROCUP.host} jsou Proxied; MX beze změny`);
 }
 
 // ---------- main ----------
@@ -248,7 +262,7 @@ try {
     await prepareRecords(z, recs);
     await prepareSettings(z);
     await prepareRedirects(z);
-    await prepareEn(z);
+    await prepareHostRedirects(z);
     if (!isLive(recs)) await oldDnsCompare(recs);
     title(cmd === 'status' ? 'Konec přehledu (nic jsem neměnil). Řádky → udělá npm run launch:prepare.' : 'Příprava hotová.');
   } else if (cmd === 'go-live') {
@@ -256,7 +270,7 @@ try {
     await prepareRecords(z, recs); // nothing to do normally, but go-live must not start from a half-prepared zone
     await prepareSettings(z);
     await prepareRedirects(z);
-    await prepareEn(z);
+    await prepareHostRedirects(z);
     const now = await records(z);
     if (now.some((r) => r.name === DOMAIN && r.proxied)) say('ok', 'carrom.cz už je Proxied: GitHub kroky přeskakuji');
     else {

@@ -5,7 +5,7 @@
 //   npm run launch:check           after go-live (the new site with everything)
 import tls from 'node:tls';
 import { pathToFileURL } from 'node:url';
-import { DOMAIN, SITE_URL, OLD_SERVER, PAGES, EN, MAIL, redirectRows } from './config.mjs';
+import { DOMAIN, SITE_URL, OLD_SERVER, PAGES, EN, EUROCUP, MAIL, redirectRows } from './config.mjs';
 import { dns, say, title } from './api.mjs';
 
 const get = async (url) => {
@@ -59,18 +59,22 @@ export async function checkLive(stage = 'live') {
   say('info', spf.length ? `SPF: ${spf[0]}` : 'SPF: žádný (stejně jako na starém DNS; doplnit jen s hodnotou od Savany)');
 
   title('Eurocup a en.carrom.cz');
-  const eu = await tryDns(`eurocup.${DOMAIN}`, 'A', 'google');
-  if (eu.includes(OLD_SERVER.A)) ok(`eurocup A ${eu.join(', ')} (starý server)`);
-  else fail(`eurocup A ${eu.join(', ') || 'žádné'}: má zůstat ${OLD_SERVER.A}`);
-  const eur = await get(`https://eurocup.${DOMAIN}/`);
-  if (eur.status >= 200 && eur.status < 400) ok(`https://eurocup.${DOMAIN}/ → ${eur.status}`);
-  else fail(`https://eurocup.${DOMAIN}/ → ${eur.status || eur.error}`);
-  const en = await get(`https://${EN.host}/`);
-  if (stage === 'ns') {
-    if (en.status && en.status < 500) ok(`https://${EN.host}/ → ${en.status} (zatím starý web)`);
-    else warn(`https://${EN.host}/ → ${en.status || en.error}`);
-  } else if (en.status === 301 && same(loc(en), EN.target)) ok(`https://${EN.host}/ → 301 ${EN.target}`);
-  else fail(`https://${EN.host}/ → ${en.status || en.error} ${loc(en)}; čekal jsem 301 na ${EN.target}`);
+  for (const h of [EUROCUP, EN]) {
+    const r = await get(`https://${h.host}/`);
+    if (stage === 'ns') {
+      const a = await tryDns(h.host, 'A', 'google');
+      if (a.includes(OLD_SERVER.A)) ok(`${h.host} A ${a.join(', ')} (zatím starý server)`);
+      else fail(`${h.host} A ${a.join(', ') || 'žádné'}: do spuštění má zůstat ${OLD_SERVER.A}`);
+      if (r.status >= 200 && r.status < 400) ok(`https://${h.host}/ → ${r.status} (zatím starý web)`);
+      else (h === EUROCUP ? fail : warn)(`https://${h.host}/ → ${r.status || r.error}`);
+    } else if (r.status === 301 && same(loc(r), h.target)) ok(`https://${h.host}/ → 301 ${h.target}`);
+    else fail(`https://${h.host}/ → ${r.status || r.error} ${loc(r)}; čekal jsem 301 na ${h.target}`);
+  }
+  if (stage !== 'ns') {
+    const r = await get(EUROCUP.target);
+    if (r.status === 200) ok(`${EUROCUP.target} → 200`);
+    else fail(`${EUROCUP.target} → ${r.status || r.error}`);
+  }
 
   title('Web');
   const home = await get(`${SITE_URL}/`);

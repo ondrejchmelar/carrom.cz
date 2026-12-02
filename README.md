@@ -59,7 +59,8 @@ GitHub organizace s pravidly (rulesets) pro `.github/`, `tools/` a `data/roles.y
 
 Doména poběží přes Cloudflare (zdarma). GitHub Pages neumí přesměrování a staré adresy (`/cml/cml_2011.php` …)
 musí vracet skutečné 301, jinak je Google zahodí. Přesměrování proto dělá Cloudflare, web dál hostuje GitHub Pages.
-E-mail (`mx1/mx2.savana.cz`) a `eurocup.carrom.cz` zůstávají na starém hostingu u Savany.
+E-mail (`mx1/mx2.savana.cz`) zůstává na starém hostingu u Savany. Eurocup je nově součástí webu na `/eurocup/`
+(`eurocup.carrom.cz` a `en.carrom.cz` po spuštění jen přesměrovávají).
 
 Spuštění má tři fáze. Hlavní myšlenka: **změna nameserverů nic nezmění.** Cloudflare do té doby obsahuje
 přesně totéž co staré DNS (starý server, šedý mráček), takže nameservery jde u registrátora (Webglobe) přepnout
@@ -91,7 +92,8 @@ Všechno dělají skripty v `tools/launch/`. Každý jde spustit znovu: udělá
    - všechny záznamy webu (`carrom.cz`, `www`, `en`, `eurocup`) dá na **DNS only** se starým serverem, MX a TXT nechá;
    - SSL/TLS **Full (strict)** a *Always Use HTTPS* (platí jen pro Proxied záznamy, tedy až po spuštění);
    - seznam **Bulk Redirects** nahradí aktuálními adresami z `data/redirects.yaml` a zapne jeho pravidlo;
-   - vytvoří pravidlo `en.carrom.cz` → `https://carrom.cz/en/` (301 pro celou doménu);
+   - vytvoří pravidla `en.carrom.cz` → `https://carrom.cz/en/` a `eurocup.carrom.cz` → `https://carrom.cz/eurocup/`
+     (301 pro celou doménu; platí až po spuštění);
    - porovná ~20 běžných jmen (`www`, `mail`, `smtp`, `autodiscover`, `_dmarc` …) na starém DNS s Cloudflare
      a zjistí, jestli má doména **DNSSEC**.
 4. Opravit, co skript označí `✘`:
@@ -115,6 +117,7 @@ Po každé změně `data/redirects.yaml` stačí znovu `npm run launch:prepare` 
    Kdyby MX nebo DKIM chyběly, hned je doplň v Cloudflare podle snímku ze Savany.
 
 **b) Nový web (ty, kdykoli potom).** Nejlépe večer, počítej s 30–60 minutami u počítače.
+Předtím musí být v `main` sloučené PR #2 (skripty, admin) a #3 (Eurocup na `/eurocup/`).
 
 `npm run launch:go-live` udělá v tomto pořadí (tři kroky na GitHubu klikneš ty, skript řekne kdy a počká na Enter):
 
@@ -126,7 +129,8 @@ Po každé změně `data/redirects.yaml` stačí znovu `npm run launch:prepare` 
    a `www` na CNAME `ondrejchmelar.github.io`, zatím **DNS only**, a počká, až to uvidí veřejné DNS (do 5 min);
 4. **ty:** GitHub → Settings → Pages → *Custom domain* `carrom.cz` → Save. Skript počká na certifikát (obvykle 5–30 min),
    pak **ty:** zaškrtnout *Enforce HTTPS*;
-5. přepne `carrom.cz`, `www` a `en` na **Proxied** (oranžový mráček). Od teď platí přesměrování starých adres;
+5. přepne `carrom.cz`, `www` a `en` na **Proxied** (oranžový mráček) a `eurocup` z původního serveru na zástupnou adresu
+   (`192.0.2.1`, `100::`, Proxied), takže přesměrovává na `/eurocup/`; MX u eurocup zůstává. Od teď platí přesměrování starých adres;
 6. zkontroluje web zvenku (jako `npm run launch:check`).
 
 Mezi kroky 3 a 5 běží nový web, ale HTTPS může hlásit neplatný certifikát a staré adresy přesměrovává jen skript
@@ -134,7 +138,7 @@ na stránce 404. Když se skript přeruší nebo certifikát do hodiny nepřijde
 pokračuje tam, kde skončil. Admin `site_url` se nastavuje při buildu sám podle `SITE_URL`.
 
 **Návrat na starý web** (kdyby se něco pokazilo): v Cloudflare → DNS dát `carrom.cz` zpět A `62.109.154.16`
-a AAAA `2001:1ab0:7e1e:151:62:109:154:16`, `www` CNAME `carrom.cz`, vše *DNS only*; smazat proměnné
+a AAAA `2001:1ab0:7e1e:151:62:109:154:16`, `www` CNAME `carrom.cz`, `eurocup` A/AAAA zpět na starý server, vše *DNS only*; smazat proměnné
 `SITE_URL` a `BASE_PATH` a v GitHub Pages odebrat Custom domain. Do 5 minut běží starý web.
 
 <details><summary>Ručně, bez skriptu</summary>
@@ -156,7 +160,7 @@ Custom domain `carrom.cz`, po certifikátu *Enforce HTTPS*; Cloudflare → DNS �
 5. Přihlásit se jednou na `https://carrom.cz/admin/` přes GitHub.
 6. Za 2–3 týdny znovu `npm run launch:check` (mimo jiné hlídá, že GitHub obnovuje svůj certifikát; Full (strict)
    ho potřebuje). API token pak smazat, nebo ho nechat pro `launch:prepare` po změnách `data/redirects.yaml`.
-7. Starý hosting u Savany **nerušit**: běží na něm e-mail a Eurocup.
+7. Starý hosting u Savany **nerušit**: běží na něm e-mail. Web ani Eurocup už ho nepotřebují (levnější tarif řešíme zvlášť).
 8. **DNSSEC znovu zapnout** (bylo zapnuté u Webglobe, před přepnutím se vypnulo): po aktivaci zóny Cloudflare → DNS → Settings →
    *Enable DNSSEC*, DS záznam, který Cloudflare ukáže, vložit ve Webglobe k doméně (KEYSET/DS). Na web nemá vliv.
 9. SPF/DMARC doplnit jen s hodnotou od Savany, nehádat.

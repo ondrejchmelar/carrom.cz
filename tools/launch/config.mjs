@@ -6,7 +6,7 @@ export const DOMAIN = 'carrom.cz';
 export const REPO = 'ondrejchmelar/carrom.cz';
 export const SITE_URL = `https://${DOMAIN}`;
 
-// Old hosting (Savana). eurocup stays there for good; carrom.cz and www point here until go-live.
+// Old hosting (Savana). carrom.cz, www, en and eurocup point here until go-live; mail stays there.
 export const OLD_SERVER = { A: '62.109.154.16', AAAA: '2001:1ab0:7e1e:151:62:109:154:16' };
 
 // GitHub Pages (https://docs.github.com/en/pages/configuring-a-custom-domain-for-your-github-pages-site)
@@ -18,6 +18,11 @@ export const PAGES = {
 
 // en.carrom.cz: whole host answers 301 to the English part of the new site (Ondrej, 2026-12-02).
 export const EN = { host: `en.${DOMAIN}`, target: `${SITE_URL}/en/`, rule: 'en.carrom.cz -> carrom.cz/en/' };
+// eurocup.carrom.cz: the Eurocup page moved into this site at /eurocup/ (Ondrej, 2026-12-02); whole host answers 301.
+export const EUROCUP = { host: `eurocup.${DOMAIN}`, target: `${SITE_URL}/eurocup/`, rule: 'eurocup.carrom.cz -> carrom.cz/eurocup/' };
+export const HOST_REDIRECTS = [EN, EUROCUP];
+// After go-live a redirect-only host needs a proxied record but no server: documentation addresses (RFC 5737 / 6666).
+export const PLACEHOLDER = { A: '192.0.2.1', AAAA: '100::' };
 
 export const MAIL = { mx: ['mx1.savana.cz', 'mx2.savana.cz'], dkim: `default._domainkey.${DOMAIN}` };
 
