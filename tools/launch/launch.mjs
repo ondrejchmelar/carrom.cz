@@ -1,14 +1,15 @@
-// Launch of the new site on carrom.cz through Cloudflare. Guide: README.md, section "Doména carrom.cz".
+// Launch of the new site on carrom.cz through Cloudflare. Guide: README.md, section "Spuštění na carrom.cz".
 //
 //   npm run launch:status    read-only: what is ready, what each next step would change
 //   npm run launch:prepare   phase 1, any time before the nameserver switch (changes nothing people see)
 //   npm run launch:go-live   phase 2, after Cloudflare says the domain is active
 //
-// Needs CLOUDFLARE_API_TOKEN (all commands) and, for go-live, the GitHub CLI `gh` signed in as the repo owner.
+// Needs CLOUDFLARE_API_TOKEN. The three GitHub settings in go-live are clicked by hand; the script says when.
 // Every command can be run again: it does only what is still missing.
 import { DOMAIN, REPO, SITE_URL, OLD_SERVER, PAGES, EN, PROBE_NAMES, REDIRECT_LIST, redirectRows, listItem } from './config.mjs';
-import { cf, cfPages, cfCursor, entrypoint, upsertRule, gh, dns, sleep, say, title } from './api.mjs';
-import { checkLive } from './check-live.mjs';
+import readline from 'node:readline/promises';
+import { cf, cfPages, cfCursor, entrypoint, upsertRule, dns, sleep, say, title } from './api.mjs';
+import { checkLive, originCert } from './check-live.mjs';
 
 const WWW = `www.${DOMAIN}`;
 const cmd = process.argv[2] ?? 'status';
@@ -144,37 +145,35 @@ async function prepareEn(z) {
 }
 
 // ---------- phase 2: go-live ----------
-function ghVars() {
-  title('GitHub: proměnné SITE_URL a BASE_PATH');
-  let changed = false, updated = 0;
-  for (const [name, value] of [['SITE_URL', SITE_URL], ['BASE_PATH', '/']]) {
-    let cur = null;
-    try { cur = gh('GET', `repos/${REPO}/actions/variables/${name}`); } catch (e) { if (!e.notFound) throw e; }
-    if (cur?.value === value) { say('ok', `${name}=${value}`); updated = Math.max(updated, Date.parse(cur.updated_at)); continue; }
-    say('do', `${name}=${value}`);
-    if (cur) gh('PATCH', `repos/${REPO}/actions/variables/${name}`, { name, value });
-    else gh('POST', `repos/${REPO}/actions/variables`, { name, value });
-    changed = true;
-  }
-  return changed ? Date.now() : updated;
+// The GitHub steps are three clicks, done by hand; the script waits and checks the result from outside.
+async function enter(lines) {
+  console.log('');
+  for (const l of lines) say('do', `\x1b[1m${l}\x1b[0m`);
+  const rl = readline.createInterface({ input: process.stdin, output: process.stdout });
+  await rl.question('  Hotovo? Stiskni Enter… ');
+  rl.close();
 }
 
-async function ghDeploy(varsAt) {
-  title('GitHub: nasazení webu pro carrom.cz');
-  const runs = gh('GET', `repos/${REPO}/actions/workflows/deploy.yml/runs?branch=main&status=success&per_page=1`).workflow_runs ?? [];
-  if (runs[0] && Date.parse(runs[0].run_started_at ?? runs[0].created_at) > varsAt) { say('ok', `poslední úspěšné nasazení už je pro carrom.cz (${runs[0].html_url})`); return; }
-  const t0 = Date.now() - 60e3;
-  gh('POST', `repos/${REPO}/actions/workflows/deploy.yml/dispatches`, { ref: 'main' });
-  say('do', 'spuštěn workflow Web, čekám na dokončení (2–4 min)');
-  for (let i = 0; i < 120; i++) {
+const PREVIEW_CONFIG = `https://${PAGES.www}/${REPO.split('/')[1]}/admin/config.yml`;
+async function builtForDomain() {
+  try { return (await (await fetch(`${PREVIEW_CONFIG}?t=${Date.now()}`, { cache: 'no-store' })).text()).includes(`site_url: ${SITE_URL}/`); }
+  catch { return false; }
+}
+
+async function buildForDomain() {
+  title('GitHub: web postavený pro carrom.cz');
+  if (await builtForDomain()) { say('ok', 'nasazený web je postavený pro carrom.cz'); return; }
+  await enter([
+    `GitHub → ${REPO} → Settings → Secrets and variables → Actions → záložka Variables → New repository variable:`,
+    `   SITE_URL = ${SITE_URL}     a     BASE_PATH = /`,
+    'Actions → Web → Run workflow (větev main) a počkej na zelenou fajfku (2–4 min).',
+  ]);
+  say('info', 'ověřuji, že nasazený web je pro carrom.cz (GitHub ho může do 10 min držet v mezipaměti)');
+  for (let i = 0; i < 90; i++) {
+    if (await builtForDomain()) { say('ok', 'nasazený web je postavený pro carrom.cz'); return; }
     await sleep(10e3);
-    const run = (gh('GET', `repos/${REPO}/actions/workflows/deploy.yml/runs?event=workflow_dispatch&per_page=5`).workflow_runs ?? [])
-      .find((r) => Date.parse(r.created_at) >= t0);
-    if (!run || run.status !== 'completed') continue;
-    if (run.conclusion === 'success') { say('ok', `nasazeno: ${run.html_url}`); return; }
-    throw new Error(`Workflow Web skončil „${run.conclusion}“: ${run.html_url}. Oprav a spusť go-live znovu.`);
   }
-  throw new Error('Workflow Web nedoběhl do 20 minut. Spusť go-live znovu, až doběhne.');
+  throw new Error(`${PREVIEW_CONFIG} pořád nemá site_url ${SITE_URL}/. Zkontroluj proměnné a běh workflow Web, pak spusť go-live znovu.`);
 }
 
 async function pointToPages(z, recs) {
@@ -210,26 +209,20 @@ async function pointToPages(z, recs) {
 
 async function pagesDomain() {
   title('GitHub Pages: vlastní doména a certifikát');
-  let p = gh('GET', `repos/${REPO}/pages`);
-  if (p.cname !== DOMAIN) { say('do', `Custom domain ${DOMAIN}`); gh('PUT', `repos/${REPO}/pages`, { cname: DOMAIN }); }
-  else say('ok', `Custom domain ${DOMAIN}`);
-  let last = '', retried = false;
-  const t0 = Date.now();
-  while (Date.now() - t0 < 60 * 60e3) {
-    p = gh('GET', `repos/${REPO}/pages`);
-    const c = p.https_certificate;
-    if (c?.state === 'approved' && c.domains?.includes(DOMAIN)) { say('ok', `certifikát vydán (${c.domains.join(', ')})`); break; }
-    if (c?.state !== last) { say('info', `certifikát: ${c?.state ?? 'zatím žádný'} (${Math.round((Date.now() - t0) / 60e3)} min; obvykle 5–30 min)`); last = c?.state; }
-    if (['errored', 'bad_authz'].includes(c?.state) && !retried) {
-      say('do', 'GitHub hlásí chybu certifikátu: doménu jednou odeberu a znovu nastavím');
-      gh('PUT', `repos/${REPO}/pages`, { cname: null }); await sleep(5e3); gh('PUT', `repos/${REPO}/pages`, { cname: DOMAIN });
-      retried = true;
+  if (!(await originCert(PAGES.A[0], DOMAIN)).ok) {
+    await enter([`GitHub → ${REPO} → Settings → Pages → Custom domain: ${DOMAIN} → Save.`]);
+    say('info', 'čekám na certifikát od GitHubu (obvykle 5–30 min, kontroluji každých 30 s)');
+    const t0 = Date.now();
+    for (;;) {
+      if ((await originCert(PAGES.A[0], DOMAIN)).ok) break;
+      if (Date.now() - t0 > 60 * 60e3) throw new Error('Certifikát do hodiny nepřišel. V Settings → Pages doménu odeber, ulož znovu a spusť go-live znovu.');
+      await sleep(30e3);
     }
-    await sleep(30e3);
   }
-  if (p.https_certificate?.state !== 'approved') throw new Error('Certifikát ještě není. Web zatím běží bez HTTPS; spusť go-live znovu později, pokračuje tam, kde skončil.');
-  if (!p.https_enforced) { say('do', 'Enforce HTTPS'); gh('PUT', `repos/${REPO}/pages`, { https_enforced: true }); }
-  else say('ok', 'Enforce HTTPS');
+  say('ok', `GitHub má platný certifikát pro ${DOMAIN}`);
+  const http = await fetch(`http://${DOMAIN}/`, { redirect: 'manual' }).catch(() => null);
+  if (http && [301, 308].includes(http.status) && (http.headers.get('location') ?? '').startsWith('https://')) { say('ok', 'Enforce HTTPS'); return; }
+  await enter(['GitHub → Settings → Pages → zaškrtni Enforce HTTPS.']);
 }
 
 async function proxy(z) {
@@ -258,15 +251,17 @@ try {
     title(cmd === 'status' ? 'Konec přehledu (nic jsem neměnil). Řádky → udělá npm run launch:prepare.' : 'Příprava hotová.');
   } else if (cmd === 'go-live') {
     if (!active) throw new Error('Zóna ještě není aktivní: nejdřív musí kamarád v Savaně přepnout nameservery (README, fáze 2).');
-    gh('GET', `repos/${REPO}`); // gh is installed and signed in
     await prepareRecords(z, recs); // nothing to do normally, but go-live must not start from a half-prepared zone
     await prepareSettings(z);
     await prepareRedirects(z);
     await prepareEn(z);
-    const varsAt = ghVars();
-    await ghDeploy(varsAt);
-    await pointToPages(z, await records(z));
-    await pagesDomain();
+    const now = await records(z);
+    if (now.some((r) => r.name === DOMAIN && r.proxied)) say('ok', 'carrom.cz už je Proxied: GitHub kroky přeskakuji');
+    else {
+      if (!isLive(now)) await buildForDomain();
+      await pointToPages(z, await records(z));
+      await pagesDomain();
+    }
     await proxy(z);
     say('info', 'Za minutu kontroluji web zvenku…');
     await sleep(60e3);

@@ -1,6 +1,5 @@
-// Small clients for the launch scripts: Cloudflare API (token in CLOUDFLARE_API_TOKEN),
-// GitHub through the local `gh` CLI (your own login), and public DNS over HTTPS.
-import { execFileSync } from 'node:child_process';
+// Small clients for the launch scripts: Cloudflare API (token in CLOUDFLARE_API_TOKEN)
+// and public DNS over HTTPS.
 
 export const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
 const C = { ok: '\x1b[32m✔\x1b[0m', warn: '\x1b[33m!\x1b[0m', fail: '\x1b[31m✘\x1b[0m', do: '\x1b[36m→\x1b[0m', info: ' ' };
@@ -71,22 +70,6 @@ export async function upsertRule(scope, phase, rule) {
   if (same) return 'ok';
   await cf('PATCH', `${scope}/rulesets/${rs.id}/rules/${cur.id}`, rule);
   return 'updated';
-}
-
-// ---------- GitHub (gh CLI) ----------
-export function gh(method, path, body) {
-  const args = ['api', '-X', method, path, '-H', 'Accept: application/vnd.github+json'];
-  if (body !== undefined) args.push('--input', '-');
-  try {
-    const out = execFileSync('gh', args, { input: body === undefined ? undefined : JSON.stringify(body), stdio: ['pipe', 'pipe', 'pipe'] }).toString();
-    return out.trim() ? JSON.parse(out) : {};
-  } catch (e) {
-    if (e.code === 'ENOENT') throw new Error('Chybí příkaz gh (GitHub CLI): https://cli.github.com, pak `gh auth login`.');
-    const msg = `${e.stderr ?? ''}${e.stdout ?? ''}`.trim();
-    const err = new Error(`GitHub ${method} ${path}: ${msg}`);
-    err.notFound = /HTTP 404|Not Found/.test(msg);
-    throw err;
-  }
 }
 
 // ---------- public DNS (DNS over HTTPS, so the answer is what the internet sees) ----------

@@ -86,21 +86,20 @@ Všechno dělají skripty v `tools/launch/`. Každý jde spustit znovu: udělá
 
    Token jen do terminálu, nikdy do repa: `export CLOUDFLARE_API_TOKEN=…` (platí do zavření okna).
    Když skriptu nějaké oprávnění chybí, vypíše u příslušného kroku chybu 403.
-2. **GitHub CLI** pro fázi 2: nainstalovat [`gh`](https://cli.github.com) a `gh auth login` (účet `ondrejchmelar`).
-3. `npm run launch:status` – přečte Cloudflare a veřejné DNS a vypíše plán. Nic nemění.
-4. `npm run launch:prepare` – provede plán:
+2. `npm run launch:status` – přečte Cloudflare a veřejné DNS a vypíše plán. Nic nemění.
+3. `npm run launch:prepare` – provede plán:
    - všechny záznamy webu (`carrom.cz`, `www`, `en`, `eurocup`) dá na **DNS only** se starým serverem, MX a TXT nechá;
    - SSL/TLS **Full (strict)** a *Always Use HTTPS* (platí jen pro Proxied záznamy, tedy až po spuštění);
    - seznam **Bulk Redirects** nahradí aktuálními adresami z `data/redirects.yaml` a zapne jeho pravidlo;
    - vytvoří pravidlo `en.carrom.cz` → `https://carrom.cz/en/` (301 pro celou doménu);
    - porovná ~20 běžných jmen (`www`, `mail`, `smtp`, `autodiscover`, `_dmarc` …) na starém DNS s Cloudflare
      a zjistí, jestli má doména **DNSSEC**.
-5. Opravit, co skript označí `✘`:
+4. Opravit, co skript označí `✘`:
    - **chybí záznam** → doplnit ho v Cloudflare → DNS ručně, jako *DNS only*. Kamaráda požádej i o snímek seznamu
      DNS záznamů ze Savany: skript zná jen běžná jména.
    - **DNSSEC zapnutý** → kamarád ho v Savaně nejdřív vypne (smaže KEYSET/DS u domény) a nameservery přepne
      **nejdřív o den později**. Jinak by carrom.cz i e-mail na hodiny přestaly fungovat.
-6. Poslat kamarádovi zprávu (nameservery vypíše `launch:status`):
+5. Poslat kamarádovi zprávu (nameservery vypíše `launch:status`):
 
    > Ahoj, v administraci Savany prosím u domény carrom.cz změň nameservery (NSSET) na
    > `xxx.ns.cloudflare.com` a `yyy.ns.cloudflare.com`. Nic jiného neměň; web i pošta poběží dál stejně.
@@ -120,14 +119,16 @@ Po každé změně `data/redirects.yaml` stačí znovu `npm run launch:prepare` 
 
 **b) Nový web (ty, kdykoli potom).** Nejlépe večer, počítej s 30–60 minutami u počítače.
 
-`npm run launch:go-live` udělá v tomto pořadí:
+`npm run launch:go-live` udělá v tomto pořadí (tři kroky na GitHubu klikneš ty, skript řekne kdy a počká na Enter):
 
 1. zkontroluje, že je zóna aktivní, a znovu synchronizuje přesměrování;
-2. nastaví proměnné repa `SITE_URL=https://carrom.cz`, `BASE_PATH=/` a spustí workflow **Web**
-   (od teď náhled na github.io nefunguje správně, proto skript hned pokračuje);
-3. v Cloudflare přepne `carrom.cz` na adresy GitHub Pages (4× A `185.199.108–111.153`, 4× AAAA `2606:50c0:8000–8003::153`)
+2. **ty:** GitHub → Settings → Secrets and variables → Actions → Variables: `SITE_URL=https://carrom.cz`, `BASE_PATH=/`,
+   pak Actions → **Web** → *Run workflow*. Skript počká, až nasazený web bude postavený pro carrom.cz
+   (od teď náhled na github.io nefunguje správně, proto hned pokračuj);
+3. v Cloudflare přepne `carrom.cz` na adresy GitHub Pages (4× A `185.199.108–111.153`, 4× AAAA `2606:50c0:8000–8003::153`)
    a `www` na CNAME `ondrejchmelar.github.io`, zatím **DNS only**, a počká, až to uvidí veřejné DNS (do 5 min);
-4. v GitHub Pages nastaví *Custom domain* `carrom.cz` a počká na certifikát (obvykle 5–30 min), pak zapne *Enforce HTTPS*;
+4. **ty:** GitHub → Settings → Pages → *Custom domain* `carrom.cz` → Save. Skript počká na certifikát (obvykle 5–30 min),
+   pak **ty:** zaškrtnout *Enforce HTTPS*;
 5. přepne `carrom.cz`, `www` a `en` na **Proxied** (oranžový mráček). Od teď platí přesměrování starých adres;
 6. zkontroluje web zvenku (jako `npm run launch:check`).
 

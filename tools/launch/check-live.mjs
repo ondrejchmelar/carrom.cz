@@ -16,7 +16,7 @@ const loc = (r) => r.headers.get('location') ?? '';
 const same = (a, b) => { try { return decodeURI(a) === decodeURI(b); } catch { return a === b; } };
 
 /** Origin certificate GitHub Pages serves for carrom.cz (behind Cloudflare it is otherwise invisible). */
-function originCert(ip, servername) {
+export function originCert(ip, servername) {
   return new Promise((resolve) => {
     const s = tls.connect({ host: ip, port: 443, servername, timeout: 10000 }, () => {
       const c = s.getPeerCertificate();
