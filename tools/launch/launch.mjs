@@ -50,6 +50,7 @@ async function oldDnsCompare(recs) {
       try { ans = await dns(name, t, 'google'); } catch { continue; }
       if (!ans.length || have.has(`${t} ${name}`)) continue;
       if (t !== 'CNAME' && have.has(`CNAME ${name}`)) continue;
+      if (t === 'MX' && n) continue; // mail only @carrom.cz; MX of en/eurocup dropped on purpose (Ondrej 2026-12-02)
       missing++;
       say('fail', `${t} ${name} = ${ans.join(' | ')} je na starém DNS, v Cloudflare chybí. Doplň ho (DNS only).`);
     }
@@ -238,7 +239,7 @@ async function proxy(z) {
     say('do', `${r.type} ${r.name} → Proxied`);
     await cf('PATCH', `/zones/${z.id}/dns_records/${r.id}`, { proxied: true });
   }
-  // eurocup: the page now lives at carrom.cz/eurocup/; the old server is no longer needed for the web (MX stays).
+  // eurocup: the page now lives at carrom.cz/eurocup/; the old server is no longer needed.
   for (const r of recs.filter((r) => r.name === EUROCUP.host && ['A', 'AAAA'].includes(r.type) && r.content !== PLACEHOLDER[r.type])) {
     say('do', `smazat ${r.type} ${r.name} → ${r.content} (starý server)`);
     await cf('DELETE', `/zones/${z.id}/dns_records/${r.id}`);
@@ -250,7 +251,7 @@ async function proxy(z) {
     if (cur) await cf('PATCH', `/zones/${z.id}/dns_records/${cur.id}`, { proxied: true });
     else await cf('POST', `/zones/${z.id}/dns_records`, { type, name: EUROCUP.host, content: PLACEHOLDER[type], ttl: 1, proxied: true });
   }
-  say('ok', `carrom.cz, www, ${EN.host} a ${EUROCUP.host} jsou Proxied; MX beze změny`);
+  say('ok', `carrom.cz, www, ${EN.host} a ${EUROCUP.host} jsou Proxied`);
 }
 
 // ---------- main ----------

@@ -130,7 +130,7 @@ Předtím musí být v `main` sloučené PR #2 (skripty, admin) a #3 (Eurocup 
 4. **ty:** GitHub → Settings → Pages → *Custom domain* `carrom.cz` → Save. Skript počká na certifikát (obvykle 5–30 min),
    pak **ty:** zaškrtnout *Enforce HTTPS*;
 5. přepne `carrom.cz`, `www` a `en` na **Proxied** (oranžový mráček) a `eurocup` z původního serveru na zástupnou adresu
-   (`192.0.2.1`, `100::`, Proxied), takže přesměrovává na `/eurocup/`; MX u eurocup zůstává. Od teď platí přesměrování starých adres;
+   (`192.0.2.1`, `100::`, Proxied), takže přesměrovává na `/eurocup/`. Od teď platí přesměrování starých adres;
 6. zkontroluje web zvenku (jako `npm run launch:check`).
 
 Mezi kroky 3 a 5 běží nový web, ale HTTPS může hlásit neplatný certifikát a staré adresy přesměrovává jen skript
