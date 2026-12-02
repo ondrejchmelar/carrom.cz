@@ -57,7 +57,7 @@ async function oldDnsCompare(recs) {
   if (!missing) say('ok', `${PROBE_NAMES.length} běžných jmen (www, mail, smtp, autodiscover, _dmarc …) odpovídá; MX a DKIM jsou v Cloudflare`);
   try {
     const ds = await dns(DOMAIN, 'DS', 'google');
-    if (ds.length) say('fail', 'Doména má DNSSEC (DS záznam). Před změnou nameserverů musí kamarád v Savaně DNSSEC vypnout a pak počkat aspoň den, jinak carrom.cz i e-mail přestanou fungovat. Viz README.');
+    if (ds.length) say('fail', 'Doména má DNSSEC (DS záznam u CZ.NIC). Nejdřív ho v Savaně vypni; nameservery přepni až hodinu poté, co tenhle řádek zmizí (DS má TTL 1 h). Jinak carrom.cz i e-mail na hodiny přestanou fungovat.');
     else say('ok', 'DNSSEC není zapnutý: nameservery jde přepnout rovnou');
   } catch (e) { say('warn', `DNSSEC nejde zjistit: ${e.message}`); }
 }
@@ -107,7 +107,9 @@ async function prepareRedirects(z) {
     list = (await cf('POST', `${acc}/rules/lists`, { name: REDIRECT_LIST, kind: 'redirect', description: 'Staré adresy carrom.cz (z data/redirects.yaml)' })).result;
   }
   const items = await cfCursor(`${acc}/rules/lists/${list.id}/items`);
-  const key = (r) => `${r.source_url ?? r.source} ${r.target_url ?? r.target}`;
+  // Cloudflare stores source URLs decoded (%20 → space), so compare decoded.
+  const dec = (u) => { try { return decodeURI(u); } catch { return u; } };
+  const key = (r) => `${dec(r.source_url ?? r.source)} ${dec(r.target_url ?? r.target)}`;
   const want = new Set(rows.map(key));
   const has = new Set(items.map((i) => key(i.redirect ?? {})));
   const same = want.size === has.size && [...want].every((k) => has.has(k));
