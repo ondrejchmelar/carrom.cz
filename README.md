@@ -62,7 +62,7 @@ musí vracet skutečné 301, jinak je Google zahodí. Přesměrování proto dě
 E-mail (`mx1/mx2.savana.cz`) a `eurocup.carrom.cz` zůstávají na starém hostingu u Savany.
 
 Spuštění má tři fáze. Hlavní myšlenka: **změna nameserverů nic nezmění.** Cloudflare do té doby obsahuje
-přesně totéž co staré DNS (starý server, šedý mráček), takže kamarád se Savanou může nameservery přepnout
+přesně totéž co staré DNS (starý server, šedý mráček), takže nameservery jde u registrátora (Webglobe) přepnout
 kdykoli a nikdo nic nepozná. Nový web zapneš až potom jedním příkazem, kdy se ti to hodí.
 
 Všechno dělají skripty v `tools/launch/`. Každý jde spustit znovu: udělá jen to, co ještě chybí, a vypíše
@@ -95,23 +95,20 @@ Všechno dělají skripty v `tools/launch/`. Každý jde spustit znovu: udělá
    - porovná ~20 běžných jmen (`www`, `mail`, `smtp`, `autodiscover`, `_dmarc` …) na starém DNS s Cloudflare
      a zjistí, jestli má doména **DNSSEC**.
 4. Opravit, co skript označí `✘`:
-   - **chybí záznam** → doplnit ho v Cloudflare → DNS ručně, jako *DNS only*. Kamaráda požádej i o snímek seznamu
-     DNS záznamů ze Savany: skript zná jen běžná jména.
-   - **DNSSEC zapnutý** → v Savaně ho nejdřív vypnout (smazat KEYSET/DS u domény). Nameservery přepnout až hodinu poté,
+   - **chybí záznam** → doplnit ho v Cloudflare → DNS ručně, jako *DNS only*. Porovnej i se
+     seznamem DNS záznamů v Savaně: skript zná jen běžná jména.
+   - **DNSSEC zapnutý** → ve Webglobe (registrátor) ho nejdřív vypnout (smazat KEYSET/DS u domény). Nameservery přepnout až hodinu poté,
      co `launch:status` přestane DS hlásit (DS má TTL 1 h). Jinak by carrom.cz i e-mail na hodiny přestaly fungovat.
-5. Poslat kamarádovi zprávu (nameservery vypíše `launch:status`):
-
-   > Ahoj, v administraci Savany prosím u domény carrom.cz změň nameservery (NSSET) na
-   > `xxx.ns.cloudflare.com` a `yyy.ns.cloudflare.com`. Nic jiného neměň; web i pošta poběží dál stejně.
-   > Napiš mi, až to bude.
+5. **Nameservery** se mění ve Webglobe (registrátor domény), v Savaně je jen starý hosting, DNS a e-mail.
+   Cloudflare nameservery vypíše `launch:status` (pro carrom.cz `harlan.ns.cloudflare.com`, `irma.ns.cloudflare.com`).
 
 Po každé změně `data/redirects.yaml` stačí znovu `npm run launch:prepare` (go-live to udělá i sám).
 
 ### Fáze 2 – Přepnutí
 
-**a) Nameservery (kamarád, kdykoli).**
+**a) Nameservery (kdykoli).**
 
-1. Kamarád změní nameservery. Na webu, poště ani Eurocupu se nic nezmění.
+1. Ve Webglobe změnit nameservery (NSSET). Na webu, poště ani Eurocupu se nic nezmění.
 2. `npm run launch:status`, dokud nehlásí `✔ carrom.cz je v Cloudflare aktivní` (minuty až hodiny; skript
    Cloudflare požádá o kontrolu sám, Cloudflare navíc pošle e-mail).
 3. `npm run launch:check -- ns` – musí být vše `✔`: nameservery, **MX a DKIM** (e-mail), Eurocup, starý web.
@@ -160,8 +157,8 @@ Custom domain `carrom.cz`, po certifikátu *Enforce HTTPS*; Cloudflare → DNS �
 6. Za 2–3 týdny znovu `npm run launch:check` (mimo jiné hlídá, že GitHub obnovuje svůj certifikát; Full (strict)
    ho potřebuje). API token pak smazat, nebo ho nechat pro `launch:prepare` po změnách `data/redirects.yaml`.
 7. Starý hosting u Savany **nerušit**: běží na něm e-mail a Eurocup.
-8. **DNSSEC znovu zapnout** (bylo zapnuté u Savany, před přepnutím se vypnulo): po aktivaci zóny Cloudflare → DNS → Settings →
-   *Enable DNSSEC*, DS záznam, který Cloudflare ukáže, vložit v Savaně k doméně (KEYSET/DS). Na web nemá vliv.
+8. **DNSSEC znovu zapnout** (bylo zapnuté u Webglobe, před přepnutím se vypnulo): po aktivaci zóny Cloudflare → DNS → Settings →
+   *Enable DNSSEC*, DS záznam, který Cloudflare ukáže, vložit ve Webglobe k doméně (KEYSET/DS). Na web nemá vliv.
 9. SPF/DMARC doplnit jen s hodnotou od Savany, nehádat.
 
 ## Vývoj

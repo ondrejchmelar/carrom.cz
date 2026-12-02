@@ -27,7 +27,7 @@ const isLive = (recs) => recs.some((r) => r.name === DOMAIN && r.type === 'A' &&
 async function zoneStatus(z) {
   title('Zóna v Cloudflare');
   if (z.status === 'active') { say('ok', `${DOMAIN} je v Cloudflare aktivní`); return true; }
-  say('warn', `${DOMAIN}: ${z.status}. Nameservery pro registrátora (Savana): ${z.name_servers.join(', ')}`);
+  say('warn', `${DOMAIN}: ${z.status}. Nameservery pro registrátora (Webglobe): ${z.name_servers.join(', ')}`);
   let pub = [];
   try { pub = await dns(DOMAIN, 'NS', 'google'); } catch { /* offline */ }
   say('info', `Teď na internetu: ${pub.join(', ') || '?'}`);
@@ -57,7 +57,7 @@ async function oldDnsCompare(recs) {
   if (!missing) say('ok', `${PROBE_NAMES.length} běžných jmen (www, mail, smtp, autodiscover, _dmarc …) odpovídá; MX a DKIM jsou v Cloudflare`);
   try {
     const ds = await dns(DOMAIN, 'DS', 'google');
-    if (ds.length) say('fail', 'Doména má DNSSEC (DS záznam u CZ.NIC). Nejdřív ho v Savaně vypni; nameservery přepni až hodinu poté, co tenhle řádek zmizí (DS má TTL 1 h). Jinak carrom.cz i e-mail na hodiny přestanou fungovat.');
+    if (ds.length) say('fail', 'Doména má DNSSEC (DS záznam u CZ.NIC). Nejdřív ho ve Webglobe vypni; nameservery přepni až hodinu poté, co tenhle řádek zmizí (DS má TTL 1 h). Jinak carrom.cz i e-mail na hodiny přestanou fungovat.');
     else say('ok', 'DNSSEC není zapnutý: nameservery jde přepnout rovnou');
   } catch (e) { say('warn', `DNSSEC nejde zjistit: ${e.message}`); }
 }
@@ -252,7 +252,7 @@ try {
     if (!isLive(recs)) await oldDnsCompare(recs);
     title(cmd === 'status' ? 'Konec přehledu (nic jsem neměnil). Řádky → udělá npm run launch:prepare.' : 'Příprava hotová.');
   } else if (cmd === 'go-live') {
-    if (!active) throw new Error('Zóna ještě není aktivní: nejdřív musí kamarád v Savaně přepnout nameservery (README, fáze 2).');
+    if (!active) throw new Error('Zóna ještě není aktivní: nejdřív je potřeba ve Webglobe přepnout nameservery (README, fáze 2).');
     await prepareRecords(z, recs); // nothing to do normally, but go-live must not start from a half-prepared zone
     await prepareSettings(z);
     await prepareRedirects(z);
