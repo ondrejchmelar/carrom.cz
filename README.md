@@ -160,8 +160,9 @@ Custom domain `carrom.cz`, po certifikátu *Enforce HTTPS*; Cloudflare → DNS �
 6. Za 2–3 týdny znovu `npm run launch:check` (mimo jiné hlídá, že GitHub obnovuje svůj certifikát; Full (strict)
    ho potřebuje). API token pak smazat, nebo ho nechat pro `launch:prepare` po změnách `data/redirects.yaml`.
 7. Starý hosting u Savany **nerušit**: běží na něm e-mail a Eurocup.
-8. Volitelně: DNSSEC zapnout v Cloudflare (DS záznam pak vloží kamarád v Savaně); SPF/DMARC doplnit jen
-   s hodnotou od Savany, nehádat.
+8. **DNSSEC znovu zapnout** (bylo zapnuté u Savany, před přepnutím se vypnulo): po aktivaci zóny Cloudflare → DNS → Settings →
+   *Enable DNSSEC*, DS záznam, který Cloudflare ukáže, vložit v Savaně k doméně (KEYSET/DS). Na web nemá vliv.
+9. SPF/DMARC doplnit jen s hodnotou od Savany, nehádat.
 
 ## Vývoj
 
