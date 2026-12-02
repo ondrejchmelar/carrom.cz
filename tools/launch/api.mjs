@@ -10,18 +10,21 @@ export const title = (t) => console.log(`\n\x1b[1m${t}\x1b[0m`);
 export class CloudflareError extends Error {}
 
 export async function cf(method, path, body) {
+  // Token from CLOUDFLARE_API_TOKEN; without it the request goes out bare, for a proxy that adds the
+  // Authorization header itself (Claude's cloud environment, "Network secrets").
   const token = process.env.CLOUDFLARE_API_TOKEN;
-  if (!token) throw new CloudflareError('Chybí CLOUDFLARE_API_TOKEN (viz README, krok "API token").');
+  const headers = { 'content-type': 'application/json' };
+  if (token) headers.authorization = `Bearer ${token}`;
   const res = await fetch(`https://api.cloudflare.com/client/v4${path}`, {
     method,
-    headers: { authorization: `Bearer ${token}`, 'content-type': 'application/json' },
+    headers,
     body: body === undefined ? undefined : JSON.stringify(body),
   });
   const json = await res.json().catch(() => ({}));
   if (!res.ok || json.success === false) {
     const why = (json.errors ?? []).map((e) => `${e.code}: ${e.message}`).join('; ') || res.statusText;
     const err = new CloudflareError(`Cloudflare ${method} ${path}: ${res.status} ${why}` +
-      (res.status === 403 ? ' (tokenu chybí oprávnění, viz README)' : ''));
+      (res.status === 403 ? ' (tokenu chybí oprávnění, viz README)' : res.status === 401 || res.status === 400 && !token ? ' (chybí CLOUDFLARE_API_TOKEN?)' : ''));
     err.status = res.status;
     throw err;
   }
