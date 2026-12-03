@@ -6,7 +6,7 @@
 //
 // Needs CLOUDFLARE_API_TOKEN. The three GitHub settings in go-live are clicked by hand; the script says when.
 // Every command can be run again: it does only what is still missing.
-import { DOMAIN, REPO, SITE_URL, OLD_SERVER, PAGES, EN, EUROCUP, HOST_REDIRECTS, PLACEHOLDER, PROBE_NAMES, REDIRECT_LIST, redirectRows, listItem } from './config.mjs';
+import { DOMAIN, REPO, SITE_URL, OLD_SERVER, PAGES, EN, MOVED_HOSTS, HOST_REDIRECTS, PLACEHOLDER, PROBE_NAMES, REDIRECT_LIST, redirectRows, listItem } from './config.mjs';
 import readline from 'node:readline/promises';
 import { cf, cfPages, cfCursor, entrypoint, upsertRule, dns, sleep, say, title } from './api.mjs';
 import { checkLive, originCert } from './check-live.mjs';
@@ -239,19 +239,21 @@ async function proxy(z) {
     say('do', `${r.type} ${r.name} → Proxied`);
     await cf('PATCH', `/zones/${z.id}/dns_records/${r.id}`, { proxied: true });
   }
-  // eurocup: the page now lives at carrom.cz/eurocup/; the old server is no longer needed.
-  for (const r of recs.filter((r) => r.name === EUROCUP.host && ['A', 'AAAA'].includes(r.type) && r.content !== PLACEHOLDER[r.type])) {
-    say('do', `smazat ${r.type} ${r.name} → ${r.content} (starý server)`);
-    await cf('DELETE', `/zones/${z.id}/dns_records/${r.id}`);
+  // eurocup, eurocup2016: the pages now live in this site; the old server is no longer needed.
+  for (const h of MOVED_HOSTS) {
+    for (const r of recs.filter((r) => r.name === h.host && ['A', 'AAAA'].includes(r.type) && r.content !== PLACEHOLDER[r.type])) {
+      say('do', `smazat ${r.type} ${r.name} → ${r.content} (starý server)`);
+      await cf('DELETE', `/zones/${z.id}/dns_records/${r.id}`);
+    }
+    for (const type of ['A', 'AAAA']) {
+      const cur = recs.find((r) => r.name === h.host && r.type === type && r.content === PLACEHOLDER[type]);
+      if (cur?.proxied) continue;
+      say('do', `${type} ${h.host} → ${PLACEHOLDER[type]} Proxied (jen pro přesměrování na ${h.target})`);
+      if (cur) await cf('PATCH', `/zones/${z.id}/dns_records/${cur.id}`, { proxied: true });
+      else await cf('POST', `/zones/${z.id}/dns_records`, { type, name: h.host, content: PLACEHOLDER[type], ttl: 1, proxied: true });
+    }
   }
-  for (const type of ['A', 'AAAA']) {
-    const cur = recs.find((r) => r.name === EUROCUP.host && r.type === type && r.content === PLACEHOLDER[type]);
-    if (cur?.proxied) continue;
-    say('do', `${type} ${EUROCUP.host} → ${PLACEHOLDER[type]} Proxied (jen pro přesměrování na ${EUROCUP.target})`);
-    if (cur) await cf('PATCH', `/zones/${z.id}/dns_records/${cur.id}`, { proxied: true });
-    else await cf('POST', `/zones/${z.id}/dns_records`, { type, name: EUROCUP.host, content: PLACEHOLDER[type], ttl: 1, proxied: true });
-  }
-  say('ok', `carrom.cz, www, ${EN.host} a ${EUROCUP.host} jsou Proxied`);
+  say('ok', `carrom.cz, www, ${[EN, ...MOVED_HOSTS].map((h) => h.host).join(', ')} jsou Proxied`);
 }
 
 // ---------- main ----------

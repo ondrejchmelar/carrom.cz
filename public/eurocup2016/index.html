@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html ng-app="ec2016" ng-cloak lang="en">
+
+<head>
+
+    <meta charset="utf-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="description" content="Carrom Eurocup 2016 Prague">
+    <meta name="author" content="Czech Carrom Association">
+
+    <title ng-bind="$root.pageTitle"></title>
+
+    <link rel="stylesheet" href="https://maxcdn.bootstrapcdn.com/bootstrap/3.3.5/css/bootstrap.min.css" integrity="sha512-dTfge/zgoMYpP7QbHy4gWMEGsbsdZeCXz7irItjcC3sPUFtf0kuFbDz/ixG7ArTxmDjLXDmezHubeNikyKGVyQ==" crossorigin="anonymous">
+    <link rel="stylesheet" href="css/lib.css">
+    <link rel="stylesheet" href="css/app.1fe70c22.css">
+
+    <!-- HTML5 Shim and Respond.js IE8 support of HTML5 elements and media queries -->
+    <!-- WARNING: Respond.js doesn't work if you view the page via file:// -->
+    <!--[if lt IE 9]>
+        <script src="https://oss.maxcdn.com/libs/html5shiv/3.7.0/html5shiv.js"></script>
+        <script src="https://oss.maxcdn.com/libs/respond.js/1.4.2/respond.min.js"></script>
+    <![endif]-->
+
+</head>
+
+<body>
+    <nav class="navbar navbar-inverse navbar-fixed-top" role="navigation" ng-controller="NavbarController">
+        <div class="container">
+            <div class="navbar-header">
+                <button type="button" class="navbar-toggle collapsed" data-toggle="collapse" data-target="#navmenu">
+                    <span class="sr-only">Toggle navigation</span>
+                    <span class="icon-bar"></span>
+                    <span class="icon-bar"></span>
+                    <span class="icon-bar"></span>
+                </button>
+                <span class="navbar-brand hidden-lg hidden-md" data-toggle="collapse" data-target=".navbar-collapse">
+                    <img src="images/Carrom_striker.c3c82b94.png" class="navbar-logo" />
+                </span>
+                <span class="navbar-brand hidden-lg hidden-md" data-toggle="collapse" data-target=".navbar-collapse">
+                    <span class="header">Carrom Eurocup 2016</span>
+                </span>
+                <a class="navbar-brand hidden-xs hidden-sm" ui-sref="intro">
+                    <img src="images/Carrom_striker.c3c82b94.png" class="navbar-logo" id="navbar-logo"/>
+                </a>
+                <a class="navbar-brand hidden-xs hidden-sm" ui-sref="intro">
+                    <span class="header">Carrom Eurocup 2016</span>
+                </a>
+                <span class="navbar-text date hidden-xs" ng-show="$root.getLanguage() == 'cs'" ng-cloak>
+                    7. - 11. července 2016
+                </span>
+                <span class="navbar-text date hidden-xs" ng-show="$root.getLanguage() == 'en'" ng-cloak>
+                    7 - 11 July 2016
+                </span>
+            </div>
+            <div class="collapse navbar-collapse" id="navmenu">
+                <ul class="nav navbar-nav navbar-right">
+                    <li class="hidden-lg hidden-md">
+                        <a ui-sref="intro" data-toggle="collapse" data-target="#navmenu">Home</a>
+                    </li>
+                    <li>
+                        <a ui-sref="practical" ng-show="$root.getLanguage() == 'en'">Practical</a>
+                    </li>
+                    <li>
+                        <a ui-sref="registration" translate="REGISTRATION">Registration</a>
+                    </li>
+                    <li>
+                        <a ui-sref="program" translate="PROGRAM">Programme</a>
+                    </li>
+                    <li>
+                        <a ui-sref="rules" translate="RULES">Rules</a>
+                    </li>
+                    <li>
+                        <a ui-sref="contact" translate="CONTACT">Contact</a>
+                    </li>
+                    <li class="dropdown">
+                        <a href="" class="dropdown-toggle" data-toggle="dropdown" role="button" aria-haspopup="true" aria-expanded="false">
+                            <span class="flag-icon" ng-class="{'flag-icon-cz': getLanguage() == 'en', 'flag-icon-gb': getLanguage() == 'cs'}" aria-hidden="true"></span>
+                        </a>
+                        <ul class="dropdown-menu">
+                            <li><a href="" ng-click="changeLanguage('cs')" data-toggle="collapse" data-target=".navbar-collapse.in"><span class="flag-icon flag-icon-cz" aria-hidden="true"></span> {{ 'CZECH' | translate }}</a></li>
+                            <li><a href="" ng-click="changeLanguage('en')" data-toggle="collapse" data-target=".navbar-collapse.in"><span class="flag-icon flag-icon-gb" aria-hidden="true"></span> {{ 'ENGLISH' | translate }}</a></li>
+                        </ul>
+                    </li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <div class="container">
+        <div class="col-xs-6 col-xs-offset-6" style="margin-top: 90px; margin-bottom: 70px" ng-show="$root.isLoading">
+            <span class="glyphicon glyphicon-refresh spinning btn-lg"></span>
+        </div>
+
+        <main ui-view></main>
+
+        <footer>
+            <div class="row">
+                <p>&copy; <a href="mailto:info@carrom.cz">Czech Carrom Association</a> 2016</p>
+            </div>
+        </footer>
+
+    </div>
+
+    <script src="js/lib.js"></script>
+    <script src="js/partials.32db739e.js"></script>
+    <script src="js/app.b5944d98.js"></script>
+    <script>
+      (function(i,s,o,g,r,a,m){i['GoogleAnalyticsObject']=r;i[r]=i[r]||function(){
+      (i[r].q=i[r].q||[]).push(arguments)},i[r].l=1*new Date();a=s.createElement(o),
+      m=s.getElementsByTagName(o)[0];a.async=1;a.src=g;m.parentNode.insertBefore(a,m)
+      })(window,document,'script','//www.google-analytics.com/analytics.js','ga');
+
+      ga('create', 'UA-70872165-2', 'auto');
+      ga('send', 'pageview');
+
+    </script>
+</body>
+
+</html>

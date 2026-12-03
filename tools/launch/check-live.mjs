@@ -5,7 +5,7 @@
 //   npm run launch:check           after go-live (the new site with everything)
 import tls from 'node:tls';
 import { pathToFileURL } from 'node:url';
-import { DOMAIN, SITE_URL, OLD_SERVER, PAGES, EN, EUROCUP, MAIL, redirectRows } from './config.mjs';
+import { DOMAIN, SITE_URL, OLD_SERVER, PAGES, EN, MOVED_HOSTS, MAIL, redirectRows } from './config.mjs';
 import { dns, say, title } from './api.mjs';
 
 const get = async (url) => {
@@ -58,22 +58,24 @@ export async function checkLive(stage = 'live') {
   const spf = (await tryDns(DOMAIN, 'TXT', 'google')).filter((t) => t.startsWith('v=spf1'));
   say('info', spf.length ? `SPF: ${spf[0]}` : 'SPF: žádný (stejně jako na starém DNS; doplnit jen s hodnotou od Savany)');
 
-  title('Eurocup a en.carrom.cz');
-  for (const h of [EUROCUP, EN]) {
+  title('Eurocup, Eurocup 2016 a en.carrom.cz');
+  for (const h of [...MOVED_HOSTS, EN]) {
     const r = await get(`https://${h.host}/`);
     if (stage === 'ns') {
       const a = await tryDns(h.host, 'A', 'google');
       if (a.includes(OLD_SERVER.A)) ok(`${h.host} A ${a.join(', ')} (zatím starý server)`);
       else fail(`${h.host} A ${a.join(', ') || 'žádné'}: do spuštění má zůstat ${OLD_SERVER.A}`);
       if (r.status >= 200 && r.status < 400) ok(`https://${h.host}/ → ${r.status} (zatím starý web)`);
-      else (h === EUROCUP ? fail : warn)(`https://${h.host}/ → ${r.status || r.error}`);
+      else (MOVED_HOSTS.includes(h) ? fail : warn)(`https://${h.host}/ → ${r.status || r.error}`);
     } else if (r.status === 301 && same(loc(r), h.target)) ok(`https://${h.host}/ → 301 ${h.target}`);
     else fail(`https://${h.host}/ → ${r.status || r.error} ${loc(r)}; čekal jsem 301 na ${h.target}`);
   }
   if (stage !== 'ns') {
-    const r = await get(EUROCUP.target);
-    if (r.status === 200) ok(`${EUROCUP.target} → 200`);
-    else fail(`${EUROCUP.target} → ${r.status || r.error}`);
+    for (const h of MOVED_HOSTS) {
+      const r = await get(h.target);
+      if (r.status === 200) ok(`${h.target} → 200`);
+      else fail(`${h.target} → ${r.status || r.error}`);
+    }
   }
 
   title('Web');
