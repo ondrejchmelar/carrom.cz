@@ -2,7 +2,7 @@
 import Base from '../layouts/Base.astro';
 import { model } from '../lib/data';
 import { LIST_DESCRIPTIONS } from '../lib/describe';
-import { L, t, tr, nbsp, dateShort, type Lang } from '../lib/site';
+import { L, t, tr, nbsp, dateShort, weekday, editionUrl, type Lang } from '../lib/site';
 interface Props { lang?: Lang }
 const { lang = 'cs' } = Astro.props;
 const m = model();
@@ -11,6 +11,20 @@ const main = clubs[0];
 const rest = clubs.slice(1);
 const seasonOf = (code: string) => m.editionList.filter((e: any) => e.code === code).at(-1);
 const mainSeason = main?.league ? seasonOf(main.league) : null;
+// Tournaments that still run (no `until`), juniors left out: the MČR series in season order, then the rest.
+const today = new Date().toISOString().slice(0, 10);
+const TOUR_ORDER = ['jarni', 'druhy', 'cocp'];
+const tournaments = Object.entries(m.competitions)
+  .map(([code, c]: any) => ({ code, ...c }))
+  .filter((c: any) => c.kind === 'tournament' && c.category !== 'junior' && !c.until)
+  .sort((a: any, b: any) => (TOUR_ORDER.indexOf(a.code) + 1 || 99) - (TOUR_ORDER.indexOf(b.code) + 1 || 99))
+  .map((c: any) => {
+    const eds = m.editionList.filter((e: any) => e.code === c.code);
+    const next = eds.find((e: any) => e.status !== 'finished' && e.start_date && (e.end_date ?? e.start_date) >= today);
+    const last = eds.filter((e: any) => e.status === 'finished').at(-1);
+    return { ...c, next, last };
+  });
+const CAT: Record<string, [string, string]> = { mcr: ['Turnaj MČR', 'Championship'], abroad: ['Mezinárodní', 'International'], other: ['Turnaj', 'Tournament'] };
 ---
 <Base title={tr(lang, 'Soutěže a kde si zahrát', 'Leagues and where to play')} description={LIST_DESCRIPTIONS.leagues[lang]} lang={lang} current="ligy">
   <div class="wrap page">
@@ -53,6 +67,33 @@ const mainSeason = main?.league ? seasonOf(main.league) : null;
         })}
       </div>
     </section>
+    <section class="section" id="turnaje">
+      <div class="section-head">
+        <h2>{tr(lang, 'Turnaje', 'Tournaments')}</h2>
+        <a href={L('/vysledky/mcr/', lang)}>{tr(lang, 'Žebříček MČR', 'Czech Championship table')}</a>
+      </div>
+      <p class="small">{nbsp(tr(lang, 'Mistrovství ČR se hraje ve třech turnajích za rok. Přihlásit se může každý, i bez ligy. Termíny najdeš v kalendáři.', 'The Czech Championship is played over three tournaments a year. Anyone can sign up, with or without a league. Dates are in the calendar.'), lang)}</p>
+      <div class="grid more tours">
+        {tournaments.map((c: any) => (
+          <div class="card tour" id={c.code}>
+            <span class="eyebrow">{tr(lang, ...(CAT[c.category] ?? CAT.other))}</span>
+            <strong class="nm">{t(c.name, lang)}</strong>
+            <span class="small">{nbsp(t(c.description, lang), lang)}</span>
+            {c.next && (
+              <a class="next" href={editionUrl(c.next, lang)}>
+                <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="5.5" width="16" height="14.5" rx="2" /><path d="M4 10h16M8.5 3.5v4M15.5 3.5v4" /></svg>
+                <span><b>{tr(lang, 'Příště', 'Next')} {weekday(c.next.start_date, lang).toLowerCase()} {dateShort(c.next.start_date, true, lang)}</b>{(c.next.venue?.city ?? c.next.venue?.name) && <span>{c.next.venue?.city ?? c.next.venue?.name}</span>}</span>
+              </a>
+            )}
+            <span class="links">
+              {c.last && <a href={editionUrl(c.last, lang)}>{tr(lang, 'Výsledky', 'Results')} {c.last.year}</a>}
+              <a href={L(`/vysledky/${c.code}/`, lang)}>{tr(lang, 'Archiv', 'Archive')}</a>
+              {c.website && <a href={c.website} rel="noopener">{tr(lang, 'Web turnaje', 'Tournament website')}</a>}
+            </span>
+          </div>
+        ))}
+      </div>
+    </section>
     <section class="card-navy">
       <h2>{tr(lang, 'Nemáš ligu poblíž?', 'No league near you?')}</h2>
       <p class="muted">{tr(lang, 'Rádi pomůžeme založit klub nebo ligu ve tvém městě.', 'We are happy to help you start a club or a league in your town.')}</p>
@@ -70,10 +111,16 @@ const mainSeason = main?.league ? seasonOf(main.league) : null;
   .nm { font-size: 18px; }
   .links { display: flex; flex-wrap: wrap; gap: 4px 16px; font-weight: 600; }
   .links a { color: var(--red); min-height: 44px; display: inline-flex; align-items: center; }
+  .tour .small { flex: 1; }
+  .next { display: flex; align-items: center; gap: 10px; margin-top: 6px; padding: 10px 12px; background: #fff; border: 1px solid var(--line); border-radius: 12px; color: var(--navy); text-decoration: none; }
+  .next svg { width: 22px; height: 22px; flex: none; fill: none; stroke: var(--red); stroke-width: 1.8; stroke-linecap: round; }
+  .next > span { display: flex; flex-direction: column; font-size: 13px; color: var(--muted); line-height: 1.3; }
+  .next b { font-size: 15px; color: var(--navy); }
   @media (min-width: 960px) {
     .feature { padding: 40px; border-radius: 24px; }
     .facts { grid-template-columns: repeat(3, minmax(0, 1fr)); }
     .more { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; }
     .more .card { padding: 22px; border-radius: 18px; }
+    .more.tours { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   }
 </style>
