@@ -84,11 +84,11 @@ for (const [from, to] of Object.entries(redirects)) {
   if (!to || !exists(withBase(String(to)))) errors.push(`přesměrování ${from} → ${to}: cíl neexistuje`);
 }
 
-// ---------- launch: live address but preview settings left on ----------
-if (process.env.SITE_URL && new URL(process.env.SITE_URL).hostname.replace(/^www\./, '') === 'carrom.cz') {
-  for (const f of ['public/admin/config.yml', 'public/admin/vysledky/config.yml']) {
-    if (/^site_url:.*github\.io/m.test(fs.readFileSync(f, 'utf8'))) console.log(`::warning::${f}: site_url stále míří na github.io, přepište na https://carrom.cz/.`);
-  }
+// ---------- admin "view site" address matches the build ----------
+for (const f of ['admin/config.yml', 'admin/vysledky/config.yml']) {
+  const t = fs.existsSync(path.join(dist, f)) ? fs.readFileSync(path.join(dist, f), 'utf8') : '';
+  const want = new URL(base, site).href;
+  if (!t.includes(`site_url: ${want}\n`)) errors.push(`${f}: site_url není ${want}`);
 }
 
 for (const e of errors.slice(0, 200)) console.log(`::error::${e}`);

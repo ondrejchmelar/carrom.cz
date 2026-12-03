@@ -29,6 +29,7 @@ const lastDate = s && s.phase === 'group' ? (s.matches.map((x: any) => isoDay(x.
 const fresh = new Set((s?.matches ?? []).filter((x: any) => lastDate && isoDay(x.date) === lastDate).flatMap((x: any) => [`${x.a}|${x.b}`, `${x.b}|${x.a}`]));
 const order = s?.table.map((r: any) => r.player) ?? [];
 const venue = ed.venue;
+const clubWeb = m.clubs.find((k: any) => k.league === ed.code && k.web)?.web;
 // Old seasons have only the playoff (no group-stage matches here): show the bracket and final places, and link the old table.
 const archive = !!s && s.matches.length === 0;
 const docs = m.documents.filter((d: any) => d.edition === ed.id && fs.existsSync(`public${t(d.file)}`));
@@ -48,6 +49,7 @@ const signupOpen = !!ed.links?.signup_url && ['planned', 'registration_open'].in
       {venue && <p class="small">{venue.name}{venue.address ? `, ${venue.address}` : ''}</p>}
       {ed.links?.evening_signup_url && ed.status !== 'finished' && <a class="btn btn-red evening" href={ed.links.evening_signup_url} rel="noopener">{tr(lang, 'Rezervační tabulka na večery', 'Sign up for match nights')}</a>}
       {ed.propoziceAuto && <a class="small" style="color: var(--red); font-weight: 600; align-self: flex-start" href={url(`/propozice/${ed.code}-${ed.year}${lang === 'en' ? '-en' : ''}.pdf`)}>{tr(lang, 'Propozice (PDF)', 'League information (PDF)')}</a>}
+      {clubWeb && <a class="small" style="color: var(--red); font-weight: 600; align-self: flex-start" href={clubWeb} rel="noopener">{tr(lang, 'Web klubu', 'Club website')}</a>}
       {(!s || archive) && ed.report && <p class="lede">{t(ed.report, lang)}</p>}
     </div>
 

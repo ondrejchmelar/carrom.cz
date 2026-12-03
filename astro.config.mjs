@@ -1,6 +1,7 @@
 // @ts-check
 import { defineConfig } from 'astro/config';
 import sitemap from './src/integrations/sitemap.mjs';
+import adminSiteUrl from './src/integrations/admin-site-url.mjs';
 
 // Until carrom.cz DNS points at GitHub Pages, the site is served from
 // https://ondrejchmelar.github.io/carrom.cz/ and needs a base path.
@@ -27,7 +28,7 @@ export default defineConfig({
   site,
   base,
   markdown: { rehypePlugins: [rehypeBase] },
-  integrations: [sitemap()],
+  integrations: [sitemap(), adminSiteUrl()],
   trailingSlash: 'always',
   build: { format: 'directory' },
   i18n: {

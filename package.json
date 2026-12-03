@@ -12,7 +12,11 @@
     "check:scope": "node tools/check-scope.mjs",
     "test": "node --test \"tools/test/*.test.mjs\"",
     "check:dist": "node tools/check-dist.mjs",
-    "redirects:cloudflare": "node tools/redirects-cloudflare.mjs"
+    "redirects:cloudflare": "node tools/redirects-cloudflare.mjs",
+    "launch:status": "node tools/launch/launch.mjs status",
+    "launch:prepare": "node tools/launch/launch.mjs prepare",
+    "launch:go-live": "node tools/launch/launch.mjs go-live",
+    "launch:check": "node tools/launch/check-live.mjs"
   },
   "dependencies": {
     "@fontsource-variable/bricolage-grotesque": "5.3.0",
