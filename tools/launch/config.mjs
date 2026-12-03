@@ -22,8 +22,10 @@ export const EN = { host: `en.${DOMAIN}`, target: `${SITE_URL}/en/`, rule: 'en.c
 export const EUROCUP = { host: `eurocup.${DOMAIN}`, target: `${SITE_URL}/eurocup/`, rule: 'eurocup.carrom.cz -> carrom.cz/eurocup/' };
 // eurocup2016.carrom.cz: the Eurocup 2016 page moved to /eurocup2016/ (Ondrej, 2026-12-03); whole host answers 301.
 export const EUROCUP2016 = { host: `eurocup2016.${DOMAIN}`, target: `${SITE_URL}/eurocup2016/`, rule: 'eurocup2016.carrom.cz -> carrom.cz/eurocup2016/' };
+// opocnice.carrom.cz: the Opočnice league is now a page of this site (Ondrej, 2026-12-03); whole host answers 301.
+export const OPOCNICE = { host: `opocnice.${DOMAIN}`, target: `${SITE_URL}/ligy/ol/`, rule: 'opocnice.carrom.cz -> carrom.cz/ligy/ol/' };
 // Hosts whose pages now live in this site: no server of their own, only a proxied placeholder + the 301 rule.
-export const MOVED_HOSTS = [EUROCUP, EUROCUP2016];
+export const MOVED_HOSTS = [EUROCUP, EUROCUP2016, OPOCNICE];
 export const HOST_REDIRECTS = [EN, ...MOVED_HOSTS];
 // After go-live a redirect-only host needs a proxied record but no server: documentation addresses (RFC 5737 / 6666).
 export const PLACEHOLDER = { A: '192.0.2.1', AAAA: '100::' };
@@ -31,7 +33,7 @@ export const PLACEHOLDER = { A: '192.0.2.1', AAAA: '100::' };
 export const MAIL = { mx: ['mx1.savana.cz', 'mx2.savana.cz'], dkim: `default._domainkey.${DOMAIN}` };
 
 // Names checked on public DNS before the switch, so nothing the old DNS has is forgotten.
-export const PROBE_NAMES = ['', 'www', 'en', 'eurocup', 'eurocup2016', 'mail', 'smtp', 'imap', 'pop', 'pop3', 'webmail', 'autodiscover',
+export const PROBE_NAMES = ['', 'www', 'en', 'eurocup', 'eurocup2016', 'opocnice', 'mail', 'smtp', 'imap', 'pop', 'pop3', 'webmail', 'autodiscover',
   'autoconfig', 'ftp', 'admin', 'm', 'test', 'dev', 'old', '_dmarc', 'default._domainkey'];
 
 export const REDIRECT_LIST = 'carrom_cz_redirects'; // used only if the account has no redirect list yet

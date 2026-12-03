@@ -60,7 +60,8 @@ GitHub organizace s pravidly (rulesets) pro `.github/`, `tools/` a `data/roles.y
 Doména poběží přes Cloudflare (zdarma). GitHub Pages neumí přesměrování a staré adresy (`/cml/cml_2011.php` …)
 musí vracet skutečné 301, jinak je Google zahodí. Přesměrování proto dělá Cloudflare, web dál hostuje GitHub Pages.
 E-mail (`mx1/mx2.savana.cz`) zůstává na starém hostingu u Savany. Eurocup je nově součástí webu na `/eurocup/`,
-Eurocup 2016 na `/eurocup2016/` (`eurocup.carrom.cz`, `eurocup2016.carrom.cz` a `en.carrom.cz` po spuštění jen přesměrovávají).
+Eurocup 2016 na `/eurocup2016/` (`eurocup.carrom.cz`, `eurocup2016.carrom.cz` a `en.carrom.cz` po spuštění jen přesměrovávají,
+`opocnice.carrom.cz` na `/ligy/ol/`).
 
 Spuštění má tři fáze. Hlavní myšlenka: **změna nameserverů nic nezmění.** Cloudflare do té doby obsahuje
 přesně totéž co staré DNS (starý server, šedý mráček), takže nameservery jde u registrátora (Webglobe) přepnout
