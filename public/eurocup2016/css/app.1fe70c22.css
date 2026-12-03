@@ -1,0 +1,156 @@
+body {
+  padding-top: 100px;
+  /* Required padding for .navbar-fixed-top. Change if height of navigation changes. */
+  background-size: cover;
+}
+a,
+a:visited {
+  color: #275a88;
+  text-decoration: none;
+}
+a:hover,
+a:focus {
+  color: #446;
+  text-decoration: none;
+}
+a.link,
+a.link:visited {
+  color: #275a88;
+}
+a.link:hover,
+a.link:focus {
+  color: #2e6ba2;
+}
+footer {
+  margin-top: 60px;
+  margin-bottom: 20px;
+}
+footer p {
+  margin: 0;
+}
+footer .row {
+  margin: 0;
+}
+.navbar-header > .navbar-toggle ~ a > .navbar-logo {
+  width: 100px;
+  height: 100px;
+}
+.navbar-header > .date {
+  padding-left: 150px;
+  font-size: 15px;
+  color: #fff;
+}
+@media (max-width: 1199px) {
+  .navbar-header > .date {
+    padding-left: 50px;
+  }
+}
+@media (max-width: 991px) {
+  body {
+    padding-top: 70px;
+    /* Required padding for .navbar-fixed-top. Change if height of navigation changes. */
+  }
+  .navbar-header > button:not(.collapsed) + a.navbar-brand {
+    padding-top: 5px;
+  }
+  .navbar-header > button:not(.collapsed) + a.navbar-brand > .header {
+    padding-left: 30px;
+    padding-top: 15px;
+  }
+  .navbar-header > button:not(.collapsed) + span > .navbar-logo {
+    width: 40px;
+    height: 40px;
+    position: relative;
+    top: -9px;
+  }
+  .navbar-header > button.collapsed + span > .navbar-logo {
+    width: 80px;
+    height: 80px;
+  }
+}
+@media (max-width: 400px) {
+  .navbar-header > button.collapsed + span > .navbar-logo,
+  .navbar-header > button:not(.collapsed) + span > .navbar-logo {
+    width: 40px;
+    height: 40px;
+    position: relative;
+    top: -9px;
+  }
+}
+img.partner {
+  width: 56px;
+  height: 56px;
+}
+img.senate {
+  width: 85px;
+}
+.price {
+  display: block;
+  font-size: 50px;
+  line-height: 50px;
+}
+.price sup {
+  top: -20px;
+  left: 2px;
+  font-size: 20px;
+}
+.period {
+  display: block;
+  font-style: italic;
+}
+.pointer {
+  cursor: pointer;
+}
+.rounded {
+  border-radius: 5px;
+}
+.icon-right {
+  position: absolute;
+  top: 0;
+  right: 30px;
+}
+.well-wrapper {
+  position: relative;
+}
+.facebook {
+  color: #355088;
+}
+.youtube {
+  color: #e52d27;
+}
+@media (max-width: 991px) {
+  .navbar-collapse.collapse {
+    display: none !important;
+  }
+  .navbar-collapse.collapse.in {
+    display: block !important;
+  }
+  .navbar-header .collapse,
+  .navbar-toggle {
+    display: block !important;
+  }
+  .navbar-header {
+    float: none;
+  }
+}
+.partners .media {
+  margin-top: 20px !important;
+}
+.glyphicon.spinning {
+  animation: spin 1s infinite linear;
+  -webkit-animation: spin2 1s infinite linear;
+}
+@keyframes spin {
+  from {
+    transform: scale(1) rotate(0deg);
+  }
+  to {
+    transform: scale(1) rotate(360deg);
+  }
+}
+.panel-group .panel-title {
+  cursor: pointer;
+}
+.results img {
+  margin: auto;
+}
