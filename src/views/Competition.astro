@@ -9,6 +9,7 @@ const { code, lang = 'cs' } = Astro.props;
 const m = model();
 const c = m.competitions[code];
 const league = c.kind === 'league';
+const clubWeb = m.clubs.find((k: any) => k.league === code && k.web)?.web;
 const eds = m.editionList.filter((e: any) => e.code === code).reverse();
 const winner = (e: any) => {
   const w = (e.results?.singles ?? (league ? [] : e.results?.juniors) ?? []).find((r: any) => r.place === 1);
@@ -30,6 +31,7 @@ const tail = (e: any) => {
       <h1>{t(c.name, lang)}</h1>
       {c.description && <p class="lede">{nbsp(t(c.description, lang), lang)}</p>}
       {c.contact_email && <p class="small">{tr(lang, 'Kontakt', 'Contact')}: <a href={`mailto:${c.contact_email}`} style="color: var(--red)">{c.contact_email}</a></p>}
+      {clubWeb && <a class="small" style="color: var(--red); font-weight: 600; align-self: flex-start" href={clubWeb} rel="noopener">{tr(lang, 'Web klubu', 'Club website')}</a>}
     </div>
     {eds.length === 0 && <p class="muted">{tr(lang, 'Výsledky zatím na webu nejsou.', 'No results on the site yet.')}</p>}
     <div class="row-list">
