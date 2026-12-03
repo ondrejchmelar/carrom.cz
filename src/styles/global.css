@@ -112,8 +112,10 @@ table.data td.dim { color: var(--muted); }
 table.sticky-name th:nth-child(-n+2), table.sticky-name td:nth-child(-n+2) { position: sticky; background: var(--surface); z-index: 1; }
 table.sticky-name th:first-child, table.sticky-name td:first-child { left: 0; box-sizing: border-box; width: 44px; min-width: 44px; max-width: 44px; }
 table.sticky-name th:nth-child(2), table.sticky-name td:nth-child(2) { left: 44px; white-space: nowrap; box-shadow: 6px 0 6px -6px rgba(14, 27, 61, 0.25); }
-/* Narrow point columns on phones, headers on two lines, so the whole table fits next to the names where possible. */
-@media (max-width: 599px) {
+/* Narrow point columns in a narrow box (phones, the half-width MČR card on Výsledky), headers on two lines,
+   so the whole table fits next to the names where possible. */
+.table-box:has(table.sticky-name) { container-type: inline-size; }
+@container (max-width: 700px) {
   table.sticky-name th, table.sticky-name td { padding-inline: 8px; }
   table.sticky-name th:nth-child(n+3) { white-space: normal; line-height: 1.25; vertical-align: bottom; scroll-snap-align: start; }
 }
