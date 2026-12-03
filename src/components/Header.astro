@@ -63,6 +63,8 @@ const homeHref = url(lang === 'en' ? '/en/' : '/');
   /* One desktop layout from 1100 px: full menu, icons, EN and the button. The menu gaps grow
      smoothly from 14 to 24 px instead of jumping at fixed widths (Ondrej 2026-11-28). */
   @media (min-width: 1100px) {
+    /* Desktop: the top menu stays at the top while scrolling (Ondrej 2026-12-03). */
+    .site-header { position: sticky; top: 0; }
     .bar { gap: 16px; }
     .logo { padding-left: 102px; }
     .emblem { top: 8px; width: 88px; height: 88px; box-shadow: 0 0 0 4px var(--navy), 0 6px 16px rgba(14, 27, 61, 0.3); }
