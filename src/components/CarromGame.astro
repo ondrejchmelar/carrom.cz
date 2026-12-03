@@ -391,7 +391,9 @@ const T = {
           ctx.restore();
           // power arc
           ctx.lineWidth = 5; ctx.strokeStyle = sh.ok && !blocked ? COL.red : '#9AA3B8';
-          ctx.beginPath(); ctx.arc(showStriker.x, showStriker.y, G.striker + 9, -Math.PI / 2, -Math.PI / 2 + sh.power * Math.PI * 2); ctx.stroke();
+          // starts at the top of the screen also when the board is turned for black
+          const a0 = flipped() ? Math.PI / 2 : -Math.PI / 2;
+          ctx.beginPath(); ctx.arc(showStriker.x, showStriker.y, G.striker + 9, a0, a0 + sh.power * Math.PI * 2); ctx.stroke();
         }
         striker(showStriker.x, showStriker.y, blocked);
       }
