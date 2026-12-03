@@ -52,14 +52,11 @@ const signupOpen = !!ed.links?.signup_url && ['planned', 'registration_open'].in
       <a class="small" href={L(`/ligy/${ed.code}/`, lang)}>{t(ed.competition.name, lang)}</a>
       <h1>{`${t(ed.competition.short_name, lang) || t(ed.competition.name, lang)} ${ed.year}`}</h1>
       <YearNav ed={ed} lang={lang} />
-      <HeadInfo steps={steps} stepNow={stepNow} complete={!!s?.complete} venue={venue} past={ed.status === 'finished'} lang={lang} />
-      {(evening || ed.propoziceAuto || clubWeb) && (
-        <div class="head-actions">
-          {evening && <a class="btn btn-red" href={ed.links.evening_signup_url} rel="noopener">{tr(lang, 'Rezervační tabulka na večery', 'Sign up for match nights')}</a>}
-          {ed.propoziceAuto && <a class="btn btn-ghost" href={url(`/propozice/${ed.code}-${ed.year}${lang === 'en' ? '-en' : ''}.pdf`)}>{tr(lang, 'Propozice (PDF)', 'League information (PDF)')}</a>}
-          {clubWeb && <a class="btn btn-ghost" href={clubWeb} rel="noopener">{tr(lang, 'Web klubu', 'Club website')}</a>}
-        </div>
-      )}
+      <HeadInfo steps={steps} stepNow={stepNow} complete={!!s?.complete} venue={venue} past={ed.status === 'finished'} lang={lang}>
+        {evening && <a class="btn btn-red" href={ed.links.evening_signup_url} rel="noopener">{tr(lang, 'Rezervační tabulka na večery', 'Sign up for match nights')}</a>}
+        {ed.propoziceAuto && <a class="btn btn-ghost" href={url(`/propozice/${ed.code}-${ed.year}${lang === 'en' ? '-en' : ''}.pdf`)}>{tr(lang, 'Propozice (PDF)', 'League information (PDF)')}</a>}
+        {clubWeb && <a class="btn btn-ghost" href={clubWeb} rel="noopener">{tr(lang, 'Web klubu', 'Club website')}</a>}
+      </HeadInfo>
       {(!s || archive) && ed.report && <p class="lede">{t(ed.report, lang)}</p>}
     </div>
 

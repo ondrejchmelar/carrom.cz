@@ -39,15 +39,12 @@ const videoId = (() => {
       <a class="small" href={L(`/vysledky/${ed.code}/`, lang)}>{t(ed.competition.name, lang)}</a>
       <h1>{editionName(ed, lang)}</h1>
       <YearNav ed={ed} lang={lang} />
-      <HeadInfo when={when} venue={ed.venue} past={!upcoming} lang={lang} />
-      {(signupOpen || docs.length > 0 || propHref) && (
-        <div class="head-actions">
-          {signupOpen && <a class="btn btn-red" href={ed.signup_url} rel="noopener" data-until={ed.end_date ?? ed.start_date}>{tr(lang, 'Přihlásit se', 'Sign up')}</a>}
-          {docs.map((d: any) => <a class="btn btn-ghost" href={docHref(d)}>{t(d.title, lang)}</a>)}
-          {upcoming && propHref && <a class="btn btn-ghost" href={propHref}>{tr(lang, 'Propozice (PDF)', 'Tournament information (PDF)')}</a>}
-        </div>
-      )}
-      {upcoming && ed.signup_deadline && <p class="small">{tr(lang, 'Přihlášky do', 'Sign up by')} {dateShort(ed.signup_deadline, true, lang)}</p>}
+      <HeadInfo when={when} venue={ed.venue} past={!upcoming} lang={lang}>
+        {signupOpen && <a class="btn btn-red" href={ed.signup_url} rel="noopener" data-until={ed.end_date ?? ed.start_date}>{tr(lang, 'Přihlásit se', 'Sign up')}</a>}
+        {docs.map((d: any) => <a class="btn btn-ghost" href={docHref(d)}>{t(d.title, lang)}</a>)}
+        {upcoming && propHref && <a class="btn btn-ghost" href={propHref}>{tr(lang, 'Propozice (PDF)', 'Tournament information (PDF)')}</a>}
+        {upcoming && ed.signup_deadline && <span class="small">{tr(lang, 'Přihlášky do', 'Sign up by')} {dateShort(ed.signup_deadline, true, lang)}</span>}
+      </HeadInfo>
       {signupOpen && <PaymentNote lang={lang} />}
       {ed.report && <p class="lede" lang={lang === 'en' && !ed.report?.en ? 'cs' : undefined}>{nbsp(t(ed.report, lang), lang)}</p>}
     </div>
