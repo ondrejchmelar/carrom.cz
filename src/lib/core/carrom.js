@@ -100,6 +100,8 @@ export function newGame({ mode = 'computer', first = 'white', easy = false, scor
     dues: { white: 0, black: 0 },  // coins owed for a pocketed striker, paid when available (L57)
     broken: easy,                  // the break is done once the striker touched a coin (L23)
     breakTries: 0,
+    turns: { white: first === 'white' ? 1 : 0, black: first === 'black' ? 1 : 0 }, // turns begun, for a slam
+    slam: false,                   // the winner cleared the board in their first turn
     log: [],                       // short messages for the status line, newest last
     shots: 0,
   };
@@ -330,7 +332,19 @@ function returnOne(state, color) {
  * in the comments. Easy uses its own short rules (endShotEasy).
  */
 export function endShot(state) {
-  if (state.easy) return endShotEasy(state);
+  const me = state.turn;
+  const r = state.easy ? endShotEasy(state) : endShotFull(state);
+  state.turns ??= { white: 0, black: 0 };
+  if (!state.turns[me]) state.turns[me] = 1;
+  if (!state.winner && state.turn !== me) state.turns[state.turn]++;
+  // Slam: the board cleared in one's very first turn, without a break in the series of strokes
+  // (from the break it is a white slam, otherwise a black slam).
+  state.slam = state.winner === me && !state.reason && state.turns[me] === 1;
+  r.slam = state.slam;
+  return r;
+}
+
+function endShotFull(state) {
   const me = state.turn, opp = other(me);
   const fell = state.fell ?? [];
   const touched = !!state.striker?.touched;
@@ -611,7 +625,7 @@ export function simulate(state, shot, maxSteps = 2400) {
     const d = Math.min(...geom(state).pockets.map(([x, y]) => Math.hypot(p.x - x, p.y - y)));
     if (d < 140) score += (p.color === me ? 0.6 : -0.8) * (1 - d / 140);
   }
-  return { score, mine, theirs, foul, queen };
+  return { score, mine, theirs, foul, queen, touched: !!s.striker?.touched };
 }
 
 /**
@@ -726,10 +740,11 @@ export function chooseShot(state, { skill = 0.75, rand = Math.random, budget = 9
   }
   const noise = (1 - skill) * 0.06;
   const shot = { x: best.x, angle: best.angle + (rand() - 0.5) * 2 * noise, power: Math.min(1, best.power * (1 + (rand() - 0.5) * noise * 2)) };
-  if (lastCoin) {
-    // The aiming slip must not sink the last coin before the queen; fall back to the clean shot.
+  if (lastCoin || !state.broken) {
+    // The aiming slip must not sink the last coin before the queen, nor miss the pack on the break
+    // (a glancing break shot can slip past it); fall back to the clean shot.
     const r = simulate(state, shot);
-    if (r.mine && !r.queen) return { x: best.x, angle: best.angle, power: best.power };
+    if ((lastCoin && r.mine && !r.queen) || (!state.broken && !r.touched)) return { x: best.x, angle: best.angle, power: best.power };
   }
   return shot;
 }

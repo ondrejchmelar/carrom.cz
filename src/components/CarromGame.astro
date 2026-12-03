@@ -79,6 +79,7 @@ const T = {
       foul: 'Faul: striker v díře. Jeden tvůj kámen jde zpět na desku (nemáš-li žádný, dlužíš ho) a tah končí.',
       'foul-on': 'Faul: striker v díře. Kameny z tohoto šťouchu a jeden navíc jdou zpět, ale hraješ dál.',
       'break-retry': 'Při rozstřelu musí striker trefit kámen. Zkus to znovu (máš tři pokusy).',
+      'break-retry-cpu': 'Počítač při rozstřelu netrefil žádný kámen, a\u00a0proto rozstřeluje znovu (má tři pokusy).',
       'break-lost': 'Rozstřel se nepovedl, hraje soupeř.',
       'queen-due': 'Dokud dlužíš kámen, královnu dát nelze. Vrací se doprostřed a tah končí.',
       'due-paid': 'Dlužný kámen se vrací na desku.',
@@ -106,6 +107,7 @@ const T = {
       matchYou: 'Vyhráváš zápas!', matchCpu: 'Zápas vyhrál počítač.', matchWon: (n: string) => `Zápas vyhrává ${n}!`,
       standing: (a: number, b: number) => `Stav zápasu ${a}:${b}.`, final: (a: number, b: number) => `Konečný stav ${a}:${b}.`,
       match: (t: number, b: number, max: number) => `Zápas do ${t} bodů${max < 99 ? `, nejvýš ${max} boardů` : ''} · ${b}. board`, draw: 'Zápas skončil remízou.', nextBoard: 'Další board', newMatch: 'Nová hra', pts: (p: number) => `Board za ${p} ${p === 1 ? 'bod' : p < 5 ? 'body' : 'bodů'}.`,
+      slam: 'Slam! Celý board v\u00a0jediném tahu.',
       youWon: 'Board vyhráváš!', aimHint: 'Táhni dozadu a pusť.',
     },
     en: {
@@ -120,6 +122,7 @@ const T = {
       foul: 'Foul: striker pocketed. One of your coins goes back (owed if you have none) and your turn ends.',
       'foul-on': 'Foul: striker pocketed. This stroke\'s coins and one more go back, but you play on.',
       'break-retry': 'On the break the striker must touch a coin. Try again (three attempts).',
+      'break-retry-cpu': 'The computer\'s break missed every coin, so it breaks again (three attempts).',
       'break-lost': 'The break failed, your opponent plays.',
       'queen-due': 'While you owe a coin the queen cannot be pocketed. Back to the centre, turn over.',
       'due-paid': 'The owed coin goes back on the board.',
@@ -147,6 +150,7 @@ const T = {
       matchYou: 'You win the game!', matchCpu: 'The computer wins the game.', matchWon: (n: string) => `${n} wins the game!`,
       standing: (a: number, b: number) => `Game score ${a}:${b}.`, final: (a: number, b: number) => `Final score ${a}:${b}.`,
       match: (t: number, b: number, max: number) => `Game to ${t} points${max < 99 ? `, at most ${max} boards` : ''} · board ${b}`, draw: 'The game is a draw.', nextBoard: 'Next board', newMatch: 'New game', pts: (p: number) => `Board won by ${p} point${p === 1 ? '' : 's'}.`,
+      slam: 'Slam! The whole board in a single turn.',
       youWon: 'You win the board!', aimHint: 'Pull back and let go.',
     },
   };
@@ -277,7 +281,7 @@ const T = {
       // Controls overlay until the player's first own shot on this page.
       $('[data-help]').hidden = helpSeen || !human() || !!state.winner;
       if (state.winner) {
-        const boardText = `${state.reason ? L.reason[state.reason] + ' ' : ''}${L.pts(state.points)}`;
+        const boardText = `${state.slam ? L.slam + ' ' : ''}${state.reason ? L.reason[state.reason] + ' ' : ''}${L.pts(state.points)}`;
         if (matchOver) {
           $('[data-over-title]').textContent = matchOver === 'draw' ? L.draw : mode === 'computer' ? (matchOver === 'me' ? L.matchYou : L.matchCpu) : L.matchWon(matchOver === 'me' ? meName : otherName);
           $('[data-over-text]').textContent = nb(`${boardText} ${L.final(totals.me, totals.other)}`);
@@ -461,7 +465,8 @@ const T = {
         matchOver = C.matchWinner(totals, board, state.easy) as typeof matchOver;
       }
       const key = r.msg.find((m: string) => m !== 'own' || r.msg.length === 1) ?? r.msg[0];
-      message = key ? (L as any)[key] ?? '' : '';
+      const cpuKey = mode === 'computer' && r.by !== myColor() && (L as any)[`${key}-cpu`] ? `${key}-cpu` : key;
+      message = cpuKey ? (L as any)[cpuKey] ?? '' : '';
       if (r.again && !r.foul && r.msg.includes('own') && !r.msg.includes('pending') && !r.msg.includes('covered')) message = L.own;
       phase = state.winner ? 'over' : 'aim';
       aim = null; kbPower = 0;

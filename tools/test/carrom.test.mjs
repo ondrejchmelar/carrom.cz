@@ -319,3 +319,22 @@ test('last coin with the striker never wins the board (Easy and full rules)', ()
   assert.equal(f.winner, null);
   assert.equal(f.pocketed.white, 7);
 });
+
+test('slam: clearing the board in your first turn is marked, later turns are not', () => {
+  const s = fresh();
+  s.fell = []; pocket(s, (q) => q.color === 'white'); pocket(s, (q) => q.kind === 'queen'); C.endShot(s);
+  s.fell = []; pocket(s, (q) => q.color === 'white', 8); const r = C.endShot(s);
+  assert.equal(s.winner, 'white'); assert.equal(r.slam, true);
+  const t = fresh();
+  t.fell = []; C.endShot(t); // white misses, black's turn
+  t.fell = []; C.endShot(t); // black misses, white's second turn
+  t.fell = []; pocket(t, (q) => q.color === 'white'); pocket(t, (q) => q.kind === 'queen'); C.endShot(t);
+  t.fell = []; pocket(t, (q) => q.color === 'white', 8); C.endShot(t);
+  assert.equal(t.winner, 'white'); assert.equal(t.slam, false);
+  // Black can slam too, in its first turn after white's break.
+  const b = fresh({ easy: true });
+  b.fell = []; C.endShot(b);
+  b.fell = []; pocket(b, (q) => q.kind === 'queen'); pocket(b, (q) => q.color === 'black'); C.endShot(b);
+  b.fell = []; pocket(b, (q) => q.color === 'black', 2); C.endShot(b);
+  assert.equal(b.winner, 'black'); assert.equal(b.slam, true);
+});
