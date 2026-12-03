@@ -174,7 +174,7 @@ const T = {
     let strikerX = C.CENTER;
     let aim: null | { px: number; py: number } = null;     // pointer position while aiming (board coords)
     let drag: null | 'place' | 'aim' | 'undecided' = null;
-    let dragStart = { x: 0, y: 0 };
+    let dragStart = { x: 0, y: 0 }, dragged = false;
     let kbAngle = -Math.PI / 2, kbPower = 0, charging = false;
     let phase: 'aim' | 'moving' | 'cpu' | 'over' = 'aim';
     let message = '';
@@ -510,7 +510,7 @@ const T = {
       if (!human()) return;
       const p = toBoard(e);
       canvas.setPointerCapture(e.pointerId);
-      dragStart = p;
+      dragStart = p; dragged = false;
       message = '';
       const nearStriker = Math.hypot(p.x - strikerX, p.y - baseY()) < C.geom(state).striker * 2.2;
       drag = nearStriker ? 'undecided' : 'aim';
@@ -526,12 +526,13 @@ const T = {
         drag = Math.abs(dx) > Math.abs(dy) * 1.2 ? 'place' : 'aim';
       }
       if (drag === 'place') { const dx = p.x - dragStart.x; const before = strikerX; setStriker(strikerX + dx, Math.sign(dx)); if (strikerX !== before) dragStart = p; }
-      else aim = { px: p.x, py: p.y };
+      else { aim = { px: p.x, py: p.y }; if (Math.hypot(p.x - dragStart.x, p.y - dragStart.y) > 12) dragged = true; }
       ui(); draw();
     });
     const up = () => {
+      // A plain click or tap never shoots: the pointer has to be dragged first.
       if (drag === 'aim') {
-        const sh = shotFromAim();
+        const sh = dragged ? shotFromAim() : null;
         aim = null;
         if (sh && sh.ok) shoot(sh.angle, sh.power);
       }
