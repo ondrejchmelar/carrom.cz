@@ -75,6 +75,14 @@ const T = {
       blocked: 'Tady se striker nevejde mezi kameny. Posuň ho.',
       lastFull: 'Pozor: zbývá ti poslední kámen. Nejdřív dej a potvrď královnu, jinak board prohraješ.',
       lastEasy: 'Pozor: zbývá ti poslední kámen. Nejdřív dej a potvrď královnu, jinak se kámen vrátí.',
+      'own-cpu': 'Počítač dal kámen a hraje znovu.',
+      'foul-cpu': 'Faul počítače: striker v\u00a0díře. Jeden jeho kámen jde zpět na desku (nemá-li žádný, dluží ho) a jeho tah končí.',
+      'foul-on-cpu': 'Faul počítače: striker v\u00a0díře. Kameny z\u00a0tohoto šťouchu a jeden navíc jdou zpět, ale počítač hraje dál.',
+      'queen-due-cpu': 'Počítač dluží kámen, a\u00a0tak královnu dát nesmí. Vrací se doprostřed a jeho tah končí.',
+      'pending-cpu': 'Počítač dal královnu, teď ji musí potvrdit svým kamenem.',
+      'queen-easy-cpu': 'Počítač dal královnu (+3 body) a hraje znovu.',
+      'foul-easy-cpu': 'Striker počítače v\u00a0díře, jsi na tahu.',
+      'foul-easy-on-cpu': 'Striker počítače v\u00a0díře, ale jeho kámen se počítá a hraje dál.',
       own: 'Kámen v díře, hraješ znovu.', theirs: 'Do díry šel soupeřův kámen.', miss: 'Nic nespadlo.',
       foul: 'Faul: striker v díře. Jeden tvůj kámen jde zpět na desku (nemáš-li žádný, dlužíš ho) a tah končí.',
       'foul-on': 'Faul: striker v díře. Kameny z tohoto šťouchu a jeden navíc jdou zpět, ale hraješ dál.',
@@ -118,6 +126,14 @@ const T = {
       blocked: 'The striker does not fit here between the coins. Move it.',
       lastFull: 'Careful: your last coin. Pocket and cover the queen first, or you lose the board.',
       lastEasy: 'Careful: your last coin. Pocket and cover the queen first, or the coin comes back.',
+      'own-cpu': 'The computer pocketed a coin and shoots again.',
+      'foul-cpu': 'Computer foul: striker pocketed. One of its coins goes back (owed if it has none) and its turn ends.',
+      'foul-on-cpu': 'Computer foul: striker pocketed. The coins from this stroke and one more go back, but the computer plays on.',
+      'queen-due-cpu': 'The computer owes a coin, so it may not pocket the queen. It goes back to the centre and the turn ends.',
+      'pending-cpu': 'The computer pocketed the queen and must now cover it with its coin.',
+      'queen-easy-cpu': 'The computer pocketed the queen (+3 points) and shoots again.',
+      'foul-easy-cpu': 'The computer pocketed the striker, your turn.',
+      'foul-easy-on-cpu': 'The computer pocketed the striker, but its coin counts and it plays on.',
       own: 'Pocketed, shoot again.', theirs: 'An opponent coin went in.', miss: 'Nothing went in.',
       foul: 'Foul: striker pocketed. One of your coins goes back (owed if you have none) and your turn ends.',
       'foul-on': 'Foul: striker pocketed. This stroke\'s coins and one more go back, but you play on.',
@@ -465,9 +481,10 @@ const T = {
         matchOver = C.matchWinner(totals, board, state.easy) as typeof matchOver;
       }
       const key = r.msg.find((m: string) => m !== 'own' || r.msg.length === 1) ?? r.msg[0];
-      const cpuKey = mode === 'computer' && r.by !== myColor() && (L as any)[`${key}-cpu`] ? `${key}-cpu` : key;
-      message = cpuKey ? (L as any)[cpuKey] ?? '' : '';
-      if (r.again && !r.foul && r.msg.includes('own') && !r.msg.includes('pending') && !r.msg.includes('covered')) message = L.own;
+      // Notes about the computer's own shot speak about the computer, not to you.
+      const say = (k: string) => (L as any)[mode === 'computer' && r.by !== myColor() && (L as any)[`${k}-cpu`] ? `${k}-cpu` : k] ?? '';
+      message = key ? say(key) : '';
+      if (r.again && !r.foul && r.msg.includes('own') && !r.msg.includes('pending') && !r.msg.includes('covered')) message = say('own');
       phase = state.winner ? 'over' : 'aim';
       aim = null; kbPower = 0;
       setStriker(C.CENTER);
