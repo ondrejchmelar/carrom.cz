@@ -7,12 +7,12 @@ const { steps, stepNow = 0, complete = false, when, venue, past = false, lang = 
 // Buttons passed in as children; the strip is left out when none of them render.
 const foot = Astro.slots.has('default') ? (await Astro.slots.render('default')).trim() : '';
 const hasFoot = foot !== '';
-const cols = Math.max(1, [steps, when, venue?.name].filter(Boolean).length);
+const cols = Math.max(1, [steps, when, venue?.name, hasFoot].filter(Boolean).length);
 const venueAddr = venue ? [venue.address, venue.city && venue.city !== venue.name && !String(venue.address ?? '').includes(venue.city) ? venue.city : null].filter(Boolean).join(', ') : '';
 const mapUrl = venue?.name ? `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent([venue.name, venueAddr].filter(Boolean).join(', '))}` : '';
 ---
 {(steps || when || venue?.name || hasFoot) && (
-  <div class="info" style={`--cols: ${cols}`}>
+  <div class="info" style={`--tpl: ${hasFoot ? `repeat(${cols - 1}, minmax(0, 1.3fr)) minmax(240px, 1fr)` : `repeat(${cols}, minmax(0, 1fr))`}`}>
     {steps && (
       <div class="info-part">
         <span class="info-label">{tr(lang, 'Fáze sezóny', 'Season stage')}</span>
@@ -45,7 +45,7 @@ const mapUrl = venue?.name ? `https://www.google.com/maps/search/?api=1&query=${
         </div>
       </div>
     )}
-    {hasFoot && <div class="info-foot" set:html={foot} />}
+    {hasFoot && <div class="info-part info-links"><span class="info-label">{tr(lang, 'Odkazy', 'Links')}</span><div class="links" set:html={foot} /></div>}
   </div>
 )}
 <style>
@@ -73,16 +73,15 @@ const mapUrl = venue?.name ? `https://www.google.com/maps/search/?api=1&query=${
   .map { display: inline-flex; align-items: center; justify-content: center; width: 44px; height: 44px; border-radius: 50%; border: 1.5px solid var(--navy); color: var(--navy); }
   .map:hover { background: var(--navy); color: #fff; }
   .map svg { width: 20px; height: 20px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
-  /* Buttons as the bottom strip of the card, across all columns. */
-  .info-foot { grid-column: 1 / -1; display: flex; flex-wrap: wrap; gap: 10px; padding: 14px 16px; border-top: 1px solid var(--line); background: #F8F9FB; border-radius: 0 0 14px 14px; }
-  .info-foot :global(.small) { align-self: center; }
-  .info-foot :global(.btn) { min-height: 44px; padding: 8px 20px; font-size: 15px; }
-  .info-foot :global(.btn-ghost) { background: #fff; }
-  .info-foot :global(.btn-ghost:hover) { background: var(--navy); color: #fff; }
-  @media (max-width: 759px) { .info-foot :global(.btn) { flex: 1 1 auto; } }
-  @media (min-width: 760px) {
-    .info-foot { padding: 14px 20px; }
-    .info { grid-template-columns: repeat(var(--cols), minmax(0, 1fr)); }
+  /* Buttons as the last panel of the card, stacked. */
+  .links { display: flex; flex-direction: column; gap: 8px; }
+  .links :global(.btn) { width: 100%; min-height: 44px; padding: 8px 16px; font-size: 15px; }
+  .links :global(.btn-ghost) { background: #fff; }
+  .links :global(.btn-ghost:hover) { background: var(--navy); color: #fff; }
+  .links :global(.small) { text-align: center; }
+  @media (min-width: 960px) {
+    .info { grid-template-columns: var(--tpl); }
+    .info:has(.info-links) { max-width: none; }
     .info-part { padding: 16px 20px; }
     .info-part + .info-part { border-top: 0; border-left: 1px solid var(--line); }
   }
