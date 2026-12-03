@@ -37,7 +37,7 @@ const mapUrl = venue?.name ? `https://www.google.com/maps/search/?api=1&query=${
         <div class="venue">
           <svg class="pin" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-7-6.2-7-11.5a7 7 0 0 1 14 0C19 14.8 12 21 12 21z" /><circle cx="12" cy="9.5" r="2.5" /></svg>
           <span class="venue-text"><b>{venue.name}</b>{venueAddr && <span>{venueAddr}</span>}</span>
-          <a class="map" href={mapUrl} rel="noopener" target="_blank">{tr(lang, 'Mapa', 'Map')}<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14 5h5v5M19 5l-8 8M18 14v4a1 1 0 0 1-1 1H6a1 1 0 0 1-1-1V7a1 1 0 0 1 1-1h4" /></svg><span class="sr-only">{tr(lang, ' (Google Mapy, nové okno)', ' (Google Maps, new window)')}</span></a>
+          <a class="map" href={mapUrl} rel="noopener" target="_blank" title={tr(lang, 'Ukázat na mapě', 'Show on map')}><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 4.5L3.5 6.5v13L9 17.5l6 2 5.5-2v-13L15 6.5z" /><path d="M9 4.5v13M15 6.5v13" /></svg><span class="sr-only">{tr(lang, 'Ukázat na mapě (Google Mapy, nové okno)', 'Show on map (Google Maps, new window)')}</span></a>
         </div>
       </div>
     )}
@@ -65,9 +65,9 @@ const mapUrl = venue?.name ? `https://www.google.com/maps/search/?api=1&query=${
   .pin, .cal { width: 22px; height: 22px; fill: none; stroke: var(--red); stroke-width: 2; stroke-linejoin: round; }
   .venue-text, .when-text { display: flex; flex-direction: column; font-size: 14px; color: var(--muted); line-height: 1.35; }
   .venue-text b, .when-text b { font-size: 15px; color: var(--navy); font-weight: 700; }
-  .map { display: inline-flex; align-items: center; gap: 6px; min-height: 40px; padding: 0 14px; border-radius: 999px; border: 1.5px solid var(--navy); color: var(--navy); font-weight: 600; font-size: 14px; white-space: nowrap; }
+  .map { display: inline-flex; align-items: center; justify-content: center; width: 44px; height: 44px; border-radius: 50%; border: 1.5px solid var(--navy); color: var(--navy); }
   .map:hover { background: var(--navy); color: #fff; }
-  .map svg { width: 16px; height: 16px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+  .map svg { width: 20px; height: 20px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
   @media (min-width: 760px) {
     .info { grid-template-columns: repeat(auto-fit, minmax(0, 1fr)); }
     .info-part { padding: 16px 20px; }
