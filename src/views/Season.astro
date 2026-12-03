@@ -5,6 +5,7 @@ import Bracket from '../components/Bracket.astro';
 import ResultsTable from '../components/ResultsTable.astro';
 import PaymentNote from '../components/PaymentNote.astro';
 import YearNav from '../components/YearNav.astro';
+import HeadInfo from '../components/HeadInfo.astro';
 import fs from 'node:fs';
 import { model } from '../lib/data';
 import { editionDescription } from '../lib/describe';
@@ -35,8 +36,6 @@ const archive = !!s && s.matches.length === 0;
 const docs = m.documents.filter((d: any) => d.edition === ed.id && fs.existsSync(`public${t(d.file)}`));
 const evening = !!ed.links?.evening_signup_url && ed.status !== 'finished';
 const until = fmt.group_stage?.until ? dateShort(fmt.group_stage.until, false, lang) : '';
-const venueAddr = [venue?.address, venue?.city && venue.city !== venue?.name && !String(venue?.address ?? '').includes(venue.city) ? venue.city : null].filter(Boolean).join(', ');
-const mapUrl = venue ? `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent([venue.name, venueAddr].filter(Boolean).join(', '))}` : '';
 // Season stage as a non-clickable stepper: group stage -> playoff -> finished.
 const finalDate = fmt.playoff?.dates?.f ? dateShort(fmt.playoff.dates.f, true, lang) : '';
 const steps = s && !archive ? [
@@ -53,35 +52,9 @@ const signupOpen = !!ed.links?.signup_url && ['planned', 'registration_open'].in
       <a class="small" href={L(`/ligy/${ed.code}/`, lang)}>{t(ed.competition.name, lang)}</a>
       <h1>{`${t(ed.competition.short_name, lang) || t(ed.competition.name, lang)} ${ed.year}`}</h1>
       <YearNav ed={ed} lang={lang} />
-      {(steps || venue) && (
-        <div class="info">
-          {steps && (
-            <div class="info-part">
-              <span class="info-label">{tr(lang, 'Fáze sezóny', 'Season stage')}</span>
-              <ol class="steps">
-                {steps.map((st: any, i: number) => (
-                  <li class:list={['step', i < stepNow || s.complete ? 'done' : i === stepNow ? 'now' : 'todo']} aria-current={i === stepNow && !s.complete ? 'step' : undefined}>
-                    <span class="step-mark" aria-hidden="true">{(i < stepNow || s.complete) ? <svg viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5" /></svg> : null}</span>
-                    <span class="step-text"><b>{st.label}</b>{st.sub && <span>{st.sub}</span>}</span>
-                  </li>
-                ))}
-              </ol>
-            </div>
-          )}
-          {venue && (
-            <div class="info-part">
-              <span class="info-label">{tr(lang, 'Kde se hraje', 'Where we play')}</span>
-              <div class="venue">
-                <svg class="pin" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-7-6.2-7-11.5a7 7 0 0 1 14 0C19 14.8 12 21 12 21z" /><circle cx="12" cy="9.5" r="2.5" /></svg>
-                <span class="venue-text"><b>{venue.name}</b>{venueAddr && <span>{venueAddr}</span>}</span>
-                <a class="map" href={mapUrl} rel="noopener" target="_blank">{tr(lang, 'Mapa', 'Map')}<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14 5h5v5M19 5l-8 8M18 14v4a1 1 0 0 1-1 1H6a1 1 0 0 1-1-1V7a1 1 0 0 1 1-1h4" /></svg><span class="sr-only">{tr(lang, ' (Google Mapy, nové okno)', ' (Google Maps, new window)')}</span></a>
-              </div>
-            </div>
-          )}
-        </div>
-      )}
+      <HeadInfo steps={steps} stepNow={stepNow} complete={!!s?.complete} venue={venue} past={ed.status === 'finished'} lang={lang} />
       {(evening || ed.propoziceAuto || clubWeb) && (
-        <div class="actions">
+        <div class="head-actions">
           {evening && <a class="btn btn-red" href={ed.links.evening_signup_url} rel="noopener">{tr(lang, 'Rezervační tabulka na večery', 'Sign up for match nights')}</a>}
           {ed.propoziceAuto && <a class="btn btn-ghost" href={url(`/propozice/${ed.code}-${ed.year}${lang === 'en' ? '-en' : ''}.pdf`)}>{tr(lang, 'Propozice (PDF)', 'League information (PDF)')}</a>}
           {clubWeb && <a class="btn btn-ghost" href={clubWeb} rel="noopener">{tr(lang, 'Web klubu', 'Club website')}</a>}
@@ -237,39 +210,6 @@ const signupOpen = !!ed.links?.signup_url && ['planned', 'registration_open'].in
 </Base>
 <style>
   .phase { gap: 6px; }
-  /* Page head: year switcher, an info card (season stage + venue), then one row of same-sized buttons. */
-  .info { display: grid; gap: 0; background: #fff; border: 1px solid var(--line); border-radius: 14px; max-width: 880px; }
-  .info-part { display: flex; flex-direction: column; gap: 10px; padding: 14px 16px; }
-  .info-part + .info-part { border-top: 1px solid var(--line); }
-  .info-label { font-size: 12px; font-weight: 700; letter-spacing: .06em; text-transform: uppercase; color: var(--muted); }
-  .steps { list-style: none; margin: 0; padding: 0; display: flex; align-items: flex-start; gap: 0; }
-  .step { display: flex; flex-direction: column; gap: 6px; flex: 1 1 0; min-width: 0; position: relative; padding-right: 8px; }
-  .step:not(:last-child)::after { content: ''; position: absolute; left: 28px; right: 6px; top: 10px; height: 2px; background: var(--line); }
-  .step.done:not(:last-child)::after { background: var(--navy); }
-  .step-text { display: flex; flex-direction: column; gap: 1px; font-size: 13px; color: var(--muted); line-height: 1.3; }
-  .step-text b { font-size: 15px; color: var(--muted); font-weight: 600; }
-  .step.now .step-text b { color: var(--navy); font-weight: 800; }
-  .step.done .step-text b { color: var(--navy); font-weight: 600; }
-  .step-mark { width: 22px; height: 22px; flex: none; border-radius: 50%; border: 2px solid var(--chip-line); background: #fff; display: inline-flex; align-items: center; justify-content: center; position: relative; z-index: 1; }
-  .step.done .step-mark { background: var(--navy); border-color: var(--navy); }
-  .step.now .step-mark { border-color: var(--red); box-shadow: inset 0 0 0 4px #fff; background: var(--red); }
-  .step-mark svg { width: 14px; height: 14px; fill: none; stroke: #fff; stroke-width: 3; stroke-linecap: round; stroke-linejoin: round; }
-  .venue { display: grid; grid-template-columns: auto minmax(0, 1fr) auto; align-items: center; gap: 10px; }
-  .pin { width: 22px; height: 22px; fill: none; stroke: var(--red); stroke-width: 2; stroke-linejoin: round; }
-  .venue-text { display: flex; flex-direction: column; font-size: 14px; color: var(--muted); line-height: 1.35; }
-  .venue-text b { font-size: 15px; color: var(--navy); font-weight: 700; }
-  .map { display: inline-flex; align-items: center; gap: 6px; min-height: 40px; padding: 0 14px; border-radius: 999px; border: 1.5px solid var(--navy); color: var(--navy); font-weight: 600; font-size: 14px; white-space: nowrap; }
-  .map:hover { background: var(--navy); color: #fff; }
-  .map svg { width: 16px; height: 16px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
-  @media (min-width: 760px) {
-    .info { grid-template-columns: repeat(auto-fit, minmax(0, 1fr)); }
-    .info-part { padding: 16px 20px; }
-    .info-part + .info-part { border-top: 0; border-left: 1px solid var(--line); }
-  }
-  .actions { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 4px; }
-  .actions .btn { min-height: 44px; padding: 8px 20px; font-size: 15px; }
-  .actions .btn-ghost { background: #fff; }
-  .actions .btn-ghost:hover { background: var(--navy); color: #fff; }
   .page-head + .tabs { margin-top: -16px; }
   @media (min-width: 960px) { .page-head + .tabs { margin-top: -28px; } }
   .signup { max-width: 720px; gap: 14px; }

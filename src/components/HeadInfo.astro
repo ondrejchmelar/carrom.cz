@@ -1,0 +1,78 @@
+---
+// White info card under a page title (league season, tournament): when / season stage, and the venue with a map link.
+import { tr, type Lang } from '../lib/site';
+interface Step { label: string; sub?: string }
+interface Props { steps?: Step[] | null; stepNow?: number; complete?: boolean; when?: { title: string; sub?: string } | null; venue?: any; past?: boolean; lang?: Lang }
+const { steps, stepNow = 0, complete = false, when, venue, past = false, lang = 'cs' } = Astro.props;
+const venueAddr = venue ? [venue.address, venue.city && venue.city !== venue.name && !String(venue.address ?? '').includes(venue.city) ? venue.city : null].filter(Boolean).join(', ') : '';
+const mapUrl = venue?.name ? `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent([venue.name, venueAddr].filter(Boolean).join(', '))}` : '';
+---
+{(steps || when || venue?.name) && (
+  <div class="info">
+    {steps && (
+      <div class="info-part">
+        <span class="info-label">{tr(lang, 'Fáze sezóny', 'Season stage')}</span>
+        <ol class="steps">
+          {steps.map((st, i) => (
+            <li class:list={['step', i < stepNow || complete ? 'done' : i === stepNow ? 'now' : 'todo']} aria-current={i === stepNow && !complete ? 'step' : undefined}>
+              <span class="step-mark" aria-hidden="true">{(i < stepNow || complete) ? <svg viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5" /></svg> : null}</span>
+              <span class="step-text"><b>{st.label}</b>{st.sub && <span>{st.sub}</span>}</span>
+            </li>
+          ))}
+        </ol>
+      </div>
+    )}
+    {when && (
+      <div class="info-part">
+        <span class="info-label">{tr(lang, 'Kdy', 'When')}</span>
+        <div class="when">
+          <svg class="cal" viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="5.5" width="16" height="14.5" rx="2" /><path d="M4 10h16M8.5 3.5v4M15.5 3.5v4" /></svg>
+          <span class="when-text"><b>{when.title}</b>{when.sub && <span>{when.sub}</span>}</span>
+        </div>
+      </div>
+    )}
+    {venue?.name && (
+      <div class="info-part">
+        <span class="info-label">{past ? tr(lang, 'Kde se hrálo', 'Where it was played') : tr(lang, 'Kde se hraje', 'Where we play')}</span>
+        <div class="venue">
+          <svg class="pin" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-7-6.2-7-11.5a7 7 0 0 1 14 0C19 14.8 12 21 12 21z" /><circle cx="12" cy="9.5" r="2.5" /></svg>
+          <span class="venue-text"><b>{venue.name}</b>{venueAddr && <span>{venueAddr}</span>}</span>
+          <a class="map" href={mapUrl} rel="noopener" target="_blank">{tr(lang, 'Mapa', 'Map')}<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14 5h5v5M19 5l-8 8M18 14v4a1 1 0 0 1-1 1H6a1 1 0 0 1-1-1V7a1 1 0 0 1 1-1h4" /></svg><span class="sr-only">{tr(lang, ' (Google Mapy, nové okno)', ' (Google Maps, new window)')}</span></a>
+        </div>
+      </div>
+    )}
+  </div>
+)}
+<style>
+  /* White info card under the page title: when / season stage on one side, venue with a map link on the other. */
+  .info { display: grid; gap: 0; background: #fff; border: 1px solid var(--line); border-radius: 14px; max-width: 880px; }
+  .info-part { display: flex; flex-direction: column; gap: 10px; padding: 14px 16px; }
+  .info-part + .info-part { border-top: 1px solid var(--line); }
+  .info-label { font-size: 12px; font-weight: 700; letter-spacing: .06em; text-transform: uppercase; color: var(--muted); }
+  .steps { list-style: none; margin: 0; padding: 0; display: flex; align-items: flex-start; gap: 0; }
+  .step { display: flex; flex-direction: column; gap: 6px; flex: 1 1 0; min-width: 0; position: relative; padding-right: 8px; }
+  .step:not(:last-child)::after { content: ''; position: absolute; left: 28px; right: 6px; top: 10px; height: 2px; background: var(--line); }
+  .step.done:not(:last-child)::after { background: var(--navy); }
+  .step-text { display: flex; flex-direction: column; gap: 1px; font-size: 13px; color: var(--muted); line-height: 1.3; }
+  .step-text b { font-size: 15px; color: var(--muted); font-weight: 600; }
+  .step.now .step-text b { color: var(--navy); font-weight: 800; }
+  .step.done .step-text b { color: var(--navy); font-weight: 600; }
+  .step-mark { width: 22px; height: 22px; flex: none; border-radius: 50%; border: 2px solid var(--chip-line); background: #fff; display: inline-flex; align-items: center; justify-content: center; position: relative; z-index: 1; }
+  .step.done .step-mark { background: var(--navy); border-color: var(--navy); }
+  .step.now .step-mark { border-color: var(--red); box-shadow: inset 0 0 0 4px #fff; background: var(--red); }
+  .step-mark svg { width: 14px; height: 14px; fill: none; stroke: #fff; stroke-width: 3; stroke-linecap: round; stroke-linejoin: round; }
+  .venue { display: grid; grid-template-columns: auto minmax(0, 1fr) auto; align-items: center; gap: 10px; }
+  .pin, .cal { width: 22px; height: 22px; fill: none; stroke: var(--red); stroke-width: 2; stroke-linejoin: round; }
+  .venue-text, .when-text { display: flex; flex-direction: column; font-size: 14px; color: var(--muted); line-height: 1.35; }
+  .venue-text b, .when-text b { font-size: 15px; color: var(--navy); font-weight: 700; }
+  .map { display: inline-flex; align-items: center; gap: 6px; min-height: 40px; padding: 0 14px; border-radius: 999px; border: 1.5px solid var(--navy); color: var(--navy); font-weight: 600; font-size: 14px; white-space: nowrap; }
+  .map:hover { background: var(--navy); color: #fff; }
+  .map svg { width: 16px; height: 16px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+  @media (min-width: 760px) {
+    .info { grid-template-columns: repeat(auto-fit, minmax(0, 1fr)); }
+    .info-part { padding: 16px 20px; }
+    .info-part + .info-part { border-top: 0; border-left: 1px solid var(--line); }
+  }
+
+  .when { display: grid; grid-template-columns: auto minmax(0, 1fr); align-items: center; gap: 10px; }
+</style>

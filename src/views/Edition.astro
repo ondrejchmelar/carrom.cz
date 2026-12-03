@@ -3,6 +3,7 @@ import Base from '../layouts/Base.astro';
 import ResultsTable from '../components/ResultsTable.astro';
 import PaymentNote from '../components/PaymentNote.astro';
 import YearNav from '../components/YearNav.astro';
+import HeadInfo from '../components/HeadInfo.astro';
 import fs from 'node:fs';
 import { model } from '../lib/data';
 import { editionDescription } from '../lib/describe';
@@ -18,6 +19,12 @@ const today = new Date().toISOString().slice(0, 10);
 // The deadline is only info; the link goes away once the tournament has been played (also in the browser, see Base.astro).
 const signupOpen = ed.status === 'registration_open' && ed.signup_url && (ed.end_date ?? ed.start_date ?? today) >= today;
 const upcoming = ed.status !== 'finished';
+const multiDay = ed.end_date && String(ed.end_date) !== String(ed.start_date);
+const when = ed.start_date ? {
+  title: `${weekday(ed.start_date, lang)} ${dateLong(ed.start_date, lang)}${multiDay ? ` – ${weekday(ed.end_date, lang)} ${dateLong(ed.end_date, lang)}` : ''}`,
+  sub: upcoming && ed.schedule ? t(ed.schedule, lang) : '',
+} : null;
+const propHref = ed.propoziceAuto ? url(`/propozice/${ed.code}-${ed.year}${lang === 'en' ? '-en' : ''}.pdf`) : null;
 // Optional YouTube link to the final: youtu.be/<id>, youtube.com/watch?v=<id>, /live/<id>, /shorts/<id>
 const videoId = (() => {
   const u = ed.final_video;
@@ -32,26 +39,18 @@ const videoId = (() => {
       <a class="small" href={L(`/vysledky/${ed.code}/`, lang)}>{t(ed.competition.name, lang)}</a>
       <h1>{editionName(ed, lang)}</h1>
       <YearNav ed={ed} lang={lang} />
-      <span class="eyebrow">{`${weekday(ed.start_date, lang)} ${dateLong(ed.start_date, lang)}`}{ed.venue?.name ? ` · ${ed.venue.name}` : ''}</span>
+      <HeadInfo when={when} venue={ed.venue} past={!upcoming} lang={lang} />
+      {(signupOpen || docs.length > 0 || propHref) && (
+        <div class="head-actions">
+          {signupOpen && <a class="btn btn-red" href={ed.signup_url} rel="noopener" data-until={ed.end_date ?? ed.start_date}>{tr(lang, 'Přihlásit se', 'Sign up')}</a>}
+          {docs.map((d: any) => <a class="btn btn-ghost" href={docHref(d)}>{t(d.title, lang)}</a>)}
+          {upcoming && propHref && <a class="btn btn-ghost" href={propHref}>{tr(lang, 'Propozice (PDF)', 'Tournament information (PDF)')}</a>}
+        </div>
+      )}
+      {upcoming && ed.signup_deadline && <p class="small">{tr(lang, 'Přihlášky do', 'Sign up by')} {dateShort(ed.signup_deadline, true, lang)}</p>}
+      {signupOpen && <PaymentNote lang={lang} />}
       {ed.report && <p class="lede" lang={lang === 'en' && !ed.report?.en ? 'cs' : undefined}>{nbsp(t(ed.report, lang), lang)}</p>}
     </div>
-    {upcoming && (
-      <section class="section">
-        <div class="card-navy info">
-          {ed.schedule && <p>{t(ed.schedule, lang)}</p>}
-          {ed.signup_deadline && <p class="muted">{tr(lang, 'Přihlášky do', 'Sign up by')} {dateShort(ed.signup_deadline, true, lang)}</p>}
-          <div class="btn-row">
-            {signupOpen && <a class="btn btn-red" href={ed.signup_url} rel="noopener" data-until={ed.end_date ?? ed.start_date}>{tr(lang, 'Přihlásit se', 'Sign up')}</a>}
-            {docs.map((d: any) => <a class="btn btn-ghost-light" href={docHref(d)}>{t(d.title, lang)}</a>)}
-            {ed.propoziceAuto && <a class="btn btn-ghost-light" href={url(`/propozice/${ed.code}-${ed.year}${lang === 'en' ? '-en' : ''}.pdf`)}>{tr(lang, 'Propozice (PDF)', 'Tournament information (PDF)')}</a>}
-          </div>
-          {signupOpen && <PaymentNote lang={lang} />}
-        </div>
-      </section>
-    )}
-    {!upcoming && docs.length > 0 && (
-      <div class="btn-row">{docs.map((d: any) => <a class="btn btn-ghost" href={docHref(d)}>{t(d.title, lang)}</a>)}</div>
-    )}
     {!upcoming && (
       <section class="section">
         <h2>{tr(lang, 'Konečné pořadí', 'Final places')}</h2>
@@ -70,7 +69,6 @@ const videoId = (() => {
   </div>
 </Base>
 <style>
-  .info { max-width: 720px; }
   .video { position: relative; width: 100%; max-width: 880px; aspect-ratio: 16 / 9; border-radius: 16px; overflow: hidden; background: var(--navy); }
   .video iframe { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; }
 </style>

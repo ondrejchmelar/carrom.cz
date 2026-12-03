@@ -159,3 +159,9 @@ table.data tr.cut td { border-bottom: 2px solid var(--red); }
   .date-badge b { font-size: 32px; }
   .row-list > a, .row-list > div { grid-template-columns: 96px minmax(0, 1fr) 200px; gap: 16px; }
 }
+
+/* Buttons under a page head (league season, tournament): one row, same height. */
+.head-actions { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 4px; }
+.head-actions .btn { min-height: 44px; padding: 8px 20px; font-size: 15px; }
+.head-actions .btn-ghost { background: #fff; }
+.head-actions .btn-ghost:hover { background: var(--navy); color: #fff; }
