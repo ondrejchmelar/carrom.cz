@@ -532,6 +532,19 @@ function cast(state, ax, ay, dx, dy, r, ignore, max) {
 }
 
 /** Distance from (x, y) along (dx, dy) to the cushion for a piece of radius r. */
+/**
+ * Direction after hitting the frame at (x, y), as the physics does it: the frame takes away part of
+ * the speed across it (E_WALL), the speed along it stays, so the piece comes off at a flatter angle
+ * than it came in.
+ */
+function offFrame(x, y, dx, dy, r) {
+  let bx = dx, by = dy;
+  if (Math.abs(x - r) < 0.5 || Math.abs(x - (BOARD - r)) < 0.5) bx = -dx * E_WALL;
+  if (Math.abs(y - r) < 0.5 || Math.abs(y - (BOARD - r)) < 0.5) by = -dy * E_WALL;
+  const l = Math.hypot(bx, by) || 1;
+  return [bx / l, by / l];
+}
+
 function toWall(x, y, dx, dy, r) {
   let t = Infinity;
   if (dx > 0) t = Math.min(t, (BOARD - r - x) / dx); else if (dx < 0) t = Math.min(t, (r - x) / dx);
@@ -558,8 +571,7 @@ export function predictShot(state, x, angle) {
   if (!hit && !g.pockets.some(([px, py]) => Math.hypot(ex - px, ey - py) < g.pocket + g.striker)) {
     // No coin on the way: the striker comes off the frame (angle in = angle out). Show that path up to
     // the next coin or frame, and carry on from a coin it would hit.
-    const bx = Math.abs(ex - g.striker) < 0.5 || Math.abs(ex - (BOARD - g.striker)) < 0.5 ? -dx : dx;
-    const by = Math.abs(ey - g.striker) < 0.5 || Math.abs(ey - (BOARD - g.striker)) < 0.5 ? -dy : dy;
+    const [bx, by] = offFrame(ex, ey, dx, dy, g.striker);
     const w2 = toWall(ex, ey, bx, by, g.striker);
     const hit2 = cast(state, ex, ey, bx, by, g.striker, null, w2);
     const t2 = hit2 ? hit2.t : w2;
@@ -576,8 +588,7 @@ export function predictShot(state, x, angle) {
     const coin = { from: [cur.x, cur.y], to, piece: cur, bounce: null };
     if (!next && !g.pockets.some(([px, py]) => Math.hypot(to[0] - px, to[1] - py) < g.pocket + cur.r)) {
       // The coin comes off the frame: show where it goes next, up to the next coin or frame.
-      const bx = Math.abs(to[0] - cur.r) < 0.5 || Math.abs(to[0] - (BOARD - cur.r)) < 0.5 ? -cx : cx;
-      const by = Math.abs(to[1] - cur.r) < 0.5 || Math.abs(to[1] - (BOARD - cur.r)) < 0.5 ? -cy : cy;
+      const [bx, by] = offFrame(to[0], to[1], cx, cy, cur.r);
       const w2 = toWall(to[0], to[1], bx, by, cur.r);
       const hit2 = cast(state, to[0], to[1], bx, by, cur.r, cur, w2);
       const t2 = hit2 ? hit2.t : w2;
