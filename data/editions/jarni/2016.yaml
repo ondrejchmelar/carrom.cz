@@ -3,6 +3,7 @@ year: 2016
 status: finished
 start_date: 2016-04-02
 end_date: 2016-04-02
+venue: { name: Pelhřimov, city: Pelhřimov }   # zdroj: zpráva na webu
 report:
   cs: |
     Turnaj organizuje SPŠ a SOU Pelhřimov společně s Českou carromovou asociací. Záštitu nad turnajem převzali radní Kraje Vysočina Jana Fialová a starosta města Pelhřimov František Kučera. Součástí carromového víkendu bylo páteční Mistrovství ČR juniorů. Finále: Karlos Novák – Tadeáš Matys 25:22

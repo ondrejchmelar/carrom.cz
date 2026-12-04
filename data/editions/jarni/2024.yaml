@@ -2,6 +2,7 @@ competition: jarni
 year: 2024
 status: finished
 start_date: 2024-04-13
+venue: { name: Pelhřimov, city: Pelhřimov }   # zdroj: zpráva na webu
 source: old-site
 
 sol_lit_url: https://sol5.metapensiero.it/lit/tourney/fa358614f91611ee88ed6162688db8a6

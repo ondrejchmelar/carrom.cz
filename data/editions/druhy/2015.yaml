@@ -3,6 +3,7 @@ year: 2015
 status: finished
 start_date: 2015-10-03
 end_date: 2015-10-03
+venue: { name: Letohradské soukromé gymnázium, city: Letohrad }   # zdroj: zpráva na webu
 report:
   cs: |
     Druhý turnaj MČR 2015 byl odehrán v sobotu 3. října 2015, v Letohradském soukromém gymnáziu. Finále: Štěpán Smoljak – Filip Smoljak 20:25

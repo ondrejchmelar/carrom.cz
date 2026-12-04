@@ -3,6 +3,7 @@ year: 2019
 status: finished
 start_date: 2019-03-30
 end_date: 2019-03-30
+venue: { name: Pelhřimov, city: Pelhřimov }   # zdroj: zpráva na webu
 report:
   cs: |
     MČRj bylo odehráno 30. března v Pelhřimově.

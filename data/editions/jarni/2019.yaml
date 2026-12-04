@@ -2,6 +2,7 @@ competition: jarni
 year: 2019
 status: finished
 start_date: 2019-03-30
+venue: { name: Pelhřimov, city: Pelhřimov }   # zdroj: zpráva na webu
 source: old-site
 
 sol_lit_url: https://sol5.metapensiero.it/lit/tourney/95eac39252b911e9ac012e92809967e5

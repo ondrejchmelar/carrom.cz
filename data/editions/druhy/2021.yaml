@@ -2,6 +2,7 @@ competition: druhy
 year: 2021
 status: finished
 start_date: 2021-10-02
+venue: { name: Letohrad, city: Letohrad }   # zdroj: zpráva na webu
 source: old-site
 
 sol_lit_url: https://sol5.metapensiero.it/lit/tourney/12ae6e9b234711eca4ee333b6c3c1c6c

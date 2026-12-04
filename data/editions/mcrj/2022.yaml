@@ -3,6 +3,7 @@ year: 2022
 status: finished
 start_date: 2022-04-01
 end_date: 2022-04-01
+venue: { name: Pelhřimov, city: Pelhřimov }   # zdroj: zpráva na webu
 report:
   cs: |
     Mistrovství ČR juniorů bylo odehráno 1. 4. 2022 v Pelhřimově.

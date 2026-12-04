@@ -3,6 +3,7 @@ year: 2018
 status: finished
 start_date: 2018-04-06
 end_date: 2018-04-06
+venue: { name: Pelhřimov, city: Pelhřimov }   # zdroj: zpráva na webu
 report:
   cs: |
     MČRj bylo odehráno 6. dubna v Pelhřimově.

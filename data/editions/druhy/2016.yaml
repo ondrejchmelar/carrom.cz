@@ -3,6 +3,7 @@ year: 2016
 status: finished
 start_date: 2016-10-08
 end_date: 2016-10-08
+venue: { name: Letohradské soukromé gymnázium, city: Letohrad }   # zdroj: zpráva na webu
 report:
   cs: |
     Druhý turnaj MČR 2016 byl odehrán v sobotu 8. října 2016, v Letohradském soukromém gymnáziu. Finále: Štěpán Smoljak – Zdeněk Sviták 6:25

@@ -3,6 +3,7 @@ year: 2012
 status: finished
 start_date: 2012-10-06
 end_date: 2012-10-06
+venue: { name: Restaurace U Sálavců, city: Vysoká nad Labem }   # zdroj: zpráva starého webu
 report:
   cs: |
     Druhý turnaj MČR 2012 byl odehrán v sobotu 6. října 2012 v restauraci U Sálavců ve Vysoké nad Labem. Finále: Zdeněk Sviták – Horst Šimunský 25:20

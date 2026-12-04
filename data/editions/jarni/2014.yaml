@@ -3,6 +3,7 @@ year: 2014
 status: finished
 start_date: 2014-03-29
 end_date: 2014-03-29
+venue: { name: Pelhřimov, city: Pelhřimov }   # zdroj: zpráva na webu
 report:
   cs: |
     Turnaj organizuje SPŠ a SOU Pelhřimov společně s Českou carromovou asociací. Součástí carromového víkendu bylo páteční historicky první Mistrovství ČR juniorů. Finále: Darius Brožek – Tadeáš Matys 19:25

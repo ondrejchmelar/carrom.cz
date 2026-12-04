@@ -3,6 +3,7 @@ year: 2014
 status: finished
 start_date: 2014-09-27
 end_date: 2014-09-27
+venue: { name: Letohradské soukromé gymnázium, city: Letohrad }   # zdroj: zpráva na webu
 report:
   cs: |
     Druhý turnaj MČR 2014 byl odehrán v sobotu 27. září 2014, v Letohradském soukromém gymnáziu. Finále: Zdeněk Sviták – Filip Smoljak 18:25

@@ -3,6 +3,7 @@ year: 2013
 status: finished
 start_date: 2013-04-06
 end_date: 2013-04-06
+venue: { name: Pelhřimov, city: Pelhřimov }   # zdroj: zpráva na webu
 report:
   cs: |
     Turnaj organizuje SPŠ a SOU Pelhřimov společně s Českou carromovou asociací. Součástí carromového víkendu byla 5. 4. prezentace a turnaj pro studenty a veřejnost. Přihlášky zasílejte na email: mcr@carrom.cz. Finále: Filip Smoljak – Horst Šimunský 11:25

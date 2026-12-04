@@ -3,6 +3,7 @@ year: 2016
 status: finished
 start_date: 2016-04-01
 end_date: 2016-04-01
+venue: { name: Pelhřimov, city: Pelhřimov }   # zdroj: zpráva na webu
 report:
   cs: |
     MČRj bylo odehráno 1. dubna v Pelhřimově.

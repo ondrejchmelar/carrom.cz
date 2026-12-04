@@ -3,6 +3,7 @@ year: 2017
 status: finished
 start_date: 2017-03-31
 end_date: 2017-03-31
+venue: { name: Pelhřimov, city: Pelhřimov }   # zdroj: zpráva na webu
 report:
   cs: |
     MČRj bylo odehráno 31. března v Pelhřimově.

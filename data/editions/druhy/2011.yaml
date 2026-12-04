@@ -3,6 +3,7 @@ year: 2011
 status: finished
 start_date: 2011-10-15
 end_date: 2011-10-15
+venue: { name: Pivovar Kanec, city: Žamberk }   # zdroj: zpráva starého webu
 report:
   cs: |
     Druhý turnaj MČR 2011 byl odehrán 15. 10. v Žamberku v prostorách Pivovaru Kanec.

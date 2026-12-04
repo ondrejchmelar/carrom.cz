@@ -2,6 +2,7 @@ competition: druhy
 year: 2023
 status: finished
 start_date: 2023-10-07
+venue: { name: Letohrad, city: Letohrad }   # zdroj: zpráva na webu
 source: old-site
 
 sol_lit_url: https://sol5.metapensiero.it/lit/tourney/ddca76c364cf11ee886f538bb9e53a0b

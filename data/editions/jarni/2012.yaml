@@ -3,6 +3,7 @@ year: 2012
 status: finished
 start_date: 2012-03-31
 end_date: 2012-03-31
+venue: { name: Divadlo Na prádle, city: Praha }   # zdroj: zpráva Turnaje v roce 2012
 report:
   cs: |
     Finále: Zdeněk Sviták – Horst Šimunský 22:25

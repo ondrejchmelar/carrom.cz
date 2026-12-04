@@ -3,6 +3,7 @@ year: 2015
 status: finished
 start_date: 2015-03-27
 end_date: 2015-03-27
+venue: { name: Pelhřimov, city: Pelhřimov }   # zdroj: zpráva na webu
 report:
   cs: |
     MČRj bylo odehráno 27. března v Pelhřimově.

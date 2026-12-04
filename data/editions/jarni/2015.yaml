@@ -3,6 +3,7 @@ year: 2015
 status: finished
 start_date: 2015-03-28
 end_date: 2015-03-28
+venue: { name: Pelhřimov, city: Pelhřimov }   # zdroj: zpráva na webu
 report:
   cs: |
     Turnaj organizuje SPŠ a SOU Pelhřimov společně s Českou carromovou asociací. Součástí carromového víkendu bylo páteční Mistrovství ČR juniorů. Finále: Filip Smoljak – Tadeáš Matys 16:25

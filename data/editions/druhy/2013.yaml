@@ -3,6 +3,7 @@ year: 2013
 status: finished
 start_date: 2013-09-28
 end_date: 2013-09-28
+venue: { name: Letohradské soukromé gymnázium, city: Letohrad }   # zdroj: zpráva na webu
 report:
   cs: |
     Druhý turnaj MČR 2013 byl odehrán v sobotu 28. září 2013, v Letohradském soukromém gymnáziu. Finále: Ondřej Chmelař – Filip Smoljak 19:25

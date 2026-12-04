@@ -3,6 +3,7 @@ year: 2017
 status: finished
 start_date: 2017-10-07
 end_date: 2017-10-07
+venue: { name: Letohradské soukromé gymnázium, city: Letohrad }   # zdroj: zpráva na webu
 report:
   cs: |
     Druhý turnaj MČR 2017 byl odehrán v sobotu 7. října 2017, v Letohradském soukromém gymnáziu. Finále: Zdeněk Sviták – Neel Vasanth 25:13

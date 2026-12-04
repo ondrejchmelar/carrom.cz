@@ -2,6 +2,7 @@ competition: druhy
 year: 2019
 status: finished
 start_date: 2019-10-05
+venue: { name: Letohrad, city: Letohrad }   # zdroj: zpráva na webu
 source: old-site
 
 sol_lit_url: https://sol5.metapensiero.it/lit/tourney/07c44654e6c211e9ac012e92809967e5

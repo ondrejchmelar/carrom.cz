@@ -2,6 +2,7 @@ competition: jarni
 year: 2023
 status: finished
 start_date: 2023-04-01
+venue: { name: Pelhřimov, city: Pelhřimov }   # zdroj: zpráva na webu
 source: old-site
 
 sol_lit_url: https://sol5.metapensiero.it/lit/tourney/5fc727cdcf9011edb340538bb9e53a0b
