@@ -16,7 +16,7 @@ const host = (u: string) => (u.startsWith('http') ? new URL(u).hostname.replace(
   <div class="wrap page">
     <div class="page-head">
       <h1>{tr(lang, 'Galerie', 'Gallery')}</h1>
-      <p class="lede">{tr(lang, 'Fotky z turnajů a akcí od roku 2006. Většinu nafotil Zdeněk Tichý. Alba se otevřou na webu, kde jsou uložená.', 'Photos from tournaments and events since 2006, most of them by Zdeněk Tichý. Albums open on the site where they are stored.')}</p>
+      <p class="lede">{tr(lang, 'Fotky z turnajů a akcí od roku 2006. Většinu nafotil Zdeněk Tichý.', 'Photos from tournaments and events since 2006, most of them by Zdeněk Tichý.')}</p>
     </div>
     {years.map((y) => (
       <section class="section">
