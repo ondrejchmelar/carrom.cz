@@ -1,12 +1,12 @@
 competition: mcrj
 year: 2019
 status: finished
-start_date: 2019-03-30
-end_date: 2019-03-30
+start_date: 2019-03-29
+end_date: 2019-03-29
 venue: { name: Pelhřimov, city: Pelhřimov }   # zdroj: zpráva na webu
 report:
   cs: |
-    MČRj bylo odehráno 30. března v Pelhřimově.
+    MČRj bylo odehráno 29. března v Pelhřimově.
 source: old-site
 old_url: "/mcr/mcr_2019.php#juniori"
 
