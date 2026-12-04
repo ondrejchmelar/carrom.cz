@@ -61,7 +61,9 @@ const SHOW = 4;
               {l.length > SHOW && (
                 <details>
                   <summary>{tr(lang, `Starší (${l.length - SHOW})`, `Older (${l.length - SHOW})`)}</summary>
-                  {l.slice(SHOW).map((d: any) => <a href={url(t(d.file))}>{t(d.title, lang)}</a>)}
+                  <div class="doc-older">
+                    {l.slice(SHOW).map((d: any) => <a href={url(t(d.file))}>{t(d.title, lang)}</a>)}
+                  </div>
                 </details>
               )}
             </div>
@@ -84,7 +86,8 @@ const SHOW = 4;
   .contacts dd { margin: 0; font-weight: 600; }
   .contacts a { color: var(--red); }
   .doc-main { font-weight: 700; }
-  .doc-group, .doc-group details { display: flex; flex-direction: column; gap: 6px; }
+  .doc-group, .doc-older { display: flex; flex-direction: column; gap: 6px; }
+  .doc-older { margin-top: 6px; }
   .doc-group h3 { font-size: 15px; margin: 8px 0 0; color: var(--muted); }
   .doc-group summary { cursor: pointer; color: var(--muted); font-size: 14px; }
   .ext { color: var(--red); font-weight: 600; }
