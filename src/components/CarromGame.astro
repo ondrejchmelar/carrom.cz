@@ -220,7 +220,8 @@ const T = {
     // Replay: the state just before the last shot and the shot itself; the physics is deterministic,
     // so running it again on a copy gives the same cvrnk. view is that copy while it plays.
     let lastShot: null | { before: any; x: number; angle: number; power: number } = null;
-    let replay: null | { view: any; trails: Map<string, { color: string; r: number; pts: number[][]; done: boolean }> } = null;
+    let replay: null | { view: any; time: number; trails: Map<string, { color: string; alpha: number; pts: number[][]; done: boolean }> } = null;
+    const FADE = 0.7; // seconds of play after which a trail point has faded off
 
     // ---------- view ----------
     let scale = 1;
@@ -381,11 +382,15 @@ const T = {
       ring(C.CENTER, C.CENTER, 15.9, COL.red, 1.6);
       // light trails of the replayed cvrnk
       if (replay) {
-        ctx.save(); ctx.lineCap = 'round'; ctx.lineJoin = 'round';
+        ctx.save(); ctx.lineCap = 'butt';
         for (const t of replay.trails.values()) {
-          if (t.pts.length < 2) continue;
-          ctx.strokeStyle = t.color; ctx.lineWidth = 3;
-          ctx.beginPath(); t.pts.forEach(([x, y], i) => (i ? ctx.lineTo(x, y) : ctx.moveTo(x, y))); ctx.stroke();
+          // each bit of a trail fades off as it gets older, so only the recent path stays visible
+          for (let i = 1; i < t.pts.length; i++) {
+            const a = t.alpha * (1 - (replay.time - t.pts[i][2]) / FADE);
+            if (a <= 0.01) continue;
+            ctx.strokeStyle = `rgba(${t.color},${a.toFixed(3)})`; ctx.lineWidth = 3;
+            ctx.beginPath(); ctx.moveTo(t.pts[i - 1][0], t.pts[i - 1][1]); ctx.lineTo(t.pts[i][0], t.pts[i][1]); ctx.stroke();
+          }
         }
         ctx.restore();
       }
@@ -515,33 +520,34 @@ const T = {
       if (!lastShot || replay || !(human() || phase === 'over')) return;
       const view = structuredClone(lastShot.before);
       C.startShot(view, lastShot.x, lastShot.angle, lastShot.power);
-      const TRAIL: Record<string, string> = { white: 'rgba(255,255,255,.75)', black: 'rgba(29,34,51,.22)', queen: 'rgba(211,36,43,.32)', striker: 'rgba(14,27,61,.18)' };
+      const TRAIL: Record<string, [string, number]> = { white: ['255,255,255', 0.8], black: ['29,34,51', 0.3], queen: ['211,36,43', 0.4], striker: ['14,27,61', 0.25] };
       const trails = new Map();
       const track = () => {
         for (const p of [...view.pieces, view.striker]) {
           if (!p) continue;
           const key = p === view.striker ? 'striker' : String(p.id);
           let t = trails.get(key);
-          if (!t) { t = { color: TRAIL[p === view.striker ? 'striker' : p.color] ?? TRAIL.striker, r: p.r, pts: [], done: false }; trails.set(key, t); }
+          if (!t) { const [color, alpha] = TRAIL[p === view.striker ? 'striker' : p.color] ?? TRAIL.striker; t = { color, alpha, pts: [], done: false }; trails.set(key, t); }
           if (t.done) continue;
           const last = t.pts[t.pts.length - 1];
-          if (!last || Math.hypot(p.x - last[0], p.y - last[1]) > 1.5) t.pts.push([p.x, p.y]);
+          if (!last || Math.hypot(p.x - last[0], p.y - last[1]) > 1.5) t.pts.push([p.x, p.y, replay!.time]);
           if (!p.inPlay) t.done = true;
         }
       };
-      replay = { view, trails };
+      replay = { view, trails, time: 0 };
       track(); ui(); draw();
       const mine = replay;
-      let last = performance.now(), acc = 0;
+      let last = performance.now(), acc = 0, moving = true, end = 0;
+      const stopAt = () => (end ||= mine.time + FADE);
       const frame = (now: number) => {
         if (replay !== mine) return;
         acc += Math.min(0.05, (now - last) / 1000) * (reduceMotion ? 3 : 0.5);
         last = now;
-        let more = true;
-        while (acc >= 1 / 240 && more) { more = C.tick(view); acc -= 1 / 240; track(); }
+        // after the pieces stop, time runs on until the trails have faded off, then back to the game
+        while (acc >= 1 / 240) { if (moving) { moving = C.tick(view); track(); } mine.time += 1 / 240; acc -= 1 / 240; }
         draw();
-        if (more) requestAnimationFrame(frame);
-        else setTimeout(() => { if (replay === mine) { replay = null; ui(); draw(); } }, 1200);
+        if (moving || mine.time < stopAt()) requestAnimationFrame(frame);
+        else setTimeout(() => { if (replay === mine) { replay = null; ui(); draw(); } }, 300);
       };
       requestAnimationFrame(frame);
     }
