@@ -6,13 +6,13 @@ const { lang = 'cs' } = Astro.props;
 const T = {
   cs: {
     vs: 'Proti počítači', two: 'Dva hráči', level: 'Obtížnost', easy: 'Lehká', mid: 'Střední', hard: 'Těžká',
-    reset: 'Nová hra', place: 'Pozice strikeru', board: 'Carromová deska, hra',
+    reset: 'Nová hra', replay: 'Přehrát cvrnk', fs: 'Celá obrazovka', place: 'Pozice strikeru', board: 'Carromová deska, hra',
     howTo: 'Jak hrát', help1: 'Posuň striker po své čáře (táhni ho).', help2: 'Pak táhni prstem nebo myší od strikeru dozadu, jako prak, a pusť.',
     keys: 'Klávesnice: ← → posun, ↑ ↓ míření, mezerník síla a výstřel.',
   },
   en: {
     vs: 'Against computer', two: 'Two players', level: 'Level', easy: 'Easy', mid: 'Medium', hard: 'Hard',
-    reset: 'New game', place: 'Striker position', board: 'Carrom board, game',
+    reset: 'New game', replay: 'Replay shot', fs: 'Full screen', place: 'Striker position', board: 'Carrom board, game',
     howTo: 'How to play', help1: 'Slide the striker along your base line (drag it).', help2: 'Then drag back from the striker like a slingshot and let go.',
     keys: 'Keyboard: ← → move, ↑ ↓ aim, space for power and shot.',
   },
@@ -55,7 +55,11 @@ const T = {
         <option value="hard">{T.hard}</option>
       </select>
     </label>
-    <button type="button" class="btn btn-ghost" data-reset>{T.reset}</button>
+    <div class="cg-actions">
+      <button type="button" class="btn btn-ghost" data-replay disabled>{T.replay}</button>
+      <button type="button" class="btn btn-ghost" data-fs hidden>{T.fs}</button>
+      <button type="button" class="btn btn-ghost" data-reset>{T.reset}</button>
+    </div>
   </div>
   <details class="cg-rules small"><summary>{lang === 'en' ? 'Rules for this level' : 'Pravidla této obtížnosti'}</summary><p data-rules></p></details>
 
@@ -83,7 +87,7 @@ const T = {
       'last-striker-cpu': 'Počítač dal poslední kámen se strikerem, to neplatí. Kámen se vrací doprostřed a\u00a0jsi na tahu.',
       'own-cpu': 'Počítač dal kámen a hraje znovu.',
       'foul-cpu': 'Faul počítače: striker v\u00a0díře. Jeden jeho kámen jde zpět na desku (nemá-li žádný, dluží ho) a jeho tah končí.',
-      'foul-on-cpu': 'Faul počítače: striker v\u00a0díře. Kameny z\u00a0tohoto šťouchu a jeden navíc jdou zpět, ale počítač hraje dál.',
+      'foul-on-cpu': 'Faul počítače: striker v\u00a0díře. Kameny z\u00a0tohoto cvrnku a jeden navíc jdou zpět, ale počítač hraje dál.',
       'queen-due-cpu': 'Počítač dluží kámen, a\u00a0tak královnu dát nesmí. Vrací se doprostřed a jeho tah končí.',
       'pending-cpu': 'Počítač dal královnu, teď ji musí potvrdit svým kamenem.',
       'queen-easy-cpu': 'Počítač dal královnu (+3 body) a hraje znovu.',
@@ -91,7 +95,7 @@ const T = {
       'foul-easy-on-cpu': 'Striker počítače v\u00a0díře, ale jeho kámen se počítá a hraje dál.',
       own: 'Kámen v díře, hraješ znovu.', theirs: 'Do díry šel soupeřův kámen.', miss: 'Nic nespadlo.',
       foul: 'Faul: striker v díře. Jeden tvůj kámen jde zpět na desku (nemáš-li žádný, dlužíš ho) a tah končí.',
-      'foul-on': 'Faul: striker v díře. Kameny z tohoto šťouchu a jeden navíc jdou zpět, ale hraješ dál.',
+      'foul-on': 'Faul: striker v díře. Kameny z tohoto cvrnku a jeden navíc jdou zpět, ale hraješ dál.',
       'break-retry': 'Při rozstřelu musí striker trefit kámen. Zkus to znovu (máš tři pokusy).',
       'break-retry-cpu': 'Počítač při rozstřelu netrefil žádný kámen, a\u00a0proto rozstřeluje znovu (má tři pokusy).',
       'break-lost': 'Rozstřel se nepovedl, hraje soupeř.',
@@ -113,7 +117,7 @@ const T = {
       'last-striker': 'Poslední kámen se strikerem neplatí. Kámen se vrací doprostřed a hraje soupeř.',
       queen: { board: 'Královna na desce', pending: 'Královna čeká na potvrzení', covered: 'Královna potvrzená', easy: 'Královna v díře' },
       rules: {
-        easy: 'Kdo začíná, má bílé kameny; začíná se střídavě. Lehká hra: 3 kameny na hráče a královna. Každý kámen v díře se počítá, i se strikerem. Když dáš svůj kámen nebo královnu, hraješ dál. Jen poslední kámen se strikerem v\u00a0díře neplatí a vrací se. Královnu musíš potvrdit svým kamenem (hned nebo dalším šťouchem), pak dává +3 body. Potvrdit ji musí někdo dřív, než padne poslední kámen. Vyhrává, kdo má první venku své 3 kameny.',
+        easy: 'Kdo začíná, má bílé kameny; začíná se střídavě. Lehká hra: 3 kameny na hráče a královna. Každý kámen v díře se počítá, i se strikerem. Když dáš svůj kámen nebo královnu, hraješ dál. Jen poslední kámen se strikerem v\u00a0díře neplatí a vrací se. Královnu musíš potvrdit svým kamenem (hned nebo dalším cvrnkem), pak dává +3 body. Potvrdit ji musí někdo dřív, než padne poslední kámen. Vyhrává, kdo má první venku své 3 kameny.',
         full: 'Pravidla ECC: kdo začíná (rozstřeluje), má bílé kameny; začíná se střídavě. 9 kamenů na hráče. Striker se musí dotýkat obou čar (u kamene na čáře ho lze posunout dopředu či dozadu) a červené kolečko na konci čáry zakryje celé, nebo se ho nedotkne. Rozstřel musí trefit kámen (tři pokusy). Královnu smíš dát až po svém prvním kameni a musíš ji potvrdit. Soupeřův kámen v díře není faul, zůstává venku a počítá se soupeři. Za striker v díře vracíš kámen (dluh). Poslední kámen před královnou znamená prohraný board.',
       },
       won: (n: string) => `Board vyhrává ${n}.`, lost: 'Board vyhrál počítač.',
@@ -122,6 +126,7 @@ const T = {
       standing: (a: number, b: number) => `Stav zápasu ${a}:${b}.`, final: (a: number, b: number) => `Konečný stav ${a}:${b}.`,
       match: (t: number, b: number, max: number) => `Zápas do ${t} bodů${max < 99 ? `, nejvýš ${max} boardů` : ''} · ${b}. board`, draw: 'Zápas skončil remízou.', nextBoard: 'Další board', newMatch: 'Nová hra', pts: (p: number) => `Board za ${p} ${p === 1 ? 'bod' : p < 5 ? 'body' : 'bodů'}.`,
       slam: 'Slam! Celý board v\u00a0jediném tahu.',
+      replaying: 'Přehrávám poslední cvrnk…', fs: 'Celá obrazovka', fsOff: 'Zmenšit',
       youWon: 'Board vyhráváš!', aimHint: 'Táhni dozadu a pusť.',
     },
     en: {
@@ -179,6 +184,7 @@ const T = {
       standing: (a: number, b: number) => `Game score ${a}:${b}.`, final: (a: number, b: number) => `Final score ${a}:${b}.`,
       match: (t: number, b: number, max: number) => `Game to ${t} points${max < 99 ? `, at most ${max} boards` : ''} · board ${b}`, draw: 'The game is a draw.', nextBoard: 'Next board', newMatch: 'New game', pts: (p: number) => `Board won by ${p} point${p === 1 ? '' : 's'}.`,
       slam: 'Slam! The whole board in a single turn.',
+      replaying: 'Replaying the last shot…', fs: 'Full screen', fsOff: 'Exit',
       youWon: 'You win the board!', aimHint: 'Pull back and let go.',
     },
   };
@@ -211,6 +217,10 @@ const T = {
     let phase: 'aim' | 'moving' | 'cpu' | 'over' = 'aim';
     let message = '';
     let cpuGhost: null | { x: number; angle: number; power: number; t: number } = null;
+    // Replay: the state just before the last shot and the shot itself; the physics is deterministic,
+    // so running it again on a copy gives the same cvrnk. view is that copy while it plays.
+    let lastShot: null | { before: any; x: number; angle: number; power: number } = null;
+    let replay: null | { view: any; trails: Map<string, { color: string; r: number; pts: number[][]; done: boolean }> } = null;
 
     // ---------- view ----------
     let scale = 1;
@@ -242,7 +252,7 @@ const T = {
     }
 
     // ---------- helpers ----------
-    const human = () => phase === 'aim' && (mode === 'two' || state.turn === myColor());
+    const human = () => !replay && phase === 'aim' && (mode === 'two' || state.turn === myColor());
     // The striker sits on the base line, nudged forward or back to fit beside a coin (law 117).
     const yAt = (x: number) => C.strikerSpot(state, x) ?? C.BASE_Y[C.side(state.turn)];
     const baseY = () => yAt(strikerX);
@@ -269,6 +279,7 @@ const T = {
       return w ? `${w}${t ? ' ' + t : ''}` : t;
     }
     function statusCore() {
+      if (replay) return L.replaying;
       if (state.winner) return '';
       if (phase === 'cpu') return message ? `${message} ${L.cpuThinks}` : L.cpuThinks; // keep the note from the last shot readable
       if (human() && !C.strikerFree(state, strikerX)) return `${message ? message + ' ' : ''}${L.blocked}`;
@@ -294,6 +305,8 @@ const T = {
       $('[data-rules]').textContent = nb(state.easy ? L.rules.easy : L.rules.full);
       $('[data-status]').textContent = nb(statusText());
       $('[data-status]').classList.toggle('warn', !!lastCoinWarning());
+      root.classList.toggle('replaying', !!replay);
+      ($('[data-replay]') as HTMLButtonElement).disabled = !lastShot || !!replay || !(human() || phase === 'over');
       // Who begins, and so has white, stays on the board until the first shot.
       const start = $('[data-start]');
       start.hidden = state.shots > 0 || !!state.winner;
@@ -327,7 +340,8 @@ const T = {
     }
 
     // ---------- drawing ----------
-    function draw() {
+    function draw() { paint(replay ? replay.view : state); }
+    function paint(state: any) {
       const s = scale;
       ctx.setTransform(1, 0, 0, 1, 0, 0);
       ctx.clearRect(0, 0, canvas.width, canvas.height);
@@ -365,6 +379,16 @@ const T = {
       // centre
       ring(C.CENTER, C.CENTER, 85, COL.red, 2.4);
       ring(C.CENTER, C.CENTER, 15.9, COL.red, 1.6);
+      // light trails of the replayed cvrnk
+      if (replay) {
+        ctx.save(); ctx.lineCap = 'round'; ctx.lineJoin = 'round';
+        for (const t of replay.trails.values()) {
+          if (t.pts.length < 2) continue;
+          ctx.strokeStyle = t.color; ctx.lineWidth = 3;
+          ctx.beginPath(); t.pts.forEach(([x, y], i) => (i ? ctx.lineTo(x, y) : ctx.moveTo(x, y))); ctx.stroke();
+        }
+        ctx.restore();
+      }
       // coins
       for (const p of state.pieces) if (p.inPlay) coin(p.x, p.y, p.r, p.color);
       // striker
@@ -465,6 +489,7 @@ const T = {
       if (human()) helpSeen = true;
       if (!C.strikerFree(state, strikerX)) { message = L.blocked; ui(); draw(); return; }
       message = '';
+      lastShot = { before: structuredClone(state), x: strikerX, angle, power };
       C.startShot(state, strikerX, angle, power);
       phase = 'moving';
       ui();
@@ -482,6 +507,41 @@ const T = {
         draw();
         if (more) requestAnimationFrame(frame);
         else finish();
+      };
+      requestAnimationFrame(frame);
+    }
+    // Play the last cvrnk again on a copy, at half speed, leaving light trails; then back to the game.
+    function startReplay() {
+      if (!lastShot || replay || !(human() || phase === 'over')) return;
+      const view = structuredClone(lastShot.before);
+      C.startShot(view, lastShot.x, lastShot.angle, lastShot.power);
+      const TRAIL: Record<string, string> = { white: 'rgba(255,255,255,.75)', black: 'rgba(29,34,51,.22)', queen: 'rgba(211,36,43,.32)', striker: 'rgba(14,27,61,.18)' };
+      const trails = new Map();
+      const track = () => {
+        for (const p of [...view.pieces, view.striker]) {
+          if (!p) continue;
+          const key = p === view.striker ? 'striker' : String(p.id);
+          let t = trails.get(key);
+          if (!t) { t = { color: TRAIL[p === view.striker ? 'striker' : p.color] ?? TRAIL.striker, r: p.r, pts: [], done: false }; trails.set(key, t); }
+          if (t.done) continue;
+          const last = t.pts[t.pts.length - 1];
+          if (!last || Math.hypot(p.x - last[0], p.y - last[1]) > 1.5) t.pts.push([p.x, p.y]);
+          if (!p.inPlay) t.done = true;
+        }
+      };
+      replay = { view, trails };
+      track(); ui(); draw();
+      const mine = replay;
+      let last = performance.now(), acc = 0;
+      const frame = (now: number) => {
+        if (replay !== mine) return;
+        acc += Math.min(0.05, (now - last) / 1000) * (reduceMotion ? 3 : 0.5);
+        last = now;
+        let more = true;
+        while (acc >= 1 / 240 && more) { more = C.tick(view); acc -= 1 / 240; track(); }
+        draw();
+        if (more) requestAnimationFrame(frame);
+        else setTimeout(() => { if (replay === mine) { replay = null; ui(); draw(); } }, 1200);
       };
       requestAnimationFrame(frame);
     }
@@ -532,6 +592,7 @@ const T = {
       const score = { white: 0, black: 0 };
       score[myColor()] = totals.me; score[myColor() === 'white' ? 'black' : 'white'] = totals.other;
       state = C.newGame({ mode, easy: easy(), score }); // white breaks
+      replay = null; lastShot = null;
       counted = false;
       phase = 'aim'; message = ''; aim = null; cpuGhost = null; kbPower = 0; kbAngle = -Math.PI / 2;
       setStriker(C.CENTER);
@@ -604,6 +665,14 @@ const T = {
     }));
     levelSel.addEventListener('change', firstBoard);
     $('[data-reset]').addEventListener('click', firstBoard);
+    $('[data-replay]').addEventListener('click', startReplay);
+    // Full screen for the whole game (board, score, status and buttons); not offered where unsupported.
+    const fsBtn = $('[data-fs]');
+    if (document.fullscreenEnabled) {
+      fsBtn.hidden = false;
+      fsBtn.addEventListener('click', () => (document.fullscreenElement ? document.exitFullscreen() : root.requestFullscreen()).catch(() => {}));
+      document.addEventListener('fullscreenchange', () => { fsBtn.textContent = document.fullscreenElement === root ? L.fsOff : L.fs; });
+    }
     $('[data-harder]').addEventListener('click', () => { levelSel.value = 'mid'; firstBoard(); });
     $('[data-again]').addEventListener('click', () => (matchOver ? firstBoard() : nextBoard()));
     new ResizeObserver(resize).observe(canvas);
@@ -615,6 +684,16 @@ const T = {
 <style>
   .cg { display: flex; flex-direction: column; gap: 12px; width: 100%; max-width: 820px; }
   @media (max-width: 599px) { .cg-stage { margin-inline: calc(-1 * var(--gutter)); } .cg-stage canvas { border-radius: 0; } }
+  .cg-actions { display: flex; flex-wrap: wrap; gap: 8px; }
+  .cg-actions .btn:disabled { opacity: 0.45; cursor: default; }
+  .cg-actions [hidden] { display: none; }
+  .cg.replaying .cg-over, .cg.replaying .cg-help, .cg.replaying .cg-start { display: none; }
+  .cg.replaying canvas { cursor: default; }
+  /* Full screen: the board as large as the screen height allows, with score, status and buttons. */
+  .cg:fullscreen { max-width: none; background: var(--bg); padding: 12px 16px; overflow: auto; align-items: center; justify-content: safe center; }
+  .cg:fullscreen > * { width: min(100%, max(320px, calc(100dvh - 310px))); }
+  .cg:fullscreen .cg-rules, .cg:fullscreen .cg-keys { display: none; }
+  .cg:fullscreen .cg-stage { margin-inline: 0; }
   .cg-bar { display: flex; justify-content: space-between; align-items: center; gap: 12px; flex-wrap: wrap; }
   .cg-level { display: inline-flex; align-items: center; gap: 8px; font-size: 14px; color: var(--muted); }
   .cg-level select { min-height: 44px; border-radius: 22px; border: 1px solid var(--chip-line); background: var(--surface); color: var(--navy); font: 600 15px var(--f-body); padding: 0 14px; }
