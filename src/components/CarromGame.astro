@@ -668,7 +668,8 @@ const T = {
     $('[data-replay]').addEventListener('click', startReplay);
     // Full screen for the whole game (board, score, status and buttons); not offered where unsupported.
     const fsBtn = $('[data-fs]');
-    if (document.fullscreenEnabled) {
+    // Only on a computer: on a phone the board already fills the width, full screen adds nothing.
+    if (document.fullscreenEnabled && matchMedia('(min-width: 960px) and (pointer: fine)').matches) {
       fsBtn.hidden = false;
       fsBtn.addEventListener('click', () => (document.fullscreenElement ? document.exitFullscreen() : root.requestFullscreen()).catch(() => {}));
       document.addEventListener('fullscreenchange', () => { fsBtn.textContent = document.fullscreenElement === root ? L.fsOff : L.fs; });
@@ -690,10 +691,14 @@ const T = {
   .cg.replaying .cg-over, .cg.replaying .cg-help, .cg.replaying .cg-start { display: none; }
   .cg.replaying canvas { cursor: default; }
   /* Full screen: the board as large as the screen height allows, with score, status and buttons. */
-  .cg:fullscreen { max-width: none; background: var(--bg); padding: 12px 16px; overflow: auto; align-items: center; justify-content: safe center; }
-  .cg:fullscreen > * { width: min(100%, max(320px, calc(100dvh - 310px))); }
+  /* Full screen (desktop only): the board fills the screen height on the left, everything else
+     sits in a column beside it. */
+  .cg:fullscreen { max-width: none; background: var(--bg); padding: 16px 24px; display: grid; grid-template-columns: min(calc(100dvh - 32px), calc(100vw - 400px)) 320px; grid-template-rows: auto auto auto auto 1fr; column-gap: 28px; row-gap: 16px; justify-content: center; align-content: center; }
+  .cg:fullscreen .cg-stage { grid-column: 1; grid-row: 1 / 6; margin-inline: 0; }
+  .cg:fullscreen > :not(.cg-stage) { grid-column: 2; }
+  .cg:fullscreen .cg-match { text-align: left; }
+  .cg:fullscreen .cg-bar { flex-direction: column; align-items: flex-start; }
   .cg:fullscreen .cg-rules, .cg:fullscreen .cg-keys { display: none; }
-  .cg:fullscreen .cg-stage { margin-inline: 0; }
   .cg-bar { display: flex; justify-content: space-between; align-items: center; gap: 12px; flex-wrap: wrap; }
   .cg-level { display: inline-flex; align-items: center; gap: 8px; font-size: 14px; color: var(--muted); }
   .cg-level select { min-height: 44px; border-radius: 22px; border: 1px solid var(--chip-line); background: var(--surface); color: var(--navy); font: 600 15px var(--f-body); padding: 0 14px; }
