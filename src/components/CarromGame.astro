@@ -126,7 +126,7 @@ const T = {
       standing: (a: number, b: number) => `Stav zápasu ${a}:${b}.`, final: (a: number, b: number) => `Konečný stav ${a}:${b}.`,
       match: (t: number, b: number, max: number) => `Zápas do ${t} bodů${max < 99 ? `, nejvýš ${max} boardů` : ''} · ${b}. board`, draw: 'Zápas skončil remízou.', nextBoard: 'Další board', newMatch: 'Nová hra', pts: (p: number) => `Board za ${p} ${p === 1 ? 'bod' : p < 5 ? 'body' : 'bodů'}.`,
       slam: 'Slam! Celý board v\u00a0jediném tahu.',
-      replaying: 'Přehrávám poslední cvrnk…', fs: 'Celá obrazovka', fsOff: 'Zmenšit',
+      replaying: 'Přehrávám cvrnk…', replayingCpu: 'Přehrávám cvrnk počítače…', fs: 'Celá obrazovka', fsOff: 'Zmenšit',
       youWon: 'Board vyhráváš!', aimHint: 'Táhni dozadu a pusť.',
     },
     en: {
@@ -184,7 +184,7 @@ const T = {
       standing: (a: number, b: number) => `Game score ${a}:${b}.`, final: (a: number, b: number) => `Final score ${a}:${b}.`,
       match: (t: number, b: number, max: number) => `Game to ${t} points${max < 99 ? `, at most ${max} boards` : ''} · board ${b}`, draw: 'The game is a draw.', nextBoard: 'Next board', newMatch: 'New game', pts: (p: number) => `Board won by ${p} point${p === 1 ? '' : 's'}.`,
       slam: 'Slam! The whole board in a single turn.',
-      replaying: 'Replaying the last shot…', fs: 'Full screen', fsOff: 'Exit',
+      replaying: 'Replaying the shot…', replayingCpu: 'Replaying the computer\'s shot…', fs: 'Full screen', fsOff: 'Exit',
       youWon: 'You win the board!', aimHint: 'Pull back and let go.',
     },
   };
@@ -219,8 +219,8 @@ const T = {
     let cpuGhost: null | { x: number; angle: number; power: number; t: number } = null;
     // Replay: the state just before the last shot and the shot itself; the physics is deterministic,
     // so running it again on a copy gives the same cvrnk. view is that copy while it plays.
-    let lastShot: null | { before: any; x: number; angle: number; power: number } = null;
-    let replay: null | { view: any; time: number; trails: Map<string, { color: string; alpha: number; pts: number[][]; done: boolean }> } = null;
+    let shots: { before: any; x: number; angle: number; power: number; by: string }[] = []; // this board's cvrnks
+    let replay: null | { view: any; time: number; cpu: boolean; trails: Map<string, { color: string; alpha: number; pts: number[][]; done: boolean }> } = null;
     const FADE = 0.7; // seconds of play after which a trail point has faded off
 
     // ---------- view ----------
@@ -280,7 +280,7 @@ const T = {
       return w ? `${w}${t ? ' ' + t : ''}` : t;
     }
     function statusCore() {
-      if (replay) return L.replaying;
+      if (replay) return replay.cpu ? L.replayingCpu : L.replaying;
       if (state.winner) return '';
       if (phase === 'cpu') return message ? `${message} ${L.cpuThinks}` : L.cpuThinks; // keep the note from the last shot readable
       if (human() && !C.strikerFree(state, strikerX)) return `${message ? message + ' ' : ''}${L.blocked}`;
@@ -307,7 +307,7 @@ const T = {
       $('[data-status]').textContent = nb(statusText());
       $('[data-status]').classList.toggle('warn', !!lastCoinWarning());
       root.classList.toggle('replaying', !!replay);
-      ($('[data-replay]') as HTMLButtonElement).disabled = !lastShot || !!replay || !(human() || phase === 'over');
+      ($('[data-replay]') as HTMLButtonElement).disabled = !shots.length || !!replay || !(human() || phase === 'over');
       // Who begins, and so has white, stays on the board until the first shot.
       const start = $('[data-start]');
       start.hidden = state.shots > 0 || !!state.winner;
@@ -494,7 +494,7 @@ const T = {
       if (human()) helpSeen = true;
       if (!C.strikerFree(state, strikerX)) { message = L.blocked; ui(); draw(); return; }
       message = '';
-      lastShot = { before: structuredClone(state), x: strikerX, angle, power };
+      shots.push({ before: structuredClone(state), x: strikerX, angle, power, by: state.turn });
       C.startShot(state, strikerX, angle, power);
       phase = 'moving';
       ui();
@@ -516,10 +516,23 @@ const T = {
       requestAnimationFrame(frame);
     }
     // Play the last cvrnk again on a copy, at half speed, leaving light trails; then back to the game.
+    // Against the computer: your last cvrnk and the computer's cvrnks after it, one after another
+    // (so a miss can be watched again too). Two players: the last cvrnk.
+    function toReplay() {
+      if (mode !== 'computer') return shots.slice(-1);
+      let i = shots.length - 1;
+      while (i > 0 && shots[i].by !== myColor()) i--;
+      return shots.slice(Math.max(0, i));
+    }
     function startReplay() {
-      if (!lastShot || replay || !(human() || phase === 'over')) return;
-      const view = structuredClone(lastShot.before);
-      C.startShot(view, lastShot.x, lastShot.angle, lastShot.power);
+      if (!shots.length || replay || !(human() || phase === 'over')) return;
+      playReplay(toReplay());
+    }
+    function playReplay(list: typeof shots) {
+      const shot = list[0];
+      if (!shot) { replay = null; ui(); draw(); return; }
+      const view = structuredClone(shot.before);
+      C.startShot(view, shot.x, shot.angle, shot.power);
       const TRAIL: Record<string, [string, number]> = { white: ['255,255,255', 0.8], black: ['29,34,51', 0.3], queen: ['211,36,43', 0.4], striker: ['14,27,61', 0.25] };
       const trails = new Map();
       const track = () => {
@@ -534,7 +547,7 @@ const T = {
           if (!p.inPlay) t.done = true;
         }
       };
-      replay = { view, trails, time: 0 };
+      replay = { view, trails, time: 0, cpu: mode === 'computer' && shot.by !== myColor() };
       track(); ui(); draw();
       const mine = replay;
       let last = performance.now(), acc = 0, moving = true, end = 0;
@@ -547,7 +560,7 @@ const T = {
         while (acc >= 1 / 240) { if (moving) { moving = C.tick(view); track(); } mine.time += 1 / 240; acc -= 1 / 240; }
         draw();
         if (moving || mine.time < stopAt()) requestAnimationFrame(frame);
-        else setTimeout(() => { if (replay === mine) { replay = null; ui(); draw(); } }, 300);
+        else setTimeout(() => { if (replay === mine) playReplay(list.slice(1)); }, 300);
       };
       requestAnimationFrame(frame);
     }
@@ -598,7 +611,7 @@ const T = {
       const score = { white: 0, black: 0 };
       score[myColor()] = totals.me; score[myColor() === 'white' ? 'black' : 'white'] = totals.other;
       state = C.newGame({ mode, easy: easy(), score }); // white breaks
-      replay = null; lastShot = null;
+      replay = null; shots = [];
       counted = false;
       phase = 'aim'; message = ''; aim = null; cpuGhost = null; kbPower = 0; kbAngle = -Math.PI / 2;
       setStriker(C.CENTER);
