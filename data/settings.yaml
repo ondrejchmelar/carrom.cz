@@ -10,11 +10,9 @@ site:
   data_box: ap838kd   # datová schránka
 
 # Počítadlo návštěv: Cloudflare Web Analytics (bez cookies, nic se neukládá do prohlížeče).
-# Web se počítá jen na uvedených adresách; token patří ke stránce v Cloudflare podle adresy.
-# Teď stejný token jako parainsights a psmf-pitches (vše na ondrejchmelar.github.io, liší se cestou).
-# Po přesunu na carrom.cz: v Cloudflare Web Analytics přidat carrom.cz a sem doplnit jeho token.
-analytics:
-  - { host: ondrejchmelar.github.io, token: fb27179888c0414ca33f514014e088d2 }
+# Na carrom.cz ho do stránek vkládá sám Cloudflare (zapnuto 3. 12. 2026), proto tu není žádný token.
+# Sem patří jen adresy, které neběží přes Cloudflare: { host: ..., token: ... }.
+analytics: []
 
 # Kdo dostane vlastní stránku hráče (ostatní jsou jen jména v tabulkách)
 player_page:
