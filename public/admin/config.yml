@@ -22,6 +22,11 @@ locale: cs
 media_folder: public/uploads
 public_folder: /uploads
 
+# Adresy (názvy souborů) bez diakritiky: „Jarní turnaj“ → jarni-turnaj
+slug:
+  encoding: ascii
+  clean_accents: true
+
 i18n:
   structure: multiple_files
   locales: [cs, en]
@@ -365,7 +370,11 @@ collections:
     label_singular: Zpráva
     folder: content/articles
     path: "{{year}}/{{year}}-{{month}}-{{day}}-{{slug}}"
-    slug: "{{fields.slug}}"
+    # Adresa vznikne sama z českého nadpisu. Upravit ji jde jen u nové zprávy, po uložení se už nemění.
+    slug:
+      template: "{{title}}"
+      editable: [create]
+      hint: "Vyplní se sama z nadpisu."
     extension: md
     format: frontmatter
     create: true
@@ -374,7 +383,6 @@ collections:
     summary: "{{publish_at | date('D. M. YYYY')}} · {{title}}"
     fields:
       - { name: title, label: Nadpis, widget: string, i18n: true }
-      - { name: slug, label: Adresa (slug), widget: string, i18n: duplicate, hint: "Malá písmena bez diakritiky, např. open-cup-2026" }
       - { name: perex, label: Perex, widget: text, required: false, i18n: true }
       - { name: publish_at, label: Zveřejnit, widget: datetime, default: "{{now}}", i18n: duplicate }
       - { name: status, label: Stav, widget: select, options: [{ label: Koncept, value: draft }, { label: Zveřejněno, value: published }], default: published, i18n: duplicate }
