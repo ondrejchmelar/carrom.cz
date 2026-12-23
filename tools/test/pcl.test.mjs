@@ -40,8 +40,10 @@ test('PCL 2026: table and playoff match the real sheet and playoff page', () => 
   assert.equal(by.f1.players[1].player, 'ajay-sekhesh'); // SF2 went to Sekhesh (Ondrej, 2026-11-26)
   assert.equal(by.f3.players[1].player, 'frantisek-cervenka');
   assert.equal(by.f5.players[0].player, 'tomas-chmelar');
-  assert.equal(g.next, 'l-sf2');
-  assert.equal(s.complete, false);
+  // helpers add playoff scores during the season, so check the state against the data, not a fixed slot
+  const open = g.slots.filter((x) => x.winner === null);
+  assert.equal(g.next, open.find((x) => x.players.every((p) => p.player))?.id ?? null);
+  assert.equal(s.complete, open.length === 0);
   // only 10 players: 9th and 10th play one match (playoff2026.html, group B)
   const mini = s.groups[1].slots[0];
   assert.deepEqual(mini.players.map((p) => p.player), ['michal-fucik', 'pavel-schierl']);
