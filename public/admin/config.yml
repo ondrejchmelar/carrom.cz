@@ -22,6 +22,11 @@ locale: cs
 media_folder: public/uploads
 public_folder: /uploads
 
+# Adresy (názvy souborů) bez diakritiky: „Jarní turnaj“ → jarni-turnaj
+slug:
+  encoding: ascii
+  clean_accents: true
+
 i18n:
   structure: multiple_files
   locales: [cs, en]
@@ -56,7 +61,7 @@ collections:
       - { label: Odehrané, field: status, pattern: "^finished$" }
     view_groups: [{ label: Soutěž, field: competition }, { label: Rok, field: year }]
     fields:
-      - &f_comp { name: competition, label: Soutěž, widget: relation, collection: competitions, value_field: code, search_fields: [code, name.cs], display_fields: ["{{name.cs}}"] }
+      - &f_comp { name: competition, label: Soutěž, widget: relation, collection: competitions, value_field: "{{slug}}", search_fields: [name.cs, short_name.cs], display_fields: ["{{name.cs}}"] }
       - &f_year { name: year, label: Rok, widget: string, pattern: ['^\d{4}$', 'Rok čtyřmi číslicemi, např. 2027'] }   # text, ne číslo: admin by jinak psal „2 027“
       - &f_ename { name: edition_name, label: Vlastní název ročníku, widget: object, required: false, collapsed: true, fields: [{ name: cs, label: Česky, widget: string, required: false }, { name: en, label: Anglicky, widget: string, required: false }] }
       - &f_status { name: status, label: Stav, widget: select, options: [{ label: Plánovaný, value: planned }, { label: Přihlášky otevřené, value: registration_open }, { label: Probíhá (liga), value: running }, { label: Odehraný, value: finished }], hint: "Posouvá se sám: s odkazem na přihlášku Přihlášky otevřené, s výsledky po konci turnaje Odehraný (u ligy po dohraném playoff). Ručně jen výjimky; zpátky se stav sám nevrací." }
@@ -132,11 +137,13 @@ collections:
     extension: yaml
     format: yaml
     create: true
-    identifier_field: code
-    slug: "{{code}}"
+    # Kód soutěže = název souboru; vznikne z krátkého názvu. Odkazují na něj ročníky i adresy webu, po uložení se nemění.
+    slug:
+      template: "{{short_name.cs}}"
+      editable: [create]
+      hint: "Vyplní se sama z krátkého názvu. Je v adresách webu, např. cocp."
     summary: "{{name.cs}}"
     fields:
-      - { name: code, label: Kód, widget: string, hint: "Krátký kód bez mezer, např. cocp" }
       - { name: kind, label: Druh, widget: select, options: [{ label: Turnaj, value: tournament }, { label: Liga, value: league }] }
       - { name: category, label: Kategorie v kalendáři, widget: select, options: [{ label: Turnaj MČR, value: mcr }, { label: Liga, value: league }, { label: Junioři, value: junior }, { label: Zahraničí, value: abroad }, { label: Ostatní, value: other }] }
       - { name: name, label: Název, widget: object, fields: [{ name: cs, label: Česky, widget: string }, { name: en, label: Anglicky, widget: string }] }
@@ -344,6 +351,10 @@ collections:
     extension: yaml
     format: yaml
     create: true
+    slug:
+      template: "{{name}}"
+      editable: [create]
+      hint: "Vyplní se sama z názvu."
     summary: "{{name}}"
     fields:
       - { name: name, label: Název, widget: string }
@@ -365,7 +376,11 @@ collections:
     label_singular: Zpráva
     folder: content/articles
     path: "{{year}}/{{year}}-{{month}}-{{day}}-{{slug}}"
-    slug: "{{fields.slug}}"
+    # Adresa vznikne sama z českého nadpisu. Upravit ji jde jen u nové zprávy, po uložení se už nemění.
+    slug:
+      template: "{{title}}"
+      editable: [create]
+      hint: "Vyplní se sama z nadpisu."
     extension: md
     format: frontmatter
     create: true
@@ -374,7 +389,6 @@ collections:
     summary: "{{publish_at | date('D. M. YYYY')}} · {{title}}"
     fields:
       - { name: title, label: Nadpis, widget: string, i18n: true }
-      - { name: slug, label: Adresa (slug), widget: string, i18n: duplicate, hint: "Malá písmena bez diakritiky, např. open-cup-2026" }
       - { name: perex, label: Perex, widget: text, required: false, i18n: true }
       - { name: publish_at, label: Zveřejnit, widget: datetime, default: "{{now}}", i18n: duplicate }
       - { name: status, label: Stav, widget: select, options: [{ label: Koncept, value: draft }, { label: Zveřejněno, value: published }], default: published, i18n: duplicate }
@@ -389,14 +403,16 @@ collections:
     label_singular: Stránka
     folder: content/pages
     path: "{{slug}}"
-    slug: "{{fields.slug}}"
+    slug:
+      template: "{{title}}"
+      editable: [create]
+      hint: "Vyplní se sama z nadpisu."
     extension: md
     format: frontmatter
     create: true
     i18n: true
     fields:
       - { name: title, label: Nadpis, widget: string, i18n: true }
-      - { name: slug, label: Adresa (slug), widget: string, i18n: duplicate }
       - { name: description, label: Popis (pro vyhledávače), widget: text, required: false, i18n: true }
       - { name: layout, label: Rozvržení, widget: select, options: [text, text-sidebar, gallery], default: text, i18n: duplicate }
       - { name: body, label: Text, widget: markdown, i18n: true }
@@ -406,6 +422,10 @@ collections:
     label_singular: Dokument
     folder: data/documents
     path: "{{year}}/{{slug}}"
+    slug:
+      template: "{{title.cs}}"
+      editable: [create]
+      hint: "Vyplní se sama z českého názvu."
     extension: yaml
     format: yaml
     create: true

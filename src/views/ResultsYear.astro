@@ -14,7 +14,7 @@ const eds = m.editionList.filter((e: any) => e.year === year).reverse();
 const comps = Object.entries(m.competitions).map(([code, c]: any) => {
   // Range of years already played: planned editions (e.g. next spring) don't stretch it.
   const ys = m.editionList.filter((e: any) => e.code === code && ['running', 'finished'].includes(e.status)).map((e: any) => e.year);
-  return { code, ...c, from: c.since ?? (ys.length ? Math.min(...ys) : ''), to: c.until ?? (ys.length ? Math.max(...ys) : null) };
+  return { ...c, code, from: c.since ?? (ys.length ? Math.min(...ys) : ''), to: c.until ?? (ys.length ? Math.max(...ys) : null) };
 });
 const winner = (e: any) => {
   const w = (e.results?.singles ?? e.results?.juniors ?? []).find((r: any) => r.place === 1);

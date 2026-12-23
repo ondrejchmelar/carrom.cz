@@ -6,7 +6,7 @@ const articles = defineCollection({
   loader: glob({ pattern: '**/*.md', base: './content/articles', generateId: ({ entry }) => entry.replace(/\.md$/, '') }),
   schema: z.object({
     title: z.string(),
-    slug: z.string(),
+    slug: z.string().optional(), // only in older stories, not used: the address comes from the file name
     perex: z.string().optional(),
     publish_at: z.coerce.date().optional(),
     status: z.enum(['draft', 'published']).default('published'),
@@ -23,7 +23,7 @@ const pages = defineCollection({
   loader: glob({ pattern: '**/*.md', base: './content/pages', generateId: ({ entry }) => entry.replace(/\.md$/, '') }),
   schema: z.object({
     title: z.string(),
-    slug: z.string(),
+    slug: z.string().optional(), // only in older pages, not used: the address comes from the file name
     layout: z.enum(['text', 'text-sidebar', 'gallery']).default('text'),
     parent: z.string().nullable().optional(),
     description: z.string().optional(),
