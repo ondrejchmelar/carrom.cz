@@ -21,7 +21,7 @@ importy (SoL, starý web)─┘
 
 | Role | Kdo | Smí měnit |
 | --- | --- | --- |
-| admin | Ondrej | všechno |
+| admin | `admin` v `data/roles.yaml` | všechno |
 | editor | `editors` v `data/roles.yaml` | `content/`, `data/`, `public/uploads/` |
 | výsledky ligy | `results.<liga>` v `data/roles.yaml` | jen `data/leagues/<liga>-<rok>/` (admin na `/admin/vysledky/`) |
 | asistent (Claude) | issue se štítkem `asistent` | jako editor, kód jen se štítkem `kód` |

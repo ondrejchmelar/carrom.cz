@@ -5,7 +5,7 @@
 # results  – jen výsledky jedné ligy; klíč = kód ligy, hodnota = seznam GitHub jmen
 #
 # Kontrolu dělá .github/workflows/pr-check.yml (tools/check-scope.mjs).
-admin: [ondrejchmelar]
+admin: [ondrejchmelar, chmelartom]
 editors: [michalfuciku]
 results:
   pcl: []
