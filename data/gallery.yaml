@@ -98,6 +98,17 @@ albums:
     cover: /uploads/galerie/cocp-2016.jpg
     photographer: Zdeněk Tichý
     url: "https://zdenektichy.jalbum.net/carrom/2016_open/index.html"
+  - title: { cs: "Poslední veřejné hraní v UJD 2016", en: "Last public carrom evening at UJD 2016" }
+    year: "2016"
+    cover: /uploads/galerie/verejne-hrani-ujd-2016.jpg
+    photographer: Zdeněk Tichý
+    url: "https://zdenektichy.jalbum.net/carrom/2016_posledni_ujd/index.html"
+  - title: { cs: "20. Eurocup 2016", en: "20th Euro Cup 2016" }
+    year: "2016"
+    edition: ecc/2016
+    cover: /uploads/galerie/ecc-2016.jpg
+    photographer: Zdeněk Tichý
+    url: "https://zdenektichy.jalbum.net/carrom/2016_eurocup/index.html"
   - title: { cs: "10. Carrom Open Cup Praha 2015", en: "10th Carrom Open Cup Prague 2015" }
     year: "2015"
     edition: cocp/2015
@@ -126,6 +137,11 @@ albums:
     edition: jarni/2014
     cover: /uploads/archiv/novinky/mistri.jpg
     url: "https://www.facebook.com/media/set/?set=a.306121816201857.1073741832.292583900888982&type=1"
+  - title: { cs: "Veřejné hraní, listopad 2013", en: "Public carrom evening, November 2013" }
+    year: "2013"
+    cover: /uploads/galerie/verejne-hrani-2013.jpg
+    photographer: Zdeněk Tichý
+    url: "https://zdenektichy.jalbum.net/carrom/2013_verejne/index.html"
   - title: { cs: "8. Carrom Open Cup Praha 2013", en: "8th Carrom Open Cup Prague 2013" }
     year: "2013"
     edition: cocp/2013
