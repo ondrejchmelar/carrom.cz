@@ -13,7 +13,7 @@ source: old-site
 
 Největší český turnaj proběhl 21. listopadu 2015 již tradičně v aule HTF UK v Praze 4. Ve finále se sešli hráči, kteří v základní části zahráli shodně po jednom slamu, Sylwester Pogorzelski a Tobias Krüger. Šťasnější od boardu nakonec odcházel Tobias, který finálový zápas vyhrál 25 : 11. a stal se potřetí vítězem turnaje.
 
-Fotografie Zdeňka Tichého najdete [ZDE](https://www.lib.cas.cz/zt/carrom/album/2015_open/index.html).
+Fotografie Zdeňka Tichého najdete [ZDE](https://zdenektichy.jalbum.net/carrom/2015_open/index.html).
 
 Výsledky turnaje najdete [zde](/uploads/archiv/adresar_dokumenty/10.cocp_vysledky.pdf).
 

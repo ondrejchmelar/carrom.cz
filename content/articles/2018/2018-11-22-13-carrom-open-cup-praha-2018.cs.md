@@ -15,6 +15,6 @@ Slušně obsazený turnaj byl odehrán v sobotu 17. listopadu na HTF UK, Pacovs
 
 [Zde jsou kompletní výsledky.](/uploads/archiv/adresar_dokumenty/vysledky_cocp_2018.pdf)
 
-[Zde fotografie Zdenka Tichého.](https://www.lib.cas.cz/zt/carrom/album/2018_open/index.html)
+[Zde fotografie Zdenka Tichého.](https://zdenektichy.jalbum.net/carrom/2018_open/index.html)
 
 Děkujeme všem za účast a těšíme se 16. listopadu 2019.

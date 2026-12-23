@@ -13,7 +13,7 @@ source: old-site
 
 11. ročník pražského Opencupu vyhrál Frank Fehr, který ve finále porazil Sebastiana Holtmanna. Vítězům gratulujeme, ostatním děkujeme za účast.
 
-Fotografie Zdeňka Tichého najdete [ZDE](https://www.lib.cas.cz/zt/carrom/album/2016_open/index.html).
+Fotografie Zdeňka Tichého najdete [ZDE](https://zdenektichy.jalbum.net/carrom/2016_open/index.html).
 
 Pořadí najdete [zde](/uploads/archiv/adresar_dokumenty/COCP_2016_poradi.pdf).
 

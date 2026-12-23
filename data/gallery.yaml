@@ -51,7 +51,7 @@ albums:
     edition: cocp/2021
     cover: /uploads/galerie/cocp-2021.jpg
     photographer: Zdeněk Tichý
-    url: "https://www.lib.cas.cz/zt/carrom/album/2021_open/index.html"
+    url: "https://zdenektichy.jalbum.net/carrom/2021_open/index.html"
   - title: { cs: "15. Carrom Open Cup Praha 2020 on-line", en: "15th Carrom Open Cup Prague 2020 (online)" }
     year: "2020"
     edition: cocp/2020
@@ -62,19 +62,19 @@ albums:
     edition: cocp/2019
     cover: /uploads/galerie/cocp-2019.jpg
     photographer: Zdeněk Tichý
-    url: "https://www.lib.cas.cz/zt/carrom/album/2019_open/index.html"
+    url: "https://zdenektichy.jalbum.net/carrom/2019_open/index.html"
   - title: { cs: "Zakončení Pražské ligy 2019", en: "Prague league 2019 closing" }
     year: "2019"
     edition: pcl/2019
     cover: /uploads/galerie/pcl-2019.jpg
     photographer: Zdeněk Tichý
-    url: "https://www.lib.cas.cz/zt/carrom/album/2019_trpaslik%2Bromana50/index.html"
+    url: "https://zdenektichy.jalbum.net/carrom/2019_trpaslik%2Bromana50/index.html"
   - title: { cs: "13. Carrom Open Cup Praha 2018", en: "13th Carrom Open Cup Prague 2018" }
     year: "2018"
     edition: cocp/2018
     cover: /uploads/galerie/cocp-2018.jpg
     photographer: Zdeněk Tichý
-    url: "https://www.lib.cas.cz/zt/carrom/album/2018_open/index.html"
+    url: "https://zdenektichy.jalbum.net/carrom/2018_open/index.html"
   - title: { cs: "Odhalení sochy CARROM Praha 2017", en: "Unveiling of the CARROM statue, Prague 2017" }
     year: "2017"
     cover: /uploads/galerie/socha-carrom-2017.jpg
@@ -85,25 +85,25 @@ albums:
     edition: cocp/2017
     cover: /uploads/galerie/cocp-2017.jpg
     photographer: Zdeněk Tichý
-    url: "https://www.lib.cas.cz/zt/carrom/album/2017_open/index.html"
+    url: "https://zdenektichy.jalbum.net/carrom/2017_open/index.html"
   - title: { cs: "PCL 2017", en: "PCL 2017" }
     year: "2017"
     edition: pcl/2017
     cover: /uploads/galerie/pcl-2017.jpg
     photographer: Zdeněk Tichý
-    url: "https://www.lib.cas.cz/zt/carrom/album/2017_trpaslik/index.html"
+    url: "https://zdenektichy.jalbum.net/carrom/2017_trpaslik/index.html"
   - title: { cs: "11. Carrom Open Cup Praha 2016", en: "11th Carrom Open Cup Prague 2016" }
     year: "2016"
     edition: cocp/2016
     cover: /uploads/galerie/cocp-2016.jpg
     photographer: Zdeněk Tichý
-    url: "https://www.lib.cas.cz/zt/carrom/album/2016_open/index.html"
+    url: "https://zdenektichy.jalbum.net/carrom/2016_open/index.html"
   - title: { cs: "10. Carrom Open Cup Praha 2015", en: "10th Carrom Open Cup Prague 2015" }
     year: "2015"
     edition: cocp/2015
     cover: /uploads/galerie/cocp-2015.jpg
     photographer: Zdeněk Tichý
-    url: "https://www.lib.cas.cz/zt/carrom/album/2015_open/index.html"
+    url: "https://zdenektichy.jalbum.net/carrom/2015_open/index.html"
   - title: { cs: "9. Carrom Open Cup Praha 2014", en: "9th Carrom Open Cup Prague 2014" }
     year: "2014"
     edition: cocp/2014
@@ -115,7 +115,7 @@ albums:
     edition: cocp/2014
     cover: /uploads/galerie/cocp-2014.jpg
     photographer: Zdeněk Tichý
-    url: "https://www.lib.cas.cz/zt/carrom/album/2014_open/index.html"
+    url: "https://zdenektichy.jalbum.net/carrom/2014_open/index.html"
   - title: { cs: "Mistrovství ČR juniorů 2014", en: "Czech junior championship 2014" }
     year: "2014"
     edition: mcrj/2014
@@ -137,7 +137,7 @@ albums:
     edition: cocp/2013
     cover: /uploads/galerie/cocp-2013.jpg
     photographer: Zdeněk Tichý
-    url: "https://www.lib.cas.cz/zt/carrom/album/2013_open/index.html"
+    url: "https://zdenektichy.jalbum.net/carrom/2013_open/index.html"
   - title: { cs: "Pakistán Karáčí 2013", en: "Karachi, Pakistan 2013" }
     year: "2013"
     cover: /uploads/galerie/pakistan-2013.jpg
@@ -155,12 +155,12 @@ albums:
     year: "2012"
     edition: cocp/2012
     cover: /uploads/galerie/cocp-2012.jpg
-    url: "https://www.lib.cas.cz/zt/carrom/album/2012_open/index.html"
+    url: "https://zdenektichy.jalbum.net/carrom/2012_open/index.html"
   - title: { cs: "6. Carrom Open Cup Praha 2011", en: "6th Carrom Open Cup Prague 2011" }
     year: "2011"
     edition: cocp/2011
     cover: /uploads/galerie/cocp-2011.jpg
-    url: "https://www.lib.cas.cz/zt/carrom/album/2011_open/index.html"
+    url: "https://zdenektichy.jalbum.net/carrom/2011_open/index.html"
   - title: { cs: "5. Carrom Open Cup Praha 2010", en: "5th Carrom Open Cup Prague 2010" }
     year: "2010"
     edition: cocp/2010

@@ -15,4 +15,4 @@ source: old-site
 
 [pcl@carrom.cz](MailTo:pcl@carrom.cz)
 
-Zakončení loňského ročníku si připomeňte fotografiemi Zdeňka Tichého [zde](https://www.lib.cas.cz/zt/carrom/album/2019_trpaslik%2Bromana50/index.html).
+Zakončení loňského ročníku si připomeňte fotografiemi Zdeňka Tichého [zde](https://zdenektichy.jalbum.net/carrom/2019_trpaslik%2Bromana50/index.html).
