@@ -394,7 +394,7 @@ collections:
       - { name: status, label: Stav, widget: select, options: [{ label: Koncept, value: draft }, { label: Zveřejněno, value: published }], default: published, i18n: duplicate }
       - { name: pinned, label: Připnout nahoru, widget: boolean, default: false, i18n: duplicate }
       - { name: cover, label: Úvodní fotka, widget: image, required: false, i18n: duplicate }
-      - { name: edition, label: Ročník soutěže (výsledky pod článkem), widget: relation, collection: editions, value_field: "{{competition}}/{{year}}", search_fields: [competition, year], display_fields: ["{{competition}} {{year}}"], required: false, i18n: duplicate }
+      - { name: edition, label: Ročník soutěže (výsledky pod článkem), widget: relation, collection: editions, value_field: "{{competition}}/{{year}}", search_fields: [competition, year], display_fields: ["{{competition}} {{year}}"], sort_by: { field: start_date, direction: descending }, required: false, i18n: duplicate }
       - { name: tags, label: Štítky, widget: select, multiple: true, options: [turnaje, ligy, asociace, zahranici], required: false, i18n: duplicate }
       - { name: body, label: Text, widget: markdown, i18n: true }
 
@@ -434,7 +434,7 @@ collections:
       - { name: title, label: Název, widget: object, fields: [{ name: cs, label: Česky, widget: string }, { name: en, label: Anglicky, widget: string, required: false }] }
       - { name: kind, label: Druh, widget: select, options: [propozice, poster, itinerary, results, minutes, statutes, rules, other] }
       - { name: date, label: Datum, widget: datetime, time_format: false, format: YYYY-MM-DD, default: "{{now}}" }
-      - { name: edition, label: Ročník (soutěž/rok), widget: string, required: false }
+      - { name: edition, label: Ročník turnaje nebo ligy, widget: relation, collection: all_editions, value_field: "{{competition}}/{{year}}", search_fields: [competition, year], display_fields: ["{{competition}} {{year}}"], sort_by: { field: start_date, direction: descending }, required: false }
       - { name: file, label: Soubor, widget: object, fields: [{ name: cs, label: Česky, widget: file }, { name: en, label: Anglicky, widget: file, required: false }] }
 
   - name: gallery
@@ -455,7 +455,23 @@ collections:
               - { name: url, label: Odkaz na album, widget: string, hint: "Adresa alba na jAlbum, Rajče, Google Fotkách apod." }
               - { name: photographer, label: Fotograf, widget: string, required: false }
               - { name: cover, label: Náhledový obrázek, widget: image, required: false, media_folder: /public/uploads/galerie, public_folder: /uploads/galerie }
-              - { name: edition, label: "Ročník turnaje (soutěž/rok, např. cocp/2025)", widget: string, required: false }
+              - { name: edition, label: Ročník turnaje nebo ligy, widget: relation, collection: all_editions, value_field: "{{competition}}/{{year}}", search_fields: [competition, year], display_fields: ["{{competition}} {{year}}"], sort_by: { field: start_date, direction: descending }, required: false }
+
+  # Skrytá kolekce: všechny ročníky (turnaje i ligy) pro výběr u alb a dokumentů. V menu se neukazuje.
+  - name: all_editions
+    label: Všechny ročníky
+    label_singular: Ročník
+    hide: true
+    folder: data/editions
+    path: "{{competition}}/{{year}}"
+    extension: yaml
+    format: yaml
+    create: false
+    delete: false
+    fields:
+      - *f_comp
+      - *f_year
+      - *f_start
 
   - name: settings
     label: Nastavení webu
