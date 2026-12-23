@@ -23,7 +23,7 @@ const pages = defineCollection({
   loader: glob({ pattern: '**/*.md', base: './content/pages', generateId: ({ entry }) => entry.replace(/\.md$/, '') }),
   schema: z.object({
     title: z.string(),
-    slug: z.string(),
+    slug: z.string().optional(), // only in older pages, not used: the address comes from the file name
     layout: z.enum(['text', 'text-sidebar', 'gallery']).default('text'),
     parent: z.string().nullable().optional(),
     description: z.string().optional(),
